@@ -24,8 +24,8 @@ public class AssetLibrary {
     /** The keys for the asset library images. */
     public enum ImageID {
         BACK_BUTTON_3, NEXT_BUTTON_3, //good
-        BEAR_BUTTON_3, 
-        //STAR_BUTTON_3, FISH_BUTTON_3, LOCK_BUTTON_3, HEART_BUTTON_3, DOOR_BUTTON_3, RETRY_BUTTON_3,
+        BEAR_BUTTON_3, STAR_BUTTON_3, FISH_BUTTON_3, LOCK_BUTTON_3, HEART_BUTTON_3, DOOR_BUTTON_3, 
+        //RETRY_BUTTON_3,
         //EASY_BUTTON_3, MEDIUM_BUTTON_3, HARD_BUTTON_3,
         EASY_TANUKI_IDLE_2, MEDIUM_BEAR_IDLE_2, HARD_CAT_IDLE_2, // good
         EATING_2, //good
