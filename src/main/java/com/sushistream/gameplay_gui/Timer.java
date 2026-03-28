@@ -1,4 +1,4 @@
-package com.sushistream.gameplay;
+package com.sushistream.gameplay_gui;
 
 public class Timer {
     

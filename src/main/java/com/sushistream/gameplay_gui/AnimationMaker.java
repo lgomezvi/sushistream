@@ -1,4 +1,4 @@
-package com.sushistream.gameplay;
+package com.sushistream.gameplay_gui;
 
 import com.sushistream.*;
 import com.sushistream.AssetLibrary.ImageID;
