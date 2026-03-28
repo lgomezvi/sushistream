@@ -9,7 +9,8 @@ import java.util.ArrayList;
  * The Sprite class represents a sprite with animation frames. This class contains methods
  * to add a new frame (after the last one), get the current frame, get the next frame (which
  * increments the current frame), reset to the first frame, set the frame, get the current frame
- * number and get the total number of frames for this sprite.
+ * number, get the total number of frames for this sprite, set the visibility and draw this sprite
+ * at the current frame.
  * Note: A graphic with one frame is still considered a sprite.
  * @see SpriteLibrary
  * @author Anqi Wu
@@ -18,6 +19,7 @@ public class Sprite {
     private ArrayList<BufferedImage> frames = new ArrayList<BufferedImage>();
     private int totalFrames = 0;
     private int currentFrame = 0;
+    private boolean visible = true;
 
     /**
      * Default constructor for the sprite, creating an empty sprite.
@@ -92,13 +94,28 @@ public class Sprite {
     }
 
     /**
-     * Draws the current frame of the sprite with the given coordinates and observor
+     * Sets the sprite to be invisible
+     */
+    public void invisible() {
+        visible = false;
+    }
+
+    /**
+     * Sets the sprite to be visible
+     */
+    public void visible() {
+        visible = true;
+    }
+
+    /**
+     * Draws the current frame of the sprite (if the sprite is visible) with the given coordinates 
+     * and observor
      * @param graphics The graphics painter (can be found in the paintComponent method of a component, like JPanel)
      * @param x The x coordinate of the first pixel on the top lefthand corner
      * @param y The y coordinate of the first pixel on the top lefthand corner
      * @param observor The observor (usually the parent component (e.g. if a JPanel, type this))
      */
     public void draw(Graphics graphics, int x, int y, ImageObserver observor) {
-        graphics.drawImage(frames.get(currentFrame), x, y, observor);
+        if (visible) graphics.drawImage(frames.get(currentFrame), x, y, observor);
     }
 }
