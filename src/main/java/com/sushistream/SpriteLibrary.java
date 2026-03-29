@@ -8,16 +8,16 @@ import java.util.HashMap;
  * This SpriteLibrary class is a static database that contains all the Sprites to be used for the
  * game. This class contains methods to load all the sprites from the images in the AssetLibrary
  * by chopping up their frames, and to get a specific Sprite from the database using an ImageID
- * enumeration key from the AssetLibrary.
+ * enumeration key.
  * @see Sprite
- * @see AssetLibrary.ImageID
+ * @see ImageID
  * @author Anqi Wu
  */
 public class SpriteLibrary {
-    private static HashMap <AssetLibrary.ImageID, Sprite> spriteLibrary = new HashMap <AssetLibrary.ImageID, Sprite>();
+    private static HashMap <ImageID, Sprite> spriteLibrary = new HashMap <ImageID, Sprite>();
 
     // Loads A Sprite from Given Key into Library:
-    private static void addSprite(AssetLibrary.ImageID key) {
+    private static void addSprite(ImageID key) {
         String id = key.name();
         char totalFramesChar = id.charAt(id.length() - 1);
         int totalFrames = ((int) totalFramesChar) - 48;
@@ -45,7 +45,7 @@ public class SpriteLibrary {
      * sheets and stores them as sprite frames) and stores them in this sprite library
      */
     public static void loadAll() {
-        for (AssetLibrary.ImageID spriteSheet : AssetLibrary.ImageID.values()) {
+        for (ImageID spriteSheet : ImageID.values()) {
             addSprite(spriteSheet);
         }
     }
@@ -55,7 +55,7 @@ public class SpriteLibrary {
      * @param key The key of the sprite
      * @return The sprite
      */
-    public static Sprite getSprite(AssetLibrary.ImageID key) {
+    public static Sprite getSprite(ImageID key) {
         return new Sprite(spriteLibrary.get(key));
     }
 }

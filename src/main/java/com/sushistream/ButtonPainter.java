@@ -3,12 +3,11 @@ package com.sushistream;
 // Import Packages
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import com.sushistream.AssetLibrary.ImageID;
 
 /**
  * The ButtonPainter class paints buttons with a given JButton and the ImageID of the
  * asset that you want for the button.
- * @see AssetLibrary.ImageID
+ * @see ImageID
  */
 public class ButtonPainter {
     /**
