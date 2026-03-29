@@ -23,7 +23,7 @@ public class BottomPanel extends JPanel{
 
         font = new Font(Font.MONOSPACED, Font.BOLD, 50);
 
-        ButtonPainter.paintButton(backButton, AssetLibrary.ImageID.BACK_BUTTON_3);
+        ButtonPainter.paintButton(backButton, ImageID.BACK_BUTTON_3);
         add(backButton, BorderLayout.WEST);
     }
 

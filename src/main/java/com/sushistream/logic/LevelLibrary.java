@@ -25,9 +25,9 @@ public class LevelLibrary {
             System.out.println("Unable to load level file! " + level.name() + " " + e.getMessage());
         }
 
-        if (level == LevelID.EASY) levels.add(new Level(level, words, 10, 5, AssetLibrary.ImageID.EASY_TANUKI_IDLE_2, AssetLibrary.ImageID.BACKGROUND_EASY_1, AssetLibrary.SoundID.EASY));
-        else if (level == LevelID.MEDIUM) levels.add(new Level(level, words,8, 4, AssetLibrary.ImageID.MEDIUM_BEAR_IDLE_2, AssetLibrary.ImageID.BACKGROUND_MEDIUM_1, AssetLibrary.SoundID.MEDIUM));
-        else levels.add(new Level(level, words, 6, 3, AssetLibrary.ImageID.HARD_CAT_IDLE_2, AssetLibrary.ImageID.BACKGROUND_HARD_1, AssetLibrary.SoundID.HARD));
+        if (level == LevelID.EASY) levels.add(new Level(level, words, 10, 5, ImageID.EASY_TANUKI_IDLE_2, ImageID.BACKGROUND_EASY_1, SoundID.EASY));
+        else if (level == LevelID.MEDIUM) levels.add(new Level(level, words,8, 4, ImageID.MEDIUM_BEAR_IDLE_2, ImageID.BACKGROUND_MEDIUM_1, SoundID.MEDIUM));
+        else levels.add(new Level(level, words, 6, 3, ImageID.HARD_CAT_IDLE_2, ImageID.BACKGROUND_HARD_1, SoundID.HARD));
 
         System.out.println("Success loading level: " + level);
     }

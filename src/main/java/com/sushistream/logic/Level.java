@@ -9,11 +9,11 @@ public class Level {
     private ArrayList<String> wordList;
     private int timeLimitSeconds;
     private int maxFoodWaste;
-    private AssetLibrary.ImageID character;
-    private AssetLibrary.ImageID background;
-    private AssetLibrary.SoundID music;
+    private ImageID character;
+    private ImageID background;
+    private SoundID music;
 
-    public Level(LevelID levelID, ArrayList<String> wordList, int timeLimitSeconds, int maxFoodWaste, AssetLibrary.ImageID character, AssetLibrary.ImageID background, AssetLibrary.SoundID music) {
+    public Level(LevelID levelID, ArrayList<String> wordList, int timeLimitSeconds, int maxFoodWaste, ImageID character, ImageID background, SoundID music) {
         this.levelID = levelID;
         this.wordList = wordList;
         this.timeLimitSeconds = timeLimitSeconds;
@@ -39,15 +39,15 @@ public class Level {
         return maxFoodWaste;
     }
 
-    public AssetLibrary.ImageID getCharacter() {
+    public ImageID getCharacter() {
         return character;
     }
 
-    public AssetLibrary.ImageID getBackground() {
+    public ImageID getBackground() {
         return background;
     }
 
-    public AssetLibrary.SoundID getMusic() {
+    public SoundID getMusic() {
         return music;
     }
 }

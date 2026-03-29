@@ -32,7 +32,7 @@ public class MiddlePanel extends JPanel{
         character = creator.createCharacter(level);
         timer = creator.createTimer();
         background = creator.createBackground(level);
-        machines = SpriteLibrary.getSprite(AssetLibrary.ImageID.MACHINES_1);
+        machines = SpriteLibrary.getSprite(ImageID.MACHINES_1);
 
         String word;
         for (int i = 0; i < 3; i++) {
