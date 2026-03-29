@@ -1,5 +1,6 @@
 package com.sushistream.gameplay_gui;
 
+// Import Packages:
 import java.awt.Graphics;
 import java.awt.image.ImageObserver;
 
@@ -25,6 +26,10 @@ public class Character {
         this.isEating = isEating;
         if (isEating == true) sprite.setVisibilityOfLayer(sprite.getTotalLayersNum() - 1, true);
         else sprite.setVisibilityOfLayer(sprite.getTotalLayersNum() - 1, false);
+    }
+
+    public void nextFrame() {
+        sprite.nextFrame();
     }
 
     public int getXPosition() {

@@ -1,7 +1,7 @@
 package com.sushistream.logic;
 
-import java.util.ArrayList;
-import java.util.Collections;
+// Import Packages:
+import java.util.*;
 
 /** Runs entire logic behind the typing game!**/
 public class GameSession {
@@ -15,6 +15,7 @@ public class GameSession {
 
     private ArrayList<String> words = new ArrayList<String>();
     private int currentWord = 0;
+
     private WordState wordState;
     private int currentLetter = 0;
 
@@ -77,7 +78,7 @@ public class GameSession {
         return foodWasteStrikes;
     }
 
-    public long getCurrentWPM() {
+    public double getCurrentWPM() {
         return stats.getCurrentWPM();
     }
     
@@ -94,6 +95,10 @@ public class GameSession {
         return currentLetter;
     }
     
+    public int getCurrentWordIndex() {
+        return currentWord;
+    }
+
     // SETTERS:
 
     public boolean validateLetter(char letter) {
@@ -149,8 +154,9 @@ public class GameSession {
         long timeElapsed = currentTime - startTime;
 
         // Calculate WPM:
+        stats.addWordCount();
         int wordsTyped = stats.getWordsTyped();
-        long wpm = (wordsTyped/timeElapsed) * 60000;
+        double wpm = (wordsTyped * 60) / (timeElapsed/1000);
 
         // Update WPM in Session Stats:
         stats.setWPM(wpm);
@@ -162,7 +168,17 @@ public class GameSession {
         if (!isCorrect) foodWasteStrikes ++;
 
         // Calculate Accuracy:
-        double accuracy = stats.calculateWordAccuracy(wordErrorCount, wordLetterCount);
+        double accuracy = 0;
+        if (wordLetterCount == 0) accuracy = 0;
+        else if (wordLetterCount < words.get(currentWord).length()) {
+            int errorDifference = words.get(currentWord).length() - wordLetterCount;
+            wordLetterCount += errorDifference;
+            wordErrorCount += errorDifference;
+        }
+        accuracy = 1 - ((double) wordErrorCount / (double) wordLetterCount);
+
+        // Update Word Stats in Session Stats:
+        stats.updateWordStats(wordErrorCount, wordLetterCount);
 
         // Find Level:
         int levelNum;
@@ -180,13 +196,14 @@ public class GameSession {
         }
 
         // Activate Power Ups:
-        if (wordsCorrectInRow == 10) activePowerups.add(new Object());
-        else if (wordsCorrectSinceBackspace == 5) activePowerups.add(new Object());
+        //if (wordsCorrectInRow == 10) activePowerups.add(new Object());
+        //else if (wordsCorrectSinceBackspace == 5) activePowerups.add(new Object());
 
         // Calculate Score:
         currentScore = (int) ((75 * accuracy + wpm));
         if (isCorrect) currentScore += 25;
         currentScore = currentScore * levelNum;
+        if (accuracy == 0) currentScore = 0;
 
         // Power Up Effects:
         //for(Object powerup: activePowerups) {
@@ -223,9 +240,5 @@ public class GameSession {
 
         // Update Time Played in Session Stats:
         stats.setTimePlayed(elapsedTime);
-
-        // Update Accuracy in Session Stats for Unentered Word:
-        stats.calculateWordAccuracy(wordErrorCount, wordLetterCount);
-
     }
 }

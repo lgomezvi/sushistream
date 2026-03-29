@@ -1,12 +1,13 @@
 package com.sushistream.logic;
 
+// Import Packages:
 import java.util.ArrayList;
 
 public class WordState {
     private ArrayList<LetterState> wordState = new ArrayList<LetterState>();
     
     public WordState(String word) {
-        for(int i = 0; i < word.length() - 1; i++) {
+        for(int i = 0; i < word.length(); i++) {
             wordState.add(LetterState.UNATTEMPTED);
         }
     }
@@ -37,7 +38,10 @@ public class WordState {
         boolean isCorrect = true;
 
         for(LetterState state: wordState) {
-            if(state == LetterState.UNATTEMPTED || state == LetterState.INCORRECT) isCorrect = false;
+            if(state == LetterState.UNATTEMPTED || state == LetterState.INCORRECT) {
+                isCorrect = false;
+                break;
+            }
         }
 
         return isCorrect;

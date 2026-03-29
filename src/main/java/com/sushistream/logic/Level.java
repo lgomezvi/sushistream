@@ -1,7 +1,7 @@
 package com.sushistream.logic;
 
+// Import Packages:
 import java.util.ArrayList;
-
 import com.sushistream.*;
 
 public class Level {
@@ -11,14 +11,16 @@ public class Level {
     private int maxFoodWaste;
     private AssetLibrary.ImageID character;
     private AssetLibrary.ImageID background;
+    private AssetLibrary.SoundID music;
 
-    public Level(LevelID levelID, ArrayList<String> wordList, int timeLimitSeconds, int maxFoodWaste, AssetLibrary.ImageID character, AssetLibrary.ImageID background) {
+    public Level(LevelID levelID, ArrayList<String> wordList, int timeLimitSeconds, int maxFoodWaste, AssetLibrary.ImageID character, AssetLibrary.ImageID background, AssetLibrary.SoundID music) {
         this.levelID = levelID;
         this.wordList = wordList;
         this.timeLimitSeconds = timeLimitSeconds;
         this.maxFoodWaste = maxFoodWaste;
         this.character = character;
         this.background = background;
+        this.music = music;
     }
 
     public LevelID getLevelID() {
@@ -43,5 +45,9 @@ public class Level {
 
     public AssetLibrary.ImageID getBackground() {
         return background;
+    }
+
+    public AssetLibrary.SoundID getMusic() {
+        return music;
     }
 }

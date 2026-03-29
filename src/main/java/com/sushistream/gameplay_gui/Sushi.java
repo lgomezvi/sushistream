@@ -1,5 +1,6 @@
 package com.sushistream.gameplay_gui;
 
+// Import Packages:
 import java.awt.Graphics;
 import java.awt.image.ImageObserver;
 
@@ -45,11 +46,14 @@ public class Sushi {
     }
 
     public void nextSlotPosition() {
-        slotPosition ++;
-        xPosition = SLOT_POSITIONS[slotPosition];
+        if (slotPosition != 6) {
+            slotPosition ++;
+            xPosition = SLOT_POSITIONS[slotPosition];
+        }
+        else System.out.println("Trying to get out of bounds position");
     }
 
-    public int getSlotPositions() {
+    public int getSlotPosition() {
         return slotPosition;
     }
 

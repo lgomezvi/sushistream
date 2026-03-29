@@ -1,9 +1,8 @@
 package com.sushistream.gameplay_gui;
 
+// Import Packages
 import com.sushistream.*;
-import com.sushistream.AssetLibrary.ImageID;
-import com.sushistream.logic.Level;
-
+import com.sushistream.logic.*;
 import java.util.*;
 
 public class AnimationMaker {
@@ -16,32 +15,32 @@ public class AnimationMaker {
         for(String word: wordList) {
             int sushi = randomGenerator.nextInt(5);
             int plateColour = randomGenerator.nextInt(5);
-            ImageID sushiID;
-            ImageID plateID;
+            AssetLibrary.ImageID sushiID;
+            AssetLibrary.ImageID plateID;
 
             switch (sushi) {
-                case 0: sushiID = ImageID.SUSHI_EGG_1;
+                case 0: sushiID = AssetLibrary.ImageID.SUSHI_EGG_1;
                         break;
-                case 1: sushiID = ImageID.SUSHI_INARI_1;
+                case 1: sushiID = AssetLibrary.ImageID.SUSHI_INARI_1;
                         break;
-                case 2: sushiID = ImageID.SUSHI_OCTOPUS_1;
+                case 2: sushiID = AssetLibrary.ImageID.SUSHI_OCTOPUS_1;
                         break;
-                case 3: sushiID = ImageID.SUSHI_SALMON_1;
+                case 3: sushiID = AssetLibrary.ImageID.SUSHI_SALMON_1;
                         break;
-                default: sushiID = ImageID.SUSHI_SHRIMP_1;
+                default: sushiID = AssetLibrary.ImageID.SUSHI_SHRIMP_1;
                         break;
             }
 
             switch (plateColour) {
-                case 0: plateID = ImageID.PLATE_RED_1;
+                case 0: plateID = AssetLibrary.ImageID.PLATE_RED_1;
                         break;
-                case 1: plateID = ImageID.PLATE_ORANGE_1;
+                case 1: plateID = AssetLibrary.ImageID.PLATE_ORANGE_1;
                         break;
-                case 2: plateID = ImageID.PLATE_YELLOW_1;
+                case 2: plateID = AssetLibrary.ImageID.PLATE_YELLOW_1;
                         break;
-                case 3: plateID = ImageID.PLATE_GREEN_1;
+                case 3: plateID = AssetLibrary.ImageID.PLATE_GREEN_1;
                         break;
-                default: plateID = ImageID.PLATE_BLUE_1;
+                default: plateID = AssetLibrary.ImageID.PLATE_BLUE_1;
                         break;
             }
 
@@ -66,5 +65,21 @@ public class AnimationMaker {
         Character character = new Character(charSprite);
         
         return character;
+    }
+
+    public ConveyorTimer createTimer() {
+        Sprite timerSprite = SpriteLibrary.getSprite(AssetLibrary.ImageID.TIMER_6);
+        ConveyorTimer timer = new ConveyorTimer(timerSprite);
+
+        return timer;
+    }
+
+    public LayeredSprite createBackground(Level level) {
+        LayeredSprite backgroundSprite = new LayeredSprite();
+
+        backgroundSprite.addSpriteLayer(SpriteLibrary.getSprite(level.getBackground()));
+        backgroundSprite.addSpriteLayer(SpriteLibrary.getSprite(AssetLibrary.ImageID.CONVEYOR_BELT_1));
+
+        return backgroundSprite;
     }
 }

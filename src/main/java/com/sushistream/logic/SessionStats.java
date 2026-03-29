@@ -1,18 +1,18 @@
 package com.sushistream.logic;
 
 public class SessionStats {
-    private int lettersTyped = 0;
     private int wordsTyped = 0;
-    private long timePlayed = 0;
-
-    // Set Current WPM to 0:
-    private long currentWPM = 0;
+    private int lettersTotal = 0;
     private int errorCount = 0;
+
+    private double currentWPM = 0;
+
+    private long timePlayed = 0;
 
     // GETTERS:
 
-    public int getLettersTyped() {
-        return lettersTyped;
+    public int getLettersTotal() {
+        return lettersTotal;
     }
 
     public int getWordsTyped() {
@@ -23,7 +23,7 @@ public class SessionStats {
         return timePlayed;
     }
 
-    public long getCurrentWPM() {
+    public double getCurrentWPM() {
         return currentWPM;
     }
 
@@ -32,29 +32,21 @@ public class SessionStats {
     }
 
     public double getAccuracy() {
-        return 1 - errorCount/lettersTyped;
+        return 1 - ((double) errorCount / (double) lettersTotal);
     }
 
-    // CALCULATORS
+    // SETTERS:
 
-    /**
-     * Calculates the accuracy of a word with the given number of errors and the number of letters typed in total.
-     * Updates the cumulative stats of 
-     * @param newErrorCount
-     * @param newLettersTyped
-     * @return
-     */
-    public double calculateWordAccuracy(int newErrorCount, int newLettersTyped) {
-        // Update Cumulative Stats
+    public void addWordCount() {
+        wordsTyped++;
+    }
+
+    public void updateWordStats(int newErrorCount, int newLettersTyped) {
         errorCount += newErrorCount;
-        lettersTyped += newLettersTyped;
-        wordsTyped ++;
-
-        // Return Word Accuracy:
-        return 1 - newErrorCount/newLettersTyped;
+        lettersTotal += newLettersTyped;
     }
 
-    public void setWPM(long wpm) {
+    public void setWPM(double wpm) {
         currentWPM = wpm;
     }
 
