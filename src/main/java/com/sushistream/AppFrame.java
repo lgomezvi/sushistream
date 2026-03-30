@@ -1,13 +1,21 @@
 package com.sushistream;
 
+import com.sushistream.persistence.AccountData;
+import com.sushistream.persistence.AccountStore;
 import com.sushistream.screens.*;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.IOException;
 
 public class AppFrame extends JFrame {
 
     CardLayout layout = new CardLayout();
     JPanel container = new JPanel(layout);
+
+    private final AccountStore accountStore = new AccountStore();
+    private final AccountData accountData;
 
     public AppFrame() {
 
@@ -15,6 +23,34 @@ public class AppFrame extends JFrame {
         setSize(1080, 720);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+
+        AccountData loaded;
+        try {
+            loaded = accountStore.load();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Could not load accounts: " + e.getMessage(),
+                    "SushiStream",
+                    JOptionPane.ERROR_MESSAGE);
+            loaded = new AccountData();
+        }
+        this.accountData = loaded;
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                try {
+                    accountStore.save(accountData);
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(
+                            AppFrame.this,
+                            "Could not save accounts: " + ex.getMessage(),
+                            "SushiStream",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
 
         container.add(new MainMenuPanel(this), "mainMenu");
         container.add(new MainMenuDataPanel(this), "mainMenuData");
@@ -45,5 +81,13 @@ public class AppFrame extends JFrame {
 
     public void showScreen(String name){
         layout.show(container, name);
+    }
+
+    public AccountData getAccountData() {
+        return accountData;
+    }
+
+    public AccountStore getAccountStore() {
+        return accountStore;
     }
 }
