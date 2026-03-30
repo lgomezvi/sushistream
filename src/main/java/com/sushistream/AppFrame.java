@@ -16,6 +16,9 @@ public class AppFrame extends JFrame {
 
     private final AccountStore accountStore = new AccountStore();
     private final AccountData accountData;
+    private final PlayerScreenPanel playerScreenPanel;
+    private String currentPlayerUsername;
+    private int currentLevel = 1;
 
     public AppFrame() {
 
@@ -55,7 +58,8 @@ public class AppFrame extends JFrame {
         container.add(new MainMenuPanel(this), "mainMenu");
         container.add(new MainMenuDataPanel(this), "mainMenuData");
         container.add(new LoginPanel(this), "login");
-        container.add(new PlayerScreenPanel(this), "playerScreen");
+        playerScreenPanel = new PlayerScreenPanel(this);
+        container.add(playerScreenPanel, "playerScreen");
         container.add(new ChooseLevelPanel(this), "chooseLevel");
         container.add(new GameplayPanel(this), "gameplay");
         container.add(new ResultsScreenPanel(this), "results");
@@ -81,6 +85,9 @@ public class AppFrame extends JFrame {
 
     public void showScreen(String name){
         layout.show(container, name);
+        if ("playerScreen".equals(name)) {
+            playerScreenPanel.refreshWelcomeText();
+        }
     }
 
     public AccountData getAccountData() {
@@ -89,5 +96,21 @@ public class AppFrame extends JFrame {
 
     public AccountStore getAccountStore() {
         return accountStore;
+    }
+
+    public String getCurrentPlayerUsername() {
+        return currentPlayerUsername;
+    }
+
+    public void setCurrentPlayerUsername(String username) {
+        this.currentPlayerUsername = username;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(int level) {
+        this.currentLevel = level;
     }
 }
