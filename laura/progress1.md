@@ -7,3 +7,4 @@
     - **AdminLoginPanel**: Replicated the `LoginPanel` structure for consistency, utilizing the same background image and GUI mechanics, while preserving the admin screen navigation and logic verbatim.
 4. **Testing**: Compiled classes and ensured no layout breakages occurred within Java components.
 
+
