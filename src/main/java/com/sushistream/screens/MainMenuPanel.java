@@ -13,6 +13,7 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
@@ -56,7 +57,7 @@ public class MainMenuPanel extends JPanel {
     buttonsRow.add(createMenuItem(
         "Exit",
         ImageID.DOOR_BUTTON_3,
-        e -> System.exit(0)));
+        e -> confirmExit()));
 
     add(buttonsRow, BorderLayout.SOUTH);
     }
@@ -85,5 +86,28 @@ public class MainMenuPanel extends JPanel {
     item.add(Box.createRigidArea(new Dimension(0, 12)));
     item.add(label);
     return item;
+    }
+
+    /**
+     * Confirms if the user wants to exit the application.
+     */
+    private void confirmExit() {
+    JLabel message = new JLabel("Are you sure you want to exit SushiStream?", SwingConstants.CENTER);
+    message.setFont(UIStyle.BODY_TEXT);
+    message.setForeground(UIStyle.BLACK_COLOUR);
+
+    int choice = JOptionPane.showOptionDialog(
+        this,
+        message,
+        "Confirm Exit",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        new String[] {"Exit", "Cancel"},
+        "Cancel");
+
+    if (choice == JOptionPane.YES_OPTION) {
+        System.exit(0);
+    }
     }
 }
