@@ -1,10 +1,16 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -13,25 +19,71 @@ import javax.swing.SwingConstants;
 public class MainMenuPanel extends JPanel {
 
     public MainMenuPanel(AppFrame frame) {
-        setLayout(new BorderLayout(24, 24));
+    setLayout(new BorderLayout(24, 24));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
-        JLabel title = new JLabel("SushiStream", SwingConstants.CENTER);
+    JLabel title = new JLabel("SushiStream!", SwingConstants.CENTER);
         title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
-        JPanel row = new JPanel(new FlowLayout(FlowLayout.CENTER, 16, 0));
-        row.setOpaque(false);
-        JButton playerBtn = new JButton("Player login");
-        JButton adminBtn = new JButton("Admin login");
-        playerBtn.setFont(UIStyle.BODY_TEXT);
-        adminBtn.setFont(UIStyle.BODY_TEXT);
-        playerBtn.addActionListener(e -> frame.showScreen("login"));
-        adminBtn.addActionListener(e -> frame.showScreen("adminLogin"));
-        row.add(playerBtn);
-        row.add(adminBtn);
-        add(row, BorderLayout.CENTER);
+    add(Box.createRigidArea(new Dimension(0, 140)), BorderLayout.CENTER);
+
+    JPanel buttonsRow = new JPanel(new GridLayout(1, 6, 28, 0));
+    buttonsRow.setOpaque(false);
+
+    buttonsRow.add(createMenuItem(
+        "Login",
+        ImageID.BEAR_BUTTON_3,
+        e -> frame.showScreen("login")));
+    buttonsRow.add(createMenuItem(
+        "High Scores",
+        ImageID.STAR_BUTTON_3,
+        e -> frame.showScreen("viewHighScores")));
+    buttonsRow.add(createMenuItem(
+        "How to Play",
+        ImageID.FISH_BUTTON_3,
+        e -> frame.showScreen("howToPlay")));
+    buttonsRow.add(createMenuItem(
+        "Admin Controls",
+        ImageID.LOCK_BUTTON_3,
+        e -> frame.showScreen("adminLogin")));
+    buttonsRow.add(createMenuItem(
+        "Learn More",
+        ImageID.HEART_BUTTON_3,
+        e -> frame.showScreen("mainMenuData")));
+    buttonsRow.add(createMenuItem(
+        "Exit",
+        ImageID.DOOR_BUTTON_3,
+        e -> System.exit(0)));
+
+    add(buttonsRow, BorderLayout.SOUTH);
+    }
+
+    private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
+    JPanel item = new JPanel();
+    item.setOpaque(false);
+    item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
+
+    JButton button = new JButton();
+    button.setOpaque(false);
+    button.setContentAreaFilled(false);
+    button.setBorder(BorderFactory.createEmptyBorder());
+    ButtonPainter.paintButton(button, iconKey);
+    button.setAlignmentX(Component.CENTER_ALIGNMENT);
+    button.addActionListener(action);
+
+    JLabel label = new JLabel(labelText, SwingConstants.CENTER);
+    label.setFont(UIStyle.BODY_TEXT);
+    label.setForeground(UIStyle.BLACK_COLOUR);
+    label.setAlignmentX(Component.CENTER_ALIGNMENT);
+    label.setPreferredSize(new Dimension(140, 52));
+    label.setMaximumSize(new Dimension(140, 52));
+
+    item.add(button);
+    item.add(Box.createRigidArea(new Dimension(0, 12)));
+    item.add(label);
+    return item;
     }
 }
