@@ -125,6 +125,7 @@ public class LoginPanel extends JPanel {
         String pass = new String(passwordField.getPassword());
         if (login.attemptLogin(user, pass)) {
             errorLabel.setText(" ");
+            frame.setCurrentPlayerUsername(user);
             passwordField.setText("");
             frame.showScreen("playerScreen");
         } else {
