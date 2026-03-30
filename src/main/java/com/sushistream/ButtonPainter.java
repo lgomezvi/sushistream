@@ -31,16 +31,16 @@ public class ButtonPainter {
         button.setBorderPainted(false);
         button.setFocusPainted(false);
 
-        // Set Default Button Icon:
+        // Get and Set Default Button Icon:
         ImageIcon tempIcon = new ImageIcon(buttonSprite.getCurrentFrame());
         button.setIcon(tempIcon);
 
-        // Get Rollover Button Icon:
+        // Get and Set Rollover Button Icon:
         buttonSprite.nextFrame();
         tempIcon = new ImageIcon(buttonSprite.getCurrentFrame());
         button.setRolloverIcon(tempIcon);
 
-        // Get Pressed Button Icon
+        // Get and Set Pressed Button Icon
         buttonSprite.nextFrame();
         tempIcon = new ImageIcon(buttonSprite.getCurrentFrame());
         button.setPressedIcon(tempIcon);

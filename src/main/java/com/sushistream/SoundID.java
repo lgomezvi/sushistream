@@ -1,13 +1,17 @@
 package com.sushistream;
 
-/** The keys which define all the audio/sound assets stored in AssetLibrary. */
+/** The keys which define all the audio/sound assets stored in AssetLibrary.
+ * @author Anqi Wu
+ */
 public enum SoundID {
+    // Background Music: All Except Gameplay
     BACKGROUND,
-    //BUTTON,
+    // Background Music for Levels:
     EASY, MEDIUM, HARD,
-    POWER_UP_GET, POWER_UP_USE,
-    LEVEL_COMPLETE, SAVE,
-    TIMER,
-    BITE,
+    // Button Sound Effect: When Pressed
+    BUTTON,
+    // Gameplay Sound Effects:
+    TIMER, BITE, POWER_UP_GET, POWER_UP_USE, LEVEL_COMPLETE, SAVE,
+    // Item Shop Sound Effect:
     PURCHASE_SUCCESS,
 }

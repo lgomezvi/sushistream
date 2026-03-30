@@ -16,23 +16,29 @@ import java.util.ArrayList;
  * @author Anqi Wu
  */
 public class Sprite {
+    // Frames of Sprite:
     private ArrayList<BufferedImage> frames = new ArrayList<BufferedImage>();
+    // Total Number of Frames:
     private int totalFrames = 0;
+    // Current Frame Index:
     private int currentFrame = 0;
+    // Stores Visibility: Default is True
     private boolean visible = true;
 
     /**
-     * Default constructor for the sprite, creating an empty sprite.
+     * Default constructor for the sprite, creating an empty sprite with default visibility true.
      */
     public Sprite() {
     }
 
     /**
-     * Constructs this sprite as a copy of another sprite.
+     * Constructs this sprite as a copy of another sprite with default visibility true.
      * @param other The sprite to be copied
      */
     public Sprite(Sprite other) {
+        // Set Same Frames:
         this.frames = other.frames;
+        // Copy Total Number of Frames:
         this.totalFrames = other.totalFrames;
     }
 
@@ -41,17 +47,21 @@ public class Sprite {
      * @param newFrame The new frame to be added
      */
     public void addFrame(BufferedImage newFrame) {
+        // Add New Frame:
         frames.add(newFrame);
+        // Increment Total Frame Number:
         totalFrames ++;
     }
 
     /**
      * Gets the current frame of this sprite
-     * @return The current frame of this sprite
+     * @return The current frame of this sprite. If no frames, returns null.
      */
     public BufferedImage getCurrentFrame() {
+        // Return Null if No Frames:
         if (totalFrames == 0) return null;
 
+        // Return Frame:
         return frames.get(currentFrame);
     }
     
@@ -59,7 +69,9 @@ public class Sprite {
      * Sets the current frame to the next frame. Automatically loops back to the start.
      */
     public void nextFrame() {
+        // Increment Frame Number:
         currentFrame ++;
+        // Loop Back if End:
         if (currentFrame == totalFrames) currentFrame = 0;
     }
 
@@ -67,6 +79,7 @@ public class Sprite {
      * Resets the current frame to the first frame
      */
     public void reset() {
+        // Reset Current Frame to 0:
         currentFrame = 0;
     }
 
@@ -76,6 +89,7 @@ public class Sprite {
      * @param frame
      */
     public void setFrame(int frame) {
+        // Set Current Frame if Within Bounds:
         if (frame >= 0 && frame < totalFrames) currentFrame = frame;
     }
 
@@ -83,6 +97,7 @@ public class Sprite {
      * Gets the current frame index
      */
     public int getCurrentFrameNum() {
+        // Return Current Frame Index:
         return currentFrame;
     }
 
@@ -90,6 +105,7 @@ public class Sprite {
      * Gets the total number of frames of this sprite.
      */
     public int getTotalFramesNum() {
+        // Return Number of Total Frames:
         return totalFrames;
     }
 
@@ -97,6 +113,7 @@ public class Sprite {
      * Sets the sprite to be invisible
      */
     public void invisible() {
+        // Set Visibility to False:
         visible = false;
     }
 
@@ -104,6 +121,7 @@ public class Sprite {
      * Sets the sprite to be visible
      */
     public void visible() {
+        // Set Visibility to True:
         visible = true;
     }
 
@@ -116,6 +134,7 @@ public class Sprite {
      * @param observor The observor (usually the parent component (e.g. if a JPanel, type this))
      */
     public void draw(Graphics graphics, int x, int y, ImageObserver observor) {
+        // Draw Current Frame if Visible:
         if (visible) graphics.drawImage(frames.get(currentFrame), x, y, observor);
     }
 }
