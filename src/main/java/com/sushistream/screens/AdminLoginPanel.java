@@ -1,10 +1,14 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
+import com.sushistream.AssetLibrary;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import com.sushistream.auth.Login;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -29,7 +33,7 @@ public class AdminLoginPanel extends JPanel {
         this.frame = frame;
         this.login = new Login(frame.getAccountData().getAdmins());
         setLayout(new BorderLayout(16, 16));
-        setBackground(UIStyle.WHITE_COLOUR);
+        setOpaque(false);
         setBorder(BorderFactory.createEmptyBorder(40, 48, 40, 48));
 
         JLabel title = new JLabel("Admin login", SwingConstants.CENTER);
@@ -65,15 +69,21 @@ public class AdminLoginPanel extends JPanel {
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
         buttons.setOpaque(false);
-        JButton loginBtn = new JButton("Log in");
-        loginBtn.setFont(UIStyle.BODY_TEXT);
-        JButton backBtn = new JButton("Back");
-        backBtn.setFont(UIStyle.BODY_TEXT);
+        JButton loginBtn = new JButton();
+        ButtonPainter.paintButton(loginBtn, ImageID.DOOR_BUTTON_3);
+        JButton backBtn = new JButton();
+        ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
         loginBtn.addActionListener(this::onLogin);
         backBtn.addActionListener(e -> frame.showScreen("mainMenu"));
         buttons.add(loginBtn);
         buttons.add(backBtn);
         add(buttons, BorderLayout.SOUTH);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.drawImage(AssetLibrary.getImage(ImageID.BACKGROUND_EASY_1), 0, 0, getWidth(), getHeight(), this);
     }
 
     private void onLogin(ActionEvent e) {
