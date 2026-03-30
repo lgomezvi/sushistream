@@ -1,22 +1,22 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
-import com.sushistream.AssetLibrary;
 import com.sushistream.ButtonPainter;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import com.sushistream.auth.Login;
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.Graphics;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -26,78 +26,109 @@ public class LoginPanel extends JPanel {
 
     private final AppFrame frame;
     private final Login login;
-    private final JTextField usernameField = new JTextField(24);
-    private final JPasswordField passwordField = new JPasswordField(24);
+    private final JTextField usernameField = new JTextField();
+    private final JPasswordField passwordField = new JPasswordField();
+    private final JLabel errorLabel = new JLabel(" ", SwingConstants.CENTER);
 
     public LoginPanel(AppFrame frame) {
         this.frame = frame;
         this.login = new Login(frame.getAccountData().getPlayers());
         setLayout(new BorderLayout(16, 16));
-        setOpaque(false);
-        setBorder(BorderFactory.createEmptyBorder(40, 48, 40, 48));
+        setBackground(UIStyle.WHITE_COLOUR);
+        setBorder(BorderFactory.createEmptyBorder(36, 56, 28, 56));
 
-        JLabel title = new JLabel("Player login", SwingConstants.CENTER);
-        title.setFont(UIStyle.HEADING_ONE);
+        JLabel title = new JLabel("Login", SwingConstants.CENTER);
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
+
+        JPanel center = new JPanel();
+        center.setOpaque(false);
+        center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
+
+        center.add(Box.createRigidArea(new Dimension(0, 18)));
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(6, 8, 6, 8);
+        c.insets = new Insets(14, 12, 14, 12);
         c.anchor = GridBagConstraints.WEST;
 
         c.gridx = 0;
         c.gridy = 0;
-        JLabel uLabel = new JLabel("Username");
+        JLabel uLabel = new JLabel("Username:");
         uLabel.setFont(UIStyle.BODY_TEXT);
         form.add(uLabel, c);
+
         c.gridx = 1;
         usernameField.setFont(UIStyle.BODY_TEXT);
+        usernameField.setPreferredSize(new Dimension(400, 48));
+        usernameField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
+        usernameField.setBackground(new Color(224, 224, 224));
         form.add(usernameField, c);
 
         c.gridx = 0;
         c.gridy = 1;
-        JLabel pLabel = new JLabel("Password");
+        JLabel pLabel = new JLabel("Password:");
         pLabel.setFont(UIStyle.BODY_TEXT);
         form.add(pLabel, c);
+
         c.gridx = 1;
         passwordField.setFont(UIStyle.BODY_TEXT);
+        passwordField.setPreferredSize(new Dimension(400, 48));
+        passwordField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
+        passwordField.setBackground(new Color(224, 224, 224));
         form.add(passwordField, c);
 
-        add(form, BorderLayout.CENTER);
+        Dimension formSize = form.getPreferredSize();
+        form.setMaximumSize(formSize);
+        form.setAlignmentX(CENTER_ALIGNMENT);
 
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
-        buttons.setOpaque(false);
-        JButton loginBtn = new JButton();
-        ButtonPainter.paintButton(loginBtn, ImageID.DOOR_BUTTON_3);
+        center.add(form);
+        center.add(Box.createRigidArea(new Dimension(0, 16)));
+
+        JButton loginBtn = new JButton("Login");
+        loginBtn.setFont(UIStyle.HEADING_TWO);
+        loginBtn.setBackground(UIStyle.BUTTON_COLOUR);
+        loginBtn.setForeground(UIStyle.BLACK_COLOUR);
+        loginBtn.setOpaque(true);
+        loginBtn.setContentAreaFilled(true);
+        loginBtn.setBorder(BorderFactory.createEmptyBorder(10, 28, 10, 28));
+        loginBtn.setAlignmentX(CENTER_ALIGNMENT);
+
         JButton backBtn = new JButton();
         ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
+
         loginBtn.addActionListener(this::onLogin);
         backBtn.addActionListener(e -> frame.showScreen("mainMenu"));
-        buttons.add(loginBtn);
-        buttons.add(backBtn);
-        add(buttons, BorderLayout.SOUTH);
-    }
 
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.drawImage(AssetLibrary.getImage(ImageID.BACKGROUND_EASY_1), 0, 0, getWidth(), getHeight(), this);
+        errorLabel.setFont(UIStyle.BODY_TEXT);
+        errorLabel.setForeground(UIStyle.ACCENT1_COLOUR);
+        errorLabel.setAlignmentX(CENTER_ALIGNMENT);
+        errorLabel.setPreferredSize(new Dimension(420, 30));
+        errorLabel.setMaximumSize(new Dimension(520, 30));
+
+        center.add(loginBtn);
+        center.add(Box.createRigidArea(new Dimension(0, 16)));
+        center.add(errorLabel);
+
+        add(center, BorderLayout.CENTER);
+
+        JPanel bottomBar = new JPanel(new BorderLayout());
+        bottomBar.setOpaque(false);
+        bottomBar.add(backBtn, BorderLayout.WEST);
+        add(bottomBar, BorderLayout.SOUTH);
     }
 
     private void onLogin(ActionEvent e) {
         String user = usernameField.getText().trim();
         String pass = new String(passwordField.getPassword());
         if (login.attemptLogin(user, pass)) {
+            errorLabel.setText(" ");
             passwordField.setText("");
             frame.showScreen("playerScreen");
         } else {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Invalid username or password.",
-                    "SushiStream",
-                    JOptionPane.WARNING_MESSAGE);
+            errorLabel.setText("Invalid username or password.");
         }
     }
 }

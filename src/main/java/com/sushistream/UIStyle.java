@@ -4,7 +4,7 @@ import java.awt.*;
 
 public class UIStyle {
 
-    public static final Font TITLE = new Font("SansSerif", Font.BOLD, 32);
+    public static final Font TITLE = new Font("SansSerif", Font.BOLD, 48);
     public static final Font HEADING_ONE = new Font("SansSerif", Font.BOLD, 28);
     public static final Font HEADING_TWO = new Font("SansSerif", Font.PLAIN, 24);
     public static final Font BODY_TEXT = new Font("SansSerif", Font.PLAIN, 16);
