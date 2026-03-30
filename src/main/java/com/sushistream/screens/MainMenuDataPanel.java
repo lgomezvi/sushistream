@@ -40,7 +40,7 @@ public class MainMenuDataPanel extends JPanel {
     "Kathy Dong<br>" +
     "Laura Gomez<br>" +
     "Anqi Wu<br>" +
-"</div></html>" SwingConstants.CENTER);
+"</div></html>", SwingConstants.CENTER);
         content.setFont(UIStyle.HEADING_TWO);
         content.setForeground(UIStyle.BLACK_COLOUR);
         centerPanel.add(content);
