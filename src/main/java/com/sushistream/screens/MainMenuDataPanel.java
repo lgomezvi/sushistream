@@ -3,18 +3,49 @@ package com.sushistream.screens;
 import com.sushistream.AppFrame;
 import com.sushistream.ButtonPainter;
 import com.sushistream.ImageID;
+import com.sushistream.UIStyle;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 public class MainMenuDataPanel extends JPanel {
 
     public MainMenuDataPanel(AppFrame frame) {
-        setLayout(new BorderLayout());
-        setOpaque(false);
+        setLayout(new BorderLayout(24, 24));
+        setBackground(new Color(245, 245, 245));
+        setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 24, 24));
+        // Top Title
+        JLabel title = new JLabel("About Us", SwingConstants.CENTER);
+        title.setFont(UIStyle.TITLE);
+        title.setForeground(UIStyle.BLACK_COLOUR);
+        add(title, BorderLayout.NORTH);
+
+        // Center Content Block
+        JPanel centerPanel = new JPanel(new GridBagLayout());
+        centerPanel.setBackground(UIStyle.WHITE_COLOUR);
+        centerPanel.setPreferredSize(new Dimension(500, 300));
+        
+        JLabel content = new JLabel("<html><div style='text-align: center;'>Lorem ipsum dolor sit amet<br><br>consectetur adipiscing elit<br><br>sed do eiusmod tempor incididunt</div></html>", SwingConstants.CENTER);
+        content.setFont(UIStyle.HEADING_TWO);
+        content.setForeground(UIStyle.BLACK_COLOUR);
+        centerPanel.add(content);
+        
+        JPanel wrapper = new JPanel(new GridBagLayout());
+        wrapper.setOpaque(false);
+        wrapper.add(centerPanel);
+        
+        add(wrapper, BorderLayout.CENTER);
+
+        // Bottom Left Back Button
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         bottomPanel.setOpaque(false);
         
         JButton backBtn = new JButton();
