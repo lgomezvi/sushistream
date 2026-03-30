@@ -13,11 +13,21 @@ import java.awt.event.KeyEvent;
 /**
  * The HowToPlayScreenPanel class provides a scrollable instruction manual for the game.
  * It features text-only content styled according to UIStyle, with generous padding on all sides.
+ * This panel explains the core mechanics, health system, scoring, and power-ups.
+ * 
+ * @author Kathy Dong
  */
 public class HowToPlayScreenPanel extends JPanel {
 
+    /** The container for the scrollable instruction entries. */
     private final JPanel scrollContent;
 
+    /**
+     * Constructs a new HowToPlayScreenPanel.
+     * Sets up the scrollable layout, title, and "Back" navigation.
+     * 
+     * @param frame The main application frame used for screen switching.
+     */
     public HowToPlayScreenPanel(AppFrame frame) {
         setLayout(new BorderLayout());
         setBackground(UIStyle.WHITE_COLOUR);
@@ -74,7 +84,9 @@ public class HowToPlayScreenPanel extends JPanel {
         });
     }
 
-
+    /**
+     * Populates the scroll content with all game instruction sections.
+     */
     private void addInstructions() {
         // The Basics
         addHeader("The Basics", UIStyle.HEADING_ONE);
@@ -104,6 +116,12 @@ public class HowToPlayScreenPanel extends JPanel {
         addBody("All those points you earn aren't just for the leaderboard. Head to the Item Shop from the main menu to spend your points on fun accessories for your character!");
     }
 
+    /**
+     * Adds a header label to the instruction list.
+     * 
+     * @param text The text to display in the header.
+     * @param font The font style to apply to the header.
+     */
     private void addHeader(String text, Font font) {
         JLabel label = new JLabel(text, SwingConstants.LEFT);
         label.setFont(font);
@@ -113,8 +131,14 @@ public class HowToPlayScreenPanel extends JPanel {
         scrollContent.add(label);
     }
 
+    /**
+     * Adds a body text paragraph to the instruction list.
+     * The text is wrapped in HTML to support word wrapping within a fixed width.
+     * 
+     * @param text The descriptive text to display.
+     */
     private void addBody(String text) {
-        // [FIX] Use a container with horizontal flow to allow the layout to handle centering/padding equally
+        // Use a container with horizontal flow to allow the layout to handle centering/padding equally
         JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         wrapper.setOpaque(false);
         wrapper.setAlignmentX(Component.LEFT_ALIGNMENT);
