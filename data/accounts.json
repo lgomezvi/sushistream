@@ -1,6 +1,18 @@
 {
   "players": [
     {
+      "username": "laura",
+      "password": "g",
+      "musicEnabled": true,
+      "sfxEnabled": true
+    },
+    {
+      "username": "clara",
+      "password": "c",
+      "musicEnabled": true,
+      "sfxEnabled": true
+    },
+    {
       "username": "demo",
       "password": "demo",
       "musicEnabled": true,
