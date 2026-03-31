@@ -4,19 +4,25 @@
       "username": "laura",
       "password": "g",
       "musicEnabled": true,
-      "sfxEnabled": true
+      "sfxEnabled": true,
+      "points": 5000,
+      "ownedAccessories": []
     },
     {
       "username": "clara",
       "password": "c",
       "musicEnabled": true,
-      "sfxEnabled": true
+      "sfxEnabled": true,
+      "points": 5000,
+      "ownedAccessories": []
     },
     {
       "username": "demo",
       "password": "demo",
       "musicEnabled": true,
-      "sfxEnabled": true
+      "sfxEnabled": true,
+      "points": 5000,
+      "ownedAccessories": []
     }
   ],
   "admins": [
