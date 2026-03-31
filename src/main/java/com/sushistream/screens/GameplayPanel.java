@@ -181,7 +181,7 @@ public class GameplayPanel extends JPanel {
         if (strikes >= MAX_STRIKES) {
             System.out.println("GAME OVER!"); // For now just print to console
             stopGame();
-            frame.showScreen("chooseLevel"); // Fallback routing on full failure
+            frame.showScreen("results"); // Show results screen instead of chooseLevel
         }
     }
     
