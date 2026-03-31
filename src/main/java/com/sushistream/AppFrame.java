@@ -18,6 +18,7 @@ public class AppFrame extends JFrame {
     private final AccountData accountData;
     private final PlayerScreenPanel playerScreenPanel;
     private final ItemShopPanel itemShopPanel;
+    private final ResetPasswordForPlayerPanel resetPasswordForPlayerPanel;
     private String currentPlayerUsername;
     private String inspectedPlayerUsername;
     private int currentLevel = 1;
@@ -76,7 +77,8 @@ public class AppFrame extends JFrame {
         container.add(new CreateNewAccountPanel(this), "createNewAccount");
         container.add(new PlayerAdminControlsPanel(this), "playerAdminControls");
         container.add(new PlayerTypingStatisticsPanel(this), "playerTypingStatistics");
-        container.add(new ResetPasswordForPlayerPanel(this), "resetPasswordForPlayer");
+        resetPasswordForPlayerPanel = new ResetPasswordForPlayerPanel(this);
+        container.add(resetPasswordForPlayerPanel, "resetPasswordForPlayer");
         container.add(new ResetStatisticsForPlayerPanel(this), "resetStatisticsForPlayer");
         container.add(new ResetOverallHighScoresPanel(this), "resetOverallHighScores");
 
@@ -92,6 +94,8 @@ public class AppFrame extends JFrame {
             playerScreenPanel.refreshWelcomeText();
         } else if ("itemShop".equals(name)) {
             itemShopPanel.refresh();
+        } else if ("resetPasswordForPlayer".equals(name)) {
+            resetPasswordForPlayerPanel.refresh();
         }
     }
 
