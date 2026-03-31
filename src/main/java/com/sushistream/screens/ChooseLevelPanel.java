@@ -5,7 +5,6 @@ import com.sushistream.ButtonPainter;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -36,22 +35,32 @@ public class ChooseLevelPanel extends JPanel {
         JPanel levelsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 40, 0));
         levelsPanel.setOpaque(false);
 
-        for (int i = 1; i <= 3; i++) {
+        ImageID[] buttonImages = {ImageID.EASY_BUTTON_3, ImageID.MEDIUM_BUTTON_3, ImageID.HARD_BUTTON_3};
+        String[] buttonLabels = {"Easy", "Medium", "Hard"};
+
+        for (int i = 0; i < 3; i++) {
+            final int chosenLevel = i + 1;
+            
             JPanel levelHolder = new JPanel(new BorderLayout(0, 20));
             levelHolder.setOpaque(false);
             
-            // Gray square placeholder
-            JPanel square = new JPanel();
-            square.setPreferredSize(new Dimension(150, 150));
-            square.setBackground(UIStyle.BUTTON_COLOUR); // Light gray placeholder
+            // Image button
+            JButton levelBtn = new JButton();
+            ButtonPainter.paintButton(levelBtn, buttonImages[i]);
             
-            // Number label
-            JLabel numberLabel = new JLabel(String.valueOf(i), SwingConstants.CENTER);
-            numberLabel.setFont(UIStyle.HEADING_ONE);
-            numberLabel.setForeground(UIStyle.BLACK_COLOUR);
+            // Wire up the button to update level and go to gameplay
+            levelBtn.addActionListener(e -> {
+                frame.setCurrentLevel(chosenLevel);
+                frame.showScreen("gameplay");
+            });
             
-            levelHolder.add(square, BorderLayout.CENTER);
-            levelHolder.add(numberLabel, BorderLayout.SOUTH);
+            // Text label
+            JLabel textLabel = new JLabel(buttonLabels[i], SwingConstants.CENTER);
+            textLabel.setFont(UIStyle.HEADING_ONE);
+            textLabel.setForeground(UIStyle.BLACK_COLOUR);
+            
+            levelHolder.add(levelBtn, BorderLayout.CENTER);
+            levelHolder.add(textLabel, BorderLayout.SOUTH);
             
             levelsPanel.add(levelHolder);
         }
