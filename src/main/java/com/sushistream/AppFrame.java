@@ -18,6 +18,7 @@ public class AppFrame extends JFrame {
     private final AccountData accountData;
     private final PlayerScreenPanel playerScreenPanel;
     private String currentPlayerUsername;
+    private String inspectedPlayerUsername;
     private int currentLevel = 1;
 
     public AppFrame() {
@@ -112,5 +113,13 @@ public class AppFrame extends JFrame {
 
     public void setCurrentLevel(int level) {
         this.currentLevel = level;
+    }
+
+    public String getInspectedPlayerUsername() {
+        return inspectedPlayerUsername;
+    }
+
+    public void setInspectedPlayerUsername(String inspectedPlayerUsername) {
+        this.inspectedPlayerUsername = inspectedPlayerUsername;
     }
 }
