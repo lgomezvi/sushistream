@@ -1,13 +1,24 @@
 package com.sushistream;
 
+import com.sushistream.persistence.AccountData;
+import com.sushistream.persistence.AccountStore;
 import com.sushistream.screens.*;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.IOException;
 
 public class AppFrame extends JFrame {
 
     CardLayout layout = new CardLayout();
     JPanel container = new JPanel(layout);
+
+    private final AccountStore accountStore = new AccountStore();
+    private final AccountData accountData;
+    private final PlayerScreenPanel playerScreenPanel;
+    private String currentPlayerUsername;
+    private int currentLevel = 1;
 
     public AppFrame() {
 
@@ -16,10 +27,39 @@ public class AppFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
+        AccountData loaded;
+        try {
+            loaded = accountStore.load();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Could not load accounts: " + e.getMessage(),
+                    "SushiStream",
+                    JOptionPane.ERROR_MESSAGE);
+            loaded = new AccountData();
+        }
+        this.accountData = loaded;
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                try {
+                    accountStore.save(accountData);
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(
+                            AppFrame.this,
+                            "Could not save accounts: " + ex.getMessage(),
+                            "SushiStream",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
+
         container.add(new MainMenuPanel(this), "mainMenu");
         container.add(new MainMenuDataPanel(this), "mainMenuData");
         container.add(new LoginPanel(this), "login");
-        container.add(new PlayerScreenPanel(this), "playerScreen");
+        playerScreenPanel = new PlayerScreenPanel(this);
+        container.add(playerScreenPanel, "playerScreen");
         container.add(new ChooseLevelPanel(this), "chooseLevel");
         container.add(new GameplayPanel(this), "gameplay");
         container.add(new ResultsScreenPanel(this), "results");
@@ -45,5 +85,32 @@ public class AppFrame extends JFrame {
 
     public void showScreen(String name){
         layout.show(container, name);
+        if ("playerScreen".equals(name)) {
+            playerScreenPanel.refreshWelcomeText();
+        }
+    }
+
+    public AccountData getAccountData() {
+        return accountData;
+    }
+
+    public AccountStore getAccountStore() {
+        return accountStore;
+    }
+
+    public String getCurrentPlayerUsername() {
+        return currentPlayerUsername;
+    }
+
+    public void setCurrentPlayerUsername(String username) {
+        this.currentPlayerUsername = username;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(int level) {
+        this.currentLevel = level;
     }
 }

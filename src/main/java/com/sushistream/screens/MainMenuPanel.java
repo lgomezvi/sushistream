@@ -1,10 +1,113 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
-import javax.swing.*;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
+import com.sushistream.UIStyle;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 public class MainMenuPanel extends JPanel {
 
-    public MainMenuPanel(AppFrame frame){
+    public MainMenuPanel(AppFrame frame) {
+    setLayout(new BorderLayout(24, 24));
+        setBackground(UIStyle.WHITE_COLOUR);
+        setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
+
+    JLabel title = new JLabel("SushiStream!", SwingConstants.CENTER);
+        title.setFont(UIStyle.TITLE);
+        title.setForeground(UIStyle.BLACK_COLOUR);
+        add(title, BorderLayout.NORTH);
+
+    add(Box.createRigidArea(new Dimension(0, 140)), BorderLayout.CENTER);
+
+    JPanel buttonsRow = new JPanel(new GridLayout(1, 6, 28, 0));
+    buttonsRow.setOpaque(false);
+
+    buttonsRow.add(createMenuItem(
+        "Login",
+        ImageID.BEAR_BUTTON_3,
+        e -> frame.showScreen("login")));
+    buttonsRow.add(createMenuItem(
+        "High Scores",
+        ImageID.STAR_BUTTON_3,
+        e -> frame.showScreen("viewHighScores")));
+    buttonsRow.add(createMenuItem(
+        "How to Play",
+        ImageID.FISH_BUTTON_3,
+        e -> frame.showScreen("howToPlay")));
+    buttonsRow.add(createMenuItem(
+        "Admin Controls",
+        ImageID.LOCK_BUTTON_3,
+        e -> frame.showScreen("adminLogin")));
+    buttonsRow.add(createMenuItem(
+        "Learn More",
+        ImageID.HEART_BUTTON_3,
+        e -> frame.showScreen("mainMenuData")));
+    buttonsRow.add(createMenuItem(
+        "Exit",
+        ImageID.DOOR_BUTTON_3,
+        e -> confirmExit()));
+
+    add(buttonsRow, BorderLayout.SOUTH);
+    }
+
+    private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
+    JPanel item = new JPanel();
+    item.setOpaque(false);
+    item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
+
+    JButton button = new JButton();
+    button.setOpaque(false);
+    button.setContentAreaFilled(false);
+    button.setBorder(BorderFactory.createEmptyBorder());
+    ButtonPainter.paintButton(button, iconKey);
+    button.setAlignmentX(Component.CENTER_ALIGNMENT);
+    button.addActionListener(action);
+
+    JLabel label = new JLabel(labelText, SwingConstants.CENTER);
+    label.setFont(UIStyle.BODY_TEXT);
+    label.setForeground(UIStyle.BLACK_COLOUR);
+    label.setAlignmentX(Component.CENTER_ALIGNMENT);
+    label.setPreferredSize(new Dimension(140, 52));
+    label.setMaximumSize(new Dimension(140, 52));
+
+    item.add(button);
+    item.add(Box.createRigidArea(new Dimension(0, 12)));
+    item.add(label);
+    return item;
+    }
+
+    /**
+     * Confirms if the user wants to exit the application.
+     */
+    private void confirmExit() {
+    JLabel message = new JLabel("Are you sure you want to exit SushiStream?", SwingConstants.CENTER);
+    message.setFont(UIStyle.BODY_TEXT);
+    message.setForeground(UIStyle.BLACK_COLOUR);
+
+    int choice = JOptionPane.showOptionDialog(
+        this,
+        message,
+        "Confirm Exit",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        new String[] {"Exit", "Cancel"},
+        "Cancel");
+
+    if (choice == JOptionPane.YES_OPTION) {
+        System.exit(0);
+    }
     }
 }

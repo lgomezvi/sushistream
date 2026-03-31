@@ -1,0 +1,16 @@
+{
+  "players": [
+    {
+      "username": "demo",
+      "password": "demo",
+      "musicEnabled": true,
+      "sfxEnabled": true
+    }
+  ],
+  "admins": [
+    {
+      "username": "admin",
+      "password": "yay"
+    }
+  ]
+}

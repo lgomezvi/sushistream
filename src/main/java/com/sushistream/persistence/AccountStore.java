@@ -1,0 +1,116 @@
+package com.sushistream.persistence;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.sushistream.accounts.Admin;
+import com.sushistream.accounts.Player;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class AccountStore {
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+    private final Path path;
+
+    public AccountStore() {
+        this(Path.of("data", "accounts.json"));
+    }
+
+    public AccountStore(Path path) {
+        this.path = path;
+    }
+
+    public Path getPath() {
+        return path;
+    }
+
+    public AccountData load() throws IOException {
+        AccountData data = new AccountData();
+        if (!Files.exists(path)) {
+            return data;
+        }
+        String json = Files.readString(path, StandardCharsets.UTF_8);
+        if (json.isBlank()) {
+            return data;
+        }
+        Root root = GSON.fromJson(json, Root.class);
+        if (root == null) {
+            return data;
+        }
+        if (root.players != null) {
+            for (PlayerRow row : root.players) {
+                if (row == null || row.username == null || row.username.isBlank()) {
+                    continue;
+                }
+                String pass = row.password != null ? row.password : "";
+                Player player = new Player(row.username, pass);
+                boolean music = row.musicEnabled != null ? row.musicEnabled : true;
+                boolean sfx = row.sfxEnabled != null ? row.sfxEnabled : true;
+                player.applyAudioSettings(music, sfx);
+                data.getPlayers().put(row.username, player);
+            }
+        }
+        if (root.admins != null) {
+            for (AdminRow row : root.admins) {
+                if (row == null || row.username == null || row.username.isBlank()) {
+                    continue;
+                }
+                String pass = row.password != null ? row.password : "";
+                Admin admin = new Admin(row.username, pass);
+                data.getAdmins().put(row.username, admin);
+            }
+        }
+        return data;
+    }
+
+    public void save(AccountData data) throws IOException {
+        if (data == null) {
+            throw new IllegalArgumentException("data");
+        }
+        Path parent = path.getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        Root root = new Root();
+        root.players = new ArrayList<>();
+        root.admins = new ArrayList<>();
+        for (Player player : data.getPlayers().values()) {
+            PlayerRow row = new PlayerRow();
+            row.username = player.getUsername();
+            row.password = player.getPassword();
+            row.musicEnabled = player.isMusicEnabled();
+            row.sfxEnabled = player.isSfxEnabled();
+            root.players.add(row);
+        }
+        for (Admin admin : data.getAdmins().values()) {
+            AdminRow row = new AdminRow();
+            row.username = admin.getUsername();
+            row.password = admin.getPassword();
+            root.admins.add(row);
+        }
+        String json = GSON.toJson(root);
+        Files.writeString(path, json, StandardCharsets.UTF_8);
+    }
+
+    private static class Root {
+        List<PlayerRow> players;
+        List<AdminRow> admins;
+    }
+
+    private static class PlayerRow {
+        String username;
+        String password;
+        Boolean musicEnabled;
+        Boolean sfxEnabled;
+    }
+
+    private static class AdminRow {
+        String username;
+        String password;
+    }
+}
