@@ -7,6 +7,10 @@ public class Player extends Account {
     private boolean musicEnabled = true;
     private boolean sfxEnabled = true;
 
+    private long points = 5000;
+    private java.util.Set<com.sushistream.ImageID> ownedAccessories = new java.util.HashSet<>();
+    private com.sushistream.ImageID equippedAccessory = null;
+
     public Player(String username, String password) {
         super(username, password);
         this.stats = new Object();
@@ -50,5 +54,47 @@ public class Player extends Account {
 
     public void resetStats() {
         // stats class will be wired once implemented.
+    }
+
+    public long getPoints() {
+        return points;
+    }
+
+    public void setPoints(long points) {
+        this.points = points;
+    }
+
+    public java.util.Set<com.sushistream.ImageID> getOwnedAccessories() {
+        return ownedAccessories;
+    }
+
+    public void setOwnedAccessories(java.util.Set<com.sushistream.ImageID> ownedAccessories) {
+        this.ownedAccessories = ownedAccessories;
+    }
+
+    public com.sushistream.ImageID getEquippedAccessory() {
+        return equippedAccessory;
+    }
+
+    public void setEquippedAccessory(com.sushistream.ImageID equippedAccessory) {
+        this.equippedAccessory = equippedAccessory;
+    }
+
+    public boolean purchaseAccessory(com.sushistream.ImageID id, int price) {
+        if (points >= price && !ownedAccessories.contains(id)) {
+            points -= price;
+            ownedAccessories.add(id);
+            return true;
+        }
+        return false;
+    }
+
+    public void toggleEquip(com.sushistream.ImageID id) {
+        if (!ownedAccessories.contains(id)) return;
+        if (equippedAccessory == id) {
+            equippedAccessory = null;
+        } else {
+            equippedAccessory = id;
+        }
     }
 }

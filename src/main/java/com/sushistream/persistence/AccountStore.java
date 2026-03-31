@@ -52,6 +52,21 @@ public final class AccountStore {
                 boolean music = row.musicEnabled != null ? row.musicEnabled : true;
                 boolean sfx = row.sfxEnabled != null ? row.sfxEnabled : true;
                 player.applyAudioSettings(music, sfx);
+                player.setPoints(row.points != null ? row.points : 5000);
+                if (row.ownedAccessories != null) {
+                    java.util.Set<com.sushistream.ImageID> owned = new java.util.HashSet<>();
+                    for (String s : row.ownedAccessories) {
+                        try {
+                            owned.add(com.sushistream.ImageID.valueOf(s));
+                        } catch (Exception ignored) {}
+                    }
+                    player.setOwnedAccessories(owned);
+                }
+                if (row.equippedAccessory != null) {
+                    try {
+                        player.setEquippedAccessory(com.sushistream.ImageID.valueOf(row.equippedAccessory));
+                    } catch (Exception ignored) {}
+                }
                 data.getPlayers().put(row.username, player);
             }
         }
@@ -85,6 +100,14 @@ public final class AccountStore {
             row.password = player.getPassword();
             row.musicEnabled = player.isMusicEnabled();
             row.sfxEnabled = player.isSfxEnabled();
+            row.points = player.getPoints();
+            row.ownedAccessories = new ArrayList<>();
+            for (com.sushistream.ImageID id : player.getOwnedAccessories()) {
+                row.ownedAccessories.add(id.name());
+            }
+            if (player.getEquippedAccessory() != null) {
+                row.equippedAccessory = player.getEquippedAccessory().name();
+            }
             root.players.add(row);
         }
         for (Admin admin : data.getAdmins().values()) {
@@ -107,6 +130,9 @@ public final class AccountStore {
         String password;
         Boolean musicEnabled;
         Boolean sfxEnabled;
+        Long points;
+        List<String> ownedAccessories;
+        String equippedAccessory;
     }
 
     private static class AdminRow {

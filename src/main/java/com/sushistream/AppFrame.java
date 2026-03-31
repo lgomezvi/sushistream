@@ -17,6 +17,7 @@ public class AppFrame extends JFrame {
     private final AccountStore accountStore = new AccountStore();
     private final AccountData accountData;
     private final PlayerScreenPanel playerScreenPanel;
+    private final ItemShopPanel itemShopPanel;
     private String currentPlayerUsername;
     private int currentLevel = 1;
 
@@ -64,7 +65,8 @@ public class AppFrame extends JFrame {
         container.add(new GameplayPanel(this), "gameplay");
         container.add(new ResultsScreenPanel(this), "results");
         container.add(new TypingStatisticsPanel(this), "typingStatistics");
-        container.add(new ItemShopPanel(this), "itemShop");
+        itemShopPanel = new ItemShopPanel(this);
+        container.add(itemShopPanel, "itemShop");
         container.add(new ViewHighScoresPanel(this), "viewHighScores");
         container.add(new HowToPlayScreenPanel(this), "howToPlay");
         container.add(new AdminLoginPanel(this), "adminLogin");
@@ -87,6 +89,8 @@ public class AppFrame extends JFrame {
         layout.show(container, name);
         if ("playerScreen".equals(name)) {
             playerScreenPanel.refreshWelcomeText();
+        } else if ("itemShop".equals(name)) {
+            itemShopPanel.refresh();
         }
     }
 
