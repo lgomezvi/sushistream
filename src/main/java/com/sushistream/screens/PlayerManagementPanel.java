@@ -12,8 +12,13 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -25,7 +30,11 @@ import javax.swing.SwingConstants;
 
 public class PlayerManagementPanel extends JPanel {
 
+    private final AppFrame frame;
+    private final JPanel gridPanel;
+
     public PlayerManagementPanel(AppFrame frame) {
+        this.frame = frame;
         setLayout(new BorderLayout(16, 16));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(40, 48, 40, 48));
@@ -37,34 +46,20 @@ public class PlayerManagementPanel extends JPanel {
         add(title, BorderLayout.NORTH);
 
         // Center scroll area
-        JPanel gridPanel = new JPanel();
+        gridPanel = new JPanel();
         gridPanel.setLayout(new GridLayout(0, 4, 32, 48)); // 4 columns, horizontal and vertical gaps
         gridPanel.setOpaque(false);
 
-        // 1. Create New Account
-        JPanel createAccountItem = createPlayerBox("+", "<html><center>Create New<br>Account</center></html>", true);
-        createAccountItem.addMouseListener(new MouseAdapter() {
-            public void mouseClicked(MouseEvent e) {
-                frame.showScreen("createNewAccount");
-            }
-            public void mouseEntered(MouseEvent e) {
-                createAccountItem.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        // Populate grid initially
+        refreshGrid();
+
+        // Ensure we refresh when the user navigates to this screen
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                refreshGrid();
             }
         });
-        gridPanel.add(createAccountItem);
-
-        // Dummy players
-        char[] letters = {'a', 'b', 'c', 'd', 'e', 'f', 'g'};
-        for (char c : letters) {
-            JPanel playerItem = createPlayerBox("", "player " + c, false);
-            gridPanel.add(playerItem);
-        }
-        
-        // Add a few extra to demonstrate scrolling functionality
-        for (int i = 1; i <= 8; i++) {
-            JPanel playerItem = createPlayerBox("", "player " + (i + 7), false);
-            gridPanel.add(playerItem);
-        }
 
         // Wrap the gridPanel in a FlowLayout so it doesn't stretch vertically
         JPanel containerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -89,6 +84,47 @@ public class PlayerManagementPanel extends JPanel {
 
         bottomPanel.add(backBtn);
         add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    private void refreshGrid() {
+        gridPanel.removeAll();
+
+        // 1. Create New Account Feature
+        JPanel createAccountItem = createPlayerBox("+", "<html><center>Create New<br>Account</center></html>", true);
+        createAccountItem.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                frame.showScreen("createNewAccount");
+            }
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                createAccountItem.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            }
+        });
+        gridPanel.add(createAccountItem);
+
+        // 2. Dynamically pull actual players from accounts
+        List<String> usernames = new ArrayList<>(frame.getAccountData().getPlayers().keySet());
+        Collections.sort(usernames); // Optional, sorts them alphabetically!
+
+        for (String username : usernames) {
+            JPanel playerItem = createPlayerBox("", username, false);
+            playerItem.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    frame.setInspectedPlayerUsername(username);
+                    frame.showScreen("playerAdminControls");
+                }
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    playerItem.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                }
+            });
+            gridPanel.add(playerItem);
+        }
+
+        gridPanel.revalidate();
+        gridPanel.repaint();
     }
 
     private JPanel createPlayerBox(String boxText, String labelText, boolean isPlus) {
