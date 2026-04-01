@@ -20,7 +20,7 @@ public class ButtonPainter {
         // Get Key as String:
         String id = key.name();
         // Check if Button Asset:
-        if (!id.endsWith("BUTTON_3")) System.out.println("Please choose a button asset with 3 frames!");
+        if (!id.endsWith("_3")) System.out.println("Please choose a button asset with 3 frames!");
 
         // Get Button Sprite:
         Sprite buttonSprite = SpriteLibrary.getSprite(key);
