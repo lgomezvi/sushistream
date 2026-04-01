@@ -5,11 +5,12 @@
       "password": "g",
       "musicEnabled": true,
       "sfxEnabled": true,
-      "points": 300,
+      "highScore": 1200,
+      "coins": 300,
       "ownedAccessories": [
         "CROWN_2",
-        "TOP_HAT_2",
-        "BOW_YELLOW_2"
+        "BOW_YELLOW_2",
+        "TOP_HAT_2"
       ],
       "equippedAccessory": "CROWN_2"
     },
@@ -18,7 +19,8 @@
       "password": "cc",
       "musicEnabled": true,
       "sfxEnabled": true,
-      "points": 5000,
+      "highScore": 450,
+      "coins": 5000,
       "ownedAccessories": []
     },
     {
@@ -26,13 +28,15 @@
       "password": "demo1",
       "musicEnabled": true,
       "sfxEnabled": true,
-      "points": 300,
+      "highScore": 300,
+      "coins": 0,
       "ownedAccessories": [
         "CROWN_2",
-        "TOP_HAT_2",
-        "BOW_YELLOW_2"
+        "BOW_YELLOW_2",
+        "MONOCLE_2",
+        "TOP_HAT_2"
       ],
-      "equippedAccessory": "CROWN_2"
+      "equippedAccessory": "TOP_HAT_2"
     }
   ],
   "admins": [
