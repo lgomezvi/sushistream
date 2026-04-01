@@ -7,6 +7,10 @@ public class Player extends Account {
     private boolean musicEnabled = true;
     private boolean sfxEnabled = true;
 
+    private boolean easyUnlocked = true;
+    private boolean mediumUnlocked = false;
+    private boolean hardUnlocked = false;
+
     private long points = 5000;
     private java.util.Set<com.sushistream.ImageID> ownedAccessories = new java.util.HashSet<>();
     private com.sushistream.ImageID equippedAccessory = null;
@@ -41,6 +45,30 @@ public class Player extends Account {
     public void toggleAudio() {
         musicEnabled = !musicEnabled;
         sfxEnabled = !sfxEnabled;
+    }
+
+    public boolean isEasyUnlocked() {
+        return easyUnlocked;
+    }
+
+    public void setEasyUnlocked(boolean easyUnlocked) {
+        this.easyUnlocked = easyUnlocked;
+    }
+
+    public boolean isMediumUnlocked() {
+        return mediumUnlocked;
+    }
+
+    public void setMediumUnlocked(boolean mediumUnlocked) {
+        this.mediumUnlocked = mediumUnlocked;
+    }
+
+    public boolean isHardUnlocked() {
+        return hardUnlocked;
+    }
+
+    public void setHardUnlocked(boolean hardUnlocked) {
+        this.hardUnlocked = hardUnlocked;
     }
 
     public void applyAudioSettings(boolean musicEnabled, boolean sfxEnabled) {
