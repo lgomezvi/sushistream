@@ -50,6 +50,21 @@ public class ChooseLevelPanel extends JPanel {
             
             // Wire up the button to update level and go to gameplay
             levelBtn.addActionListener(e -> {
+                String username = frame.getCurrentPlayerUsername();
+                if (username != null) {
+                    com.sushistream.accounts.Player p = frame.getAccountData().getPlayers().get(username);
+                    if (p != null) {
+                        boolean canPlay = false;
+                        if (chosenLevel == 1 && p.isEasyUnlocked()) canPlay = true;
+                        else if (chosenLevel == 2 && p.isMediumUnlocked()) canPlay = true;
+                        else if (chosenLevel == 3 && p.isHardUnlocked()) canPlay = true;
+                        
+                        if (!canPlay) {
+                            javax.swing.JOptionPane.showMessageDialog(ChooseLevelPanel.this, "you have to unlock this level first");
+                            return;
+                        }
+                    }
+                }
                 frame.setCurrentLevel(chosenLevel);
                 frame.showScreen("gameplay");
             });

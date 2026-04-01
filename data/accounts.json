@@ -6,6 +6,9 @@
       "musicEnabled": true,
       "sfxEnabled": true,
       "points": 300,
+      "easyUnlocked": true,
+      "mediumUnlocked": true,
+      "hardUnlocked": true,
       "ownedAccessories": [
         "CROWN_2",
         "TOP_HAT_2",
@@ -19,6 +22,9 @@
       "musicEnabled": true,
       "sfxEnabled": true,
       "points": 5000,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
       "ownedAccessories": []
     },
     {
@@ -27,6 +33,9 @@
       "musicEnabled": true,
       "sfxEnabled": true,
       "points": 300,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
       "ownedAccessories": [
         "CROWN_2",
         "TOP_HAT_2",

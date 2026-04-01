@@ -53,6 +53,12 @@ public final class AccountStore {
                 boolean sfx = row.sfxEnabled != null ? row.sfxEnabled : true;
                 player.applyAudioSettings(music, sfx);
                 player.setPoints(row.points != null ? row.points : 5000);
+                boolean easy = row.easyUnlocked != null ? row.easyUnlocked : true;
+                boolean medium = row.mediumUnlocked != null ? row.mediumUnlocked : false;
+                boolean hard = row.hardUnlocked != null ? row.hardUnlocked : false;
+                player.setEasyUnlocked(easy);
+                player.setMediumUnlocked(medium);
+                player.setHardUnlocked(hard);
                 if (row.ownedAccessories != null) {
                     java.util.Set<com.sushistream.ImageID> owned = new java.util.HashSet<>();
                     for (String s : row.ownedAccessories) {
@@ -101,6 +107,9 @@ public final class AccountStore {
             row.musicEnabled = player.isMusicEnabled();
             row.sfxEnabled = player.isSfxEnabled();
             row.points = player.getPoints();
+            row.easyUnlocked = player.isEasyUnlocked();
+            row.mediumUnlocked = player.isMediumUnlocked();
+            row.hardUnlocked = player.isHardUnlocked();
             row.ownedAccessories = new ArrayList<>();
             for (com.sushistream.ImageID id : player.getOwnedAccessories()) {
                 row.ownedAccessories.add(id.name());
@@ -131,6 +140,9 @@ public final class AccountStore {
         Boolean musicEnabled;
         Boolean sfxEnabled;
         Long points;
+        Boolean easyUnlocked;
+        Boolean mediumUnlocked;
+        Boolean hardUnlocked;
         List<String> ownedAccessories;
         String equippedAccessory;
     }
