@@ -113,7 +113,7 @@ public class HowToPlayScreenPanel extends JPanel {
 
         // The Shop
         addHeader("The Shop", UIStyle.HEADING_ONE);
-        addBody("All those points you earn aren't just for the leaderboard. Head to the Item Shop from the main menu to spend your points on fun accessories for your character!");
+        addBody("All those points you earn aren't just for the leaderboard. They also convert into coins! Head to the Item Shop from the main menu to spend your coins on fun accessories for your character!");
     }
 
     /**

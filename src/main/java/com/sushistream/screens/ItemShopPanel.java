@@ -14,7 +14,7 @@ import javax.swing.*;
 public class ItemShopPanel extends JPanel {
 
     private final AppFrame frame;
-    private final JLabel pointsLabel;
+    private final JLabel coinsLabel;
     private final JPanel itemsGrid;
     private final Map<ImageID, Integer> itemPrices = new HashMap<>();
     private final Map<ImageID, ImageID> iconToAccessory = new HashMap<>();
@@ -45,10 +45,10 @@ public class ItemShopPanel extends JPanel {
         title.setForeground(UIStyle.BLACK_COLOUR);
         header.add(title, BorderLayout.WEST);
 
-        pointsLabel = new JLabel("Points: 0", SwingConstants.RIGHT);
-        pointsLabel.setFont(UIStyle.HEADING_ONE);
-        pointsLabel.setForeground(UIStyle.ACCENT2_COLOUR);
-        header.add(pointsLabel, BorderLayout.EAST);
+        coinsLabel = new JLabel("Coins: 0", SwingConstants.RIGHT);
+        coinsLabel.setFont(UIStyle.HEADING_ONE);
+        coinsLabel.setForeground(UIStyle.ACCENT2_COLOUR);
+        header.add(coinsLabel, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
 
         // Items Grid
@@ -77,7 +77,7 @@ public class ItemShopPanel extends JPanel {
         if (player == null)
             return;
 
-        pointsLabel.setText("Points: " + player.getPoints());
+        coinsLabel.setText("Coins: " + player.getCoins());
 
         itemsGrid.removeAll();
         for (ImageID iconId : new ImageID[] { 
@@ -141,9 +141,9 @@ public class ItemShopPanel extends JPanel {
             statusText = "Owned";
             statusColor = UIStyle.BLACK_COLOUR;
         } else {
-            statusText = price + " Points";
-            statusColor = (player.getPoints() >= price) ? UIStyle.ACCENT1_COLOUR : Color.GRAY;
-            if (player.getPoints() < price) {
+            statusText = price + " Coins";
+            statusColor = (player.getCoins() >= price) ? UIStyle.ACCENT1_COLOUR : Color.GRAY;
+            if (player.getCoins() < price) {
                 actionButton.setEnabled(false);
             }
         }
