@@ -17,19 +17,25 @@ public class ItemShopPanel extends JPanel {
     private final JLabel pointsLabel;
     private final JPanel itemsGrid;
     private final Map<ImageID, Integer> itemPrices = new HashMap<>();
+    private final Map<ImageID, ImageID> iconToAccessory = new HashMap<>();
 
     public ItemShopPanel(AppFrame frame) {
         this.frame = frame;
 
-        // Define prices (at least 1000 points)
-        itemPrices.put(ImageID.TOP_HAT_2, 1000);
-        itemPrices.put(ImageID.BOW_YELLOW_2, 1200);
-        itemPrices.put(ImageID.CROWN_2, 2500);
-        itemPrices.put(ImageID.MONOCLE_2, 1500);
+        // Define prices and mapping
+        iconToAccessory.put(ImageID.ICON_TOP_HAT_3, ImageID.TOP_HAT_2);
+        iconToAccessory.put(ImageID.ICON_BOW_YELLOW_3, ImageID.BOW_YELLOW_2);
+        iconToAccessory.put(ImageID.ICON_CROWN_3, ImageID.CROWN_2);
+        iconToAccessory.put(ImageID.ICON_MONOCLE_3, ImageID.MONOCLE_2);
 
-        setLayout(new BorderLayout(32, 32));
+        itemPrices.put(ImageID.ICON_TOP_HAT_3, 1000);
+        itemPrices.put(ImageID.ICON_BOW_YELLOW_3, 1200);
+        itemPrices.put(ImageID.ICON_CROWN_3, 2500);
+        itemPrices.put(ImageID.ICON_MONOCLE_3, 1500);
+
+        setLayout(new BorderLayout(16, 16));
         setBackground(UIStyle.WHITE_COLOUR);
-        setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
+        setBorder(BorderFactory.createEmptyBorder(16, 48, 16, 48));
 
         // Header
         JPanel header = new JPanel(new BorderLayout());
@@ -46,7 +52,7 @@ public class ItemShopPanel extends JPanel {
         add(header, BorderLayout.NORTH);
 
         // Items Grid
-        itemsGrid = new JPanel(new GridLayout(2, 2, 32, 32));
+        itemsGrid = new JPanel(new GridLayout(2, 2, 16, 16));
         itemsGrid.setOpaque(false);
         add(itemsGrid, BorderLayout.CENTER);
 
@@ -74,120 +80,80 @@ public class ItemShopPanel extends JPanel {
         pointsLabel.setText("Points: " + player.getPoints());
 
         itemsGrid.removeAll();
-        for (ImageID id : new ImageID[] { ImageID.TOP_HAT_2, ImageID.BOW_YELLOW_2, ImageID.CROWN_2,
-                ImageID.MONOCLE_2 }) {
-            itemsGrid.add(createItemCard(player, id));
+        for (ImageID iconId : new ImageID[] { 
+            ImageID.ICON_TOP_HAT_3, 
+            ImageID.ICON_BOW_YELLOW_3, 
+            ImageID.ICON_CROWN_3,
+            ImageID.ICON_MONOCLE_3 
+        }) {
+            itemsGrid.add(createItemCard(player, iconId));
         }
 
         revalidate();
         repaint();
     }
 
-    private JPanel createItemCard(Player player, ImageID id) {
-        JPanel card = new JPanel(new BorderLayout(10, 10));
-        card.setBackground(new Color(248, 248, 248));
-        card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(210, 210, 210), 1),
-                BorderFactory.createEmptyBorder(15, 15, 15, 15)));
+    private JPanel createItemCard(Player player, ImageID iconId) {
+        ImageID accessoryId = iconToAccessory.get(iconId);
+        
+        JPanel card = new JPanel(new BorderLayout(4, 4));
+        card.setOpaque(false);
 
         // Accessory Name (NORTH)
-        String name = id.name().replace("_2", "").replace("_", " ");
+        String name = iconId.name()
+                .replace("ICON_", "")
+                .replace("_3", "")
+                .replace("_", " ");
         JLabel nameLabel = new JLabel(name, SwingConstants.CENTER);
         nameLabel.setFont(UIStyle.HEADING_TWO);
         card.add(nameLabel, BorderLayout.NORTH);
 
-        // Accessory Icon (CENTER)
-        // Load image directly from resources — spritesheets are 1720x320 with small pixel art near centre-left
-        java.awt.image.BufferedImage iconImg = null;
-        try {
-            java.net.URL imgUrl = getClass().getResource("/images/" + id.name() + ".png");
-            java.awt.image.BufferedImage sheet = javax.imageio.ImageIO.read(imgUrl);
-            // Each sheet has 2 frames side-by-side. First frame occupies left half.
-            // The actual accessory art sits inside the frame — crop tightly around visible pixels.
-            int frameW = sheet.getWidth() / 2;
-            int frameH = sheet.getHeight();
-            // Crop the first frame from the sheet
-            java.awt.image.BufferedImage firstFrame = sheet.getSubimage(0, 0, frameW, frameH);
-            // Find bounding box of non-transparent pixels
-            int minX = frameW, minY = frameH, maxX = 0, maxY = 0;
-            for (int y = 0; y < frameH; y++) {
-                for (int x = 0; x < frameW; x++) {
-                    int alpha = (firstFrame.getRGB(x, y) >> 24) & 0xFF;
-                    if (alpha > 0) {
-                        if (x < minX) minX = x;
-                        if (y < minY) minY = y;
-                        if (x > maxX) maxX = x;
-                        if (y > maxY) maxY = y;
-                    }
-                }
-            }
-            if (maxX >= minX && maxY >= minY) {
-                // Add small padding around the content
-                int pad = 4;
-                minX = Math.max(0, minX - pad);
-                minY = Math.max(0, minY - pad);
-                maxX = Math.min(frameW - 1, maxX + pad);
-                maxY = Math.min(frameH - 1, maxY + pad);
-                java.awt.image.BufferedImage cropped = firstFrame.getSubimage(minX, minY, maxX - minX + 1, maxY - minY + 1);
-                // Scale proportionally to fit within 48x48
-                int targetSize = 48;
-                int cropW = cropped.getWidth();
-                int cropH = cropped.getHeight();
-                double scale = Math.min((double) targetSize / cropW, (double) targetSize / cropH);
-                int drawW = (int) (cropW * scale);
-                int drawH = (int) (cropH * scale);
-                int offsetX = (targetSize - drawW) / 2;
-                int offsetY = (targetSize - drawH) / 2;
-                iconImg = new java.awt.image.BufferedImage(targetSize, targetSize, java.awt.image.BufferedImage.TYPE_INT_ARGB);
-                java.awt.Graphics2D g2d = iconImg.createGraphics();
-                g2d.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-                g2d.drawImage(cropped, offsetX, offsetY, drawW, drawH, null);
-                g2d.dispose();
-            }
-        } catch (Exception ex) {
-            System.out.println("Failed to load icon for " + id.name() + ": " + ex.getMessage());
-        }
-        JLabel iconLabel = new JLabel(iconImg != null ? new ImageIcon(iconImg) : null, SwingConstants.CENTER);
-        iconLabel.setPreferredSize(new Dimension(60, 60));
-        card.add(iconLabel, BorderLayout.CENTER);
-
-        // Bottom section for Price and Button (SOUTH)
-        JPanel bottomSection = new JPanel(new GridLayout(2, 1, 5, 5));
-        bottomSection.setOpaque(false);
-
-        int price = itemPrices.getOrDefault(id, 1000);
-        boolean owned = player.getOwnedAccessories().contains(id);
-        boolean equipped = player.getEquippedAccessory() == id;
-
-        // Price or Status label
-        JLabel statusLabel = new JLabel(owned ? (equipped ? "Equipped" : "Owned") : price + " Points",
-                SwingConstants.CENTER);
-        statusLabel.setFont(UIStyle.BODY_TEXT);
-        bottomSection.add(statusLabel);
-
-        // Action Button
+        // Action Button using visual icon (CENTER)
         JButton actionButton = new JButton();
-        actionButton.setFont(UIStyle.BODY_TEXT);
-        actionButton.setFocusPainted(false);
+        actionButton.setOpaque(false);
+        actionButton.setContentAreaFilled(false);
+        actionButton.setBorder(BorderFactory.createEmptyBorder());
+        ButtonPainter.paintButton(actionButton, iconId);
 
-        if (!owned) {
-            actionButton.setText("Buy Item");
-            actionButton.setEnabled(player.getPoints() >= price);
-            actionButton.addActionListener(e -> {
-                if (player.purchaseAccessory(id, price)) {
+        boolean owned = player.getOwnedAccessories().contains(accessoryId);
+        boolean equipped = player.getEquippedAccessory() == accessoryId;
+        int price = itemPrices.getOrDefault(iconId, 1000);
+
+        actionButton.addActionListener(e -> {
+            if (!owned) {
+                if (player.purchaseAccessory(accessoryId, price)) {
                     refresh();
                 }
-            });
-        } else {
-            actionButton.setText(equipped ? "Unequip" : "Equip");
-            actionButton.addActionListener(e -> {
-                player.toggleEquip(id);
+            } else {
+                player.toggleEquip(accessoryId);
                 refresh();
-            });
-        }
-        bottomSection.add(actionButton);
+            }
+        });
+        card.add(actionButton, BorderLayout.CENTER);
 
-        card.add(bottomSection, BorderLayout.SOUTH);
+        // Status Label (SOUTH)
+        String statusText;
+        Color statusColor;
+        if (equipped) {
+            statusText = "Equipped";
+            statusColor = UIStyle.ACCENT2_COLOUR;
+        } else if (owned) {
+            statusText = "Owned";
+            statusColor = UIStyle.BLACK_COLOUR;
+        } else {
+            statusText = price + " Points";
+            statusColor = (player.getPoints() >= price) ? UIStyle.ACCENT1_COLOUR : Color.GRAY;
+            if (player.getPoints() < price) {
+                actionButton.setEnabled(false);
+            }
+        }
+
+        JLabel statusLabel = new JLabel(statusText, SwingConstants.CENTER);
+        statusLabel.setFont(UIStyle.BODY_TEXT);
+        statusLabel.setForeground(statusColor);
+        card.add(statusLabel, BorderLayout.SOUTH);
+
         return card;
     }
 }
+
