@@ -42,6 +42,10 @@ public class PlayerScreenPanel extends JPanel {
                 "New<br>Game",
                 ImageID.BEAR_BUTTON_3,
                 e -> {
+                    String username = frame.getCurrentPlayerUsername();
+                    if (username != null) {
+                        com.sushistream.accounts.Player p = frame.getAccountData().getPlayers().get(username);
+                    }
                     frame.setCurrentLevel(1);
                     frame.showScreen("gameplay");
                 }));
