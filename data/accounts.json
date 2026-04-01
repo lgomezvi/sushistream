@@ -5,8 +5,13 @@
       "password": "g",
       "musicEnabled": true,
       "sfxEnabled": true,
-      "points": 5000,
-      "ownedAccessories": []
+      "points": 300,
+      "ownedAccessories": [
+        "CROWN_2",
+        "TOP_HAT_2",
+        "BOW_YELLOW_2"
+      ],
+      "equippedAccessory": "CROWN_2"
     },
     {
       "username": "clara",
