@@ -89,4 +89,31 @@ public class ScoreCalculatorTest {
         int finalScore = calculator.applySushiFrenzyMultiplier(baseScore, false);
         assertEquals(150, finalScore, "Inactive Sushi Frenzy should not modify score.");
     }
+
+    // --- Boundary Edge Cases ---
+
+    @Test
+    void testShortWordBonusPenaltyIsCapped() {
+        // Level 2 Baseline = 5 characters.
+        // A 3 character word should yield 0 bonus, NOT a mathematical penalty (e.g., -40 points).
+        // Score = 100 base. 1.0 accuracy. 1.0 speed.
+        int score = calculator.calculateWordScore(100, 3, 2, 0, 0, 10);
+        assertEquals(100, score, "Bonus calculations should strictly ignore mathematical negatives for short length words.");
+    }
+
+    @Test
+    void testSpeedMultiplierAtExactZeroTime() {
+        // Remaining time is exactly 0. 
+        // multiplier = 1 + (0/10) = 1.0x
+        int score = calculator.calculateWordScore(100, 4, 1, 0, 0, 10);
+        assertEquals(100, score, "Speed multiplier should precisely be 1.0x at the literal split second of 0 remaining time.");
+    }
+
+    @Test
+    void testNegativeTimeRemainingIsRejected() {
+        // Remaining time = -2 seconds. Should trigger failure state or mathematical lock bounds.
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculator.calculateWordScore(100, 4, 1, 0, -2, 10);
+        }, "Negative bounds should be caught and explicitly rejected by the calculator engine.");
+    }
 }

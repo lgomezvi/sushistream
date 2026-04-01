@@ -54,4 +54,33 @@ public class GameMechanicsTest {
             mechanics.handleFoodWasteStrike(currentStrikes, hasLifesaver);
         }, "Should throw an exception or trigger fail state when strikes reach 3.");
     }
+
+    // --- Boundary Edge Cases ---
+
+    @Test
+    void testLifesaverStackingIsCapped() {
+        int maximumLifesavers = 1;
+
+        // Player types 20 words perfectly.
+        mechanics.checkLifesaverTrigger(10);
+        mechanics.checkLifesaverTrigger(20);
+
+        int accumulatedLifesavers = mechanics.getActiveLifesavers();
+        assertEquals(maximumLifesavers, accumulatedLifesavers, "Lifesavers should not stack beyond 1 to prevent overpowered gameplay.");
+    }
+
+    @Test
+    void testSushiFrenzyExpiresExactlyAfterTenSeconds() {
+        mechanics.triggerSushiFrenzy();
+        
+        // Inside window
+        assertTrue(mechanics.isSushiFrenzyActive(5.0), "Frenzy should be active at t=5s.");
+        assertTrue(mechanics.isSushiFrenzyActive(9.9), "Frenzy should be active at t=9.9s.");
+        
+        // Exact boundary
+        assertFalse(mechanics.isSushiFrenzyActive(10.0), "Frenzy should immediately expire at exactly t=10.0s.");
+        
+        // Outside window
+        assertFalse(mechanics.isSushiFrenzyActive(11.0), "Frenzy should be inactive after t=10s.");
+    }
 }

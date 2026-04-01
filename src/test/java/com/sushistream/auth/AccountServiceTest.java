@@ -79,4 +79,22 @@ public class AccountServiceTest {
         assertEquals(0.0, accountService.getAccuracyPercentage("VeteranPlayer"), "Accuracy should be zeroed.");
         assertEquals(0, accountService.getErrorCount("VeteranPlayer"), "Error count should be zeroed.");
     }
+
+    // --- Boundary Edge Cases ---
+
+    @Test
+    void testCreateAccountSetsCorrectDefaultValues() {
+        accountService.createAccount("NewbieTest", "pass123");
+        Player newbornPlayer = accountService.getPlayer("NewbieTest");
+
+        assertNotNull(newbornPlayer, "Player object should not be null.");
+        assertEquals(0L, newbornPlayer.getPoints(), "A brand new player must start with zero points/currency per specs.");
+        assertEquals(0.0, accountService.getAverageWPM("NewbieTest"), "A brand new player must start with zero WPM.");
+        assertEquals(0.0, accountService.getAccuracyPercentage("NewbieTest"), "A brand new player must start with zero accuracy.");
+        
+        assertTrue(newbornPlayer.isMusicEnabled(), "Settings must default to ON for new accounts.");
+        assertTrue(newbornPlayer.isSfxEnabled(), "Settings must default to ON for new accounts.");
+        
+        assertNotNull(newbornPlayer.getOwnedAccessories(), "Owned inventory collection must be instantiated, not null.");
+    }
 }
