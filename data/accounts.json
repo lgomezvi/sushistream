@@ -7,6 +7,9 @@
       "sfxEnabled": true,
       "highScore": 1200,
       "coins": 300,
+      "easyUnlocked": true,
+      "mediumUnlocked": true,
+      "hardUnlocked": true,
       "ownedAccessories": [
         "CROWN_2",
         "BOW_YELLOW_2",
@@ -21,6 +24,9 @@
       "sfxEnabled": true,
       "highScore": 450,
       "coins": 5000,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
       "ownedAccessories": []
     },
     {
@@ -30,6 +36,9 @@
       "sfxEnabled": true,
       "highScore": 300,
       "coins": 0,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
       "ownedAccessories": [
         "CROWN_2",
         "BOW_YELLOW_2",
