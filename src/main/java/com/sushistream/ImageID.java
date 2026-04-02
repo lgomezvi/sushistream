@@ -7,11 +7,13 @@ public enum ImageID {
     // Back and Next Buttons:
     BACK_BUTTON_3, NEXT_BUTTON_3,
     // Screen Buttons:
-    BEAR_BUTTON_3, STAR_BUTTON_3, FISH_BUTTON_3, LOCK_BUTTON_3, HEART_BUTTON_3, DOOR_BUTTON_3, //RETRY_BUTTON_3,
+    BEAR_BUTTON_3, STAR_BUTTON_3, FISH_BUTTON_3, LOCK_BUTTON_3, HEART_BUTTON_3, DOOR_BUTTON_3, RETRY_BUTTON_3,
     // I†em Shop Buttons:
     ICON_TOP_HAT_3, ICON_BOW_YELLOW_3, ICON_CROWN_3, ICON_MONOCLE_3,
     // Level Screen Buttons:
     EASY_BUTTON_3, MEDIUM_BUTTON_3, HARD_BUTTON_3,
+    // Main Menu Banner:
+    MAIN_MENU_1,
     // Food Waste and Power Up Icons:
     FOOD_WASTE_2, POWER_UP_LIFESAVER_1, POWER_UP_SUSHI_FRENZY_1,
     // Level Backgrounds:
