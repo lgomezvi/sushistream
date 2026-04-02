@@ -1,0 +1,318 @@
+package com.sushistream.gameplay_logic;
+
+// Import Packages:
+import java.util.*;
+
+/**
+ * Game Session represents a single gameplay session of the game, storing all the temporary
+ * data required to play the game and controlling the gameplay logic of the game. This class
+ * contains getters (to get the current level, )
+ */
+public class GameSession {
+    // Current Level:
+    private Level currentLevel;
+    // Game Progress:
+    private Object gameProgress;
+    // Session Stats:
+    private SessionStats stats = new SessionStats();
+
+    // Active Power Ups:
+    private ArrayList<Object> activePowerups = new ArrayList<Object>();
+    // Current Score:
+    private int currentScore = 0;
+    // Current Food Waste Strikes:
+    private int foodWasteStrikes = 0;
+
+    // Word List:
+    private ArrayList<String> words = new ArrayList<String>();
+    // Index of Current Word:
+    private int currentWord = 0;
+
+    // Word State of Current Word:
+    private WordState wordState;
+    // Index of Current Letter:
+    private int currentLetter = 0;
+
+    // Start Time:
+    private long startTime;
+
+    // Power Up Condition Trackers:
+    // 10 Correct In Row = LifeSaver Power Up:
+    private int wordsCorrectInRow = 0;
+    // 5 Correct Without Backspace In Row = Sushi Frenzy Power Up:
+    private int wordsCorrectSinceBackspace = 0;
+
+    // Word Statistics Trackers:
+    // Total Count of Letters Typed Wrong in Word:
+    private int wordErrorCount = 0;
+    // Total Count of Letters Typed in Word:
+    private int wordLetterCount = 0;
+
+    /**
+     * Constructs a new game session with the given level and sets up the word list, the
+     * current score, food waste strikes and the current time.
+     * @param level The level of the game session
+     */
+    public GameSession(Level level) {
+        // Store Current Level:
+        currentLevel = level;
+
+        // Set Current Score to 0:
+        currentScore = 0;
+        // Set Food Waste Strikes to 0:
+        foodWasteStrikes = 0;
+
+        // Get Level Word List:
+        words = level.getWordList();
+        // Shuffle Word List:
+        Collections.shuffle(words);
+
+        // Make Word State for First Word:
+        wordState = new WordState(words.get(currentWord));
+
+        // Get Start Time of Session:
+        startTime = System.currentTimeMillis();
+    }
+
+    /**
+     * Gets the level of this game session
+     * @return The level of this game session
+     */
+    public Level getLevel() {
+        // Return the Level:
+        return currentLevel;
+    }
+
+    /**
+     * Gets the session statistics for this game session
+     * @return The session statistics
+     */
+    public SessionStats getSessionStats() {
+        // Return Session Statistics:
+        return stats;
+    }
+
+    /**
+     * Gets the powerups
+     * @return Current power ups
+     */
+    public ArrayList<Object> getPowerUps() {
+        // Return Power Ups:
+        return activePowerups;
+    }
+
+    /**
+     * Gets the current score 
+     * @return The current score
+     */
+    public int getCurrentScore() {
+        // Return Current Score:
+        return currentScore;
+    }
+
+    /**
+     * Gets the current number of food waste strikes
+     * @return
+     */
+    public int getFoodWasteStrikes() {
+        // Return Food Waste Strikes:
+        return foodWasteStrikes;
+    }
+
+    /**
+     * Gets the current WPM
+     * @return The current WPM
+     */
+    public double getCurrentWPM() {
+        // Return Current WPM:
+        return stats.getCurrentWPM();
+    }
+    
+    /**
+     * Gets the current word
+     * @return The current word
+     */
+    public String getCurrentWord() {
+        // Return Current Word:
+        return words.get(currentWord);
+    }
+
+    /**
+     * Gets the word at a specific index
+     * @param index The index of the word
+     * @return The word if index is within bounds. Returns null if invalid index.
+     */
+    public String getWord(int index) {
+        // Return Word at Index:
+        if (index >= 0 && index < words.size()) return words.get(index);
+        // Return Null if Invalid Index:
+        else return null;
+    }
+
+    /**
+     * Gets the state of the current word for each letter
+     * @return The state of the current word for each letter
+     */
+    public WordState getWordState() {
+        // Return the Word State of the Current Word:
+        return wordState;
+    }
+
+    /**
+     * Gets the index of the current letter
+     * @return The index of the current letter
+     */
+    public int getCurrentLetterIndex() {
+        // Return Index of Current Letter:
+        return currentLetter;
+    }
+    
+    /**
+     * Gets the index of the current word
+     * @return The index of the current word
+     */
+    public int getCurrentWordIndex() {
+        // Return Index of Current Word:
+        return currentWord;
+    }
+
+    public boolean validateLetter(char letter) {
+        // Return False if Invalid Check:
+        if (currentWord == words.size() || currentLetter == words.get(currentWord).length()) 
+            return false;
+
+        // Correct Letter:
+        if (words.get(currentWord).charAt(currentLetter) == letter) {
+            // Update State:
+            wordLetterCount++;
+            wordState.setCorrectLetter(currentLetter);
+
+            // Increment Letter:
+            currentLetter++;
+
+            // Return True:
+            return true;
+        }
+        // Incorrect Letter:
+        else {
+            // Update State:
+            wordLetterCount++;
+            wordErrorCount++;
+            wordState.setIncorrectLetter(currentLetter);
+
+            // Increment Letter:
+            currentLetter++;
+
+            // Return False:
+            return false;
+        }
+    }
+
+    public boolean deleteLetter() {
+        if (currentLetter == 0) return false;
+        else {
+            wordState.deleteLetter(currentLetter);
+            currentLetter--;
+            wordsCorrectSinceBackspace = -1;
+
+            return true;
+        }
+    }
+
+    public boolean validateWord() {
+        // Return False if Invalid Check:
+        if (currentWord == words.size() || wordLetterCount == 0) return false;
+
+        // Get Elapsed Time:
+        long currentTime = System.currentTimeMillis();
+        long timeElapsed = currentTime - startTime;
+
+        // Calculate WPM:
+        stats.addWordCount();
+        int wordsTyped = stats.getWordsTyped();
+        double wpm = (wordsTyped * 60) / (timeElapsed/1000);
+
+        // Update WPM in Session Stats:
+        stats.setWPM(wpm);
+
+        // Check if Word is Correct:
+        boolean isCorrect = wordState.isAllCorrect();
+
+        // Update Food Waste Strikes If Incorrect:
+        if (!isCorrect) foodWasteStrikes ++;
+
+        // Calculate Accuracy:
+        double accuracy = 0;
+        if (wordLetterCount == 0) accuracy = 0;
+        else if (wordLetterCount < words.get(currentWord).length()) {
+            int errorDifference = words.get(currentWord).length() - wordLetterCount;
+            wordLetterCount += errorDifference;
+            wordErrorCount += errorDifference;
+        }
+        accuracy = 1 - ((double) wordErrorCount / (double) wordLetterCount);
+
+        // Update Word Stats in Session Stats:
+        stats.updateWordStats(wordErrorCount, wordLetterCount);
+
+        // Find Level:
+        int levelNum;
+
+        if (currentLevel.getLevelID() == LevelID.EASY)
+            levelNum = 1;
+        else if (currentLevel.getLevelID() == LevelID.MEDIUM)
+            levelNum = 2;
+        else levelNum = 3;
+
+        // Update Power Up Conditions:
+        if (isCorrect) {
+            wordsCorrectInRow ++;
+            wordsCorrectSinceBackspace ++;
+        }
+
+        // Activate Power Ups:
+        //if (wordsCorrectInRow == 10) activePowerups.add(new Object());
+        //else if (wordsCorrectSinceBackspace == 5) activePowerups.add(new Object());
+
+        // Calculate Score:
+        currentScore = (int) ((75 * accuracy + wpm));
+        if (isCorrect) currentScore += 25;
+        currentScore = currentScore * levelNum;
+        if (accuracy == 0) currentScore = 0;
+
+        // Power Up Effects:
+        //for(Object powerup: activePowerups) {
+            // Power Up Stuff
+            // If SushiFrenzy: double score
+            // If LifeSaver: check if incorrect (if incorrect, redo word), add 1 back to food waste strikes)
+        //}
+
+        // Update High Score:
+        // Check Game Progress for high score and update if current score > high score
+        
+        // Update Coins:
+        // Update coins in Game Progress
+
+        // Next Word:
+        currentWord ++;
+        if (currentWord < words.size()) {
+            wordState = new WordState(words.get(currentWord));
+        }
+
+        // Refresh Current Word Stats:
+        currentLetter = 0;
+        wordErrorCount = 0;
+        wordLetterCount = 0;
+
+        // Return If Word is Correct:
+        return isCorrect;
+    }
+
+    public void endSession() {
+        // Get Elapsed Time:
+        long endTime = System.currentTimeMillis();
+        long elapsedTime = endTime - startTime;
+
+        // Update Time Played in Session Stats:
+        stats.setTimePlayed(elapsedTime);
+    }
+}
