@@ -2,7 +2,8 @@ package com.sushistream.gameplay_gui;
 
 // Import Packages
 import com.sushistream.*;
-import com.sushistream.logic.*;
+import com.sushistream.gameplay_logic.*;
+
 import java.util.*;
 
 public class AnimationMaker {

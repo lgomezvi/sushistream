@@ -27,6 +27,10 @@ public class Character {
         if (isEating == true) sprite.setVisibilityOfLayer(sprite.getTotalLayersNum() - 1, true);
         else sprite.setVisibilityOfLayer(sprite.getTotalLayersNum() - 1, false);
     }
+    
+    public void resetAnimation() {
+        sprite.resetAllSpriteFrames();
+    }
 
     public void nextFrame() {
         sprite.nextFrame();

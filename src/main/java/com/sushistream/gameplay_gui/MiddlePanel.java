@@ -5,17 +5,15 @@ import java.awt.*;
 import java.util.*;
 import javax.swing.JPanel;
 import com.sushistream.*;
-import com.sushistream.logic.*;
+import com.sushistream.gameplay_logic.*;
 
 public class MiddlePanel extends JPanel{
-    private Level level;
     private HashMap<String, Sushi> sushiBox;
     private ArrayList<Sushi> activeSushi = new ArrayList<Sushi>();
     private Character character;
     private ConveyorTimer timer;
     private LayeredSprite background;
     private Sprite machines;
-    private GameSession session;
 
     public MiddlePanel(Dimension dimensions) {
         setMaximumSize(dimensions);
@@ -24,21 +22,13 @@ public class MiddlePanel extends JPanel{
         setAlignmentX(Component.CENTER_ALIGNMENT);
     }
 
-    public void startGame(GameSession session, Level level) {
-        this.level = level;
-
+    public void startGame(Level level) {
         AnimationMaker creator = new AnimationMaker();
         sushiBox = creator.makeAllSushi(level);
         character = creator.createCharacter(level);
         timer = creator.createTimer();
         background = creator.createBackground(level);
         machines = SpriteLibrary.getSprite(ImageID.MACHINES_1);
-
-        String word;
-        for (int i = 0; i < 3; i++) {
-            word = session.getWord(i);
-            loadSushi(word);
-        }
     }
 
     public void loadSushi(String key) {
@@ -61,10 +51,20 @@ public class MiddlePanel extends JPanel{
         timer.nextState();
     }
 
+    public void resetCharacterAnimation() {
+        character.resetAnimation();
+    }
+
+    public void setIsEating(boolean isEating) {
+        character.setEating(isEating);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        if (background == null) return;
+        
         background.draw(g, 0, 0, this);
         character.draw(g, this);
 

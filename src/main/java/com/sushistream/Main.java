@@ -1,6 +1,7 @@
 package com.sushistream;
 
-import com.sushistream.logic.LevelLibrary;
+// Import Packages:
+import com.sushistream.gameplay_logic.LevelLibrary;
 
 public class Main {
     public static void main(String[] args) {
@@ -11,6 +12,7 @@ public class Main {
         // Load All Levels into Library:
         LevelLibrary.loadAll();
 
+        // Create New Game Window:
         AppFrame window = new AppFrame();
         // Make Window Not Resizable:
         window.setResizable(false);
