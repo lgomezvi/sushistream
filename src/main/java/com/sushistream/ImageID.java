@@ -8,6 +8,8 @@ public enum ImageID {
     BACK_BUTTON_3, NEXT_BUTTON_3,
     // Screen Buttons:
     BEAR_BUTTON_3, STAR_BUTTON_3, FISH_BUTTON_3, LOCK_BUTTON_3, HEART_BUTTON_3, DOOR_BUTTON_3, RETRY_BUTTON_3,
+    // Mute/Unmute Buttons:
+    MUTE_BUTTON_3, UNMUTE_BUTTON_3,
     // I†em Shop Buttons:
     ICON_TOP_HAT_3, ICON_BOW_YELLOW_3, ICON_CROWN_3, ICON_MONOCLE_3,
     // Level Screen Buttons:
