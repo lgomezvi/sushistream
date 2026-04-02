@@ -1,39 +1,61 @@
-package com.sushistream.logic;
+package com.sushistream.gameplay_logic;
 
 // Import Packages:
 import java.util.*;
 
-/** Runs entire logic behind the typing game!**/
+/**
+ * Game Session represents a single gameplay session of the game, storing all the temporary
+ * data required to play the game and controlling the gameplay logic of the game. This class
+ * contains getters (to get the current level, )
+ */
 public class GameSession {
+    // Current Level:
     private Level currentLevel;
+    // Game Progress:
     private Object gameProgress;
+    // Session Stats:
     private SessionStats stats = new SessionStats();
 
+    // Active Power Ups:
     private ArrayList<Object> activePowerups = new ArrayList<Object>();
+    // Current Score:
     private int currentScore = 0;
+    // Current Food Waste Strikes:
     private int foodWasteStrikes = 0;
 
+    // Word List:
     private ArrayList<String> words = new ArrayList<String>();
+    // Index of Current Word:
     private int currentWord = 0;
 
+    // Word State of Current Word:
     private WordState wordState;
+    // Index of Current Letter:
     private int currentLetter = 0;
 
+    // Start Time:
     private long startTime;
 
-    // Power Up Condition Tracker:
+    // Power Up Condition Trackers:
+    // 10 Correct In Row = LifeSaver Power Up:
     private int wordsCorrectInRow = 0;
+    // 5 Correct Without Backspace In Row = Sushi Frenzy Power Up:
     private int wordsCorrectSinceBackspace = 0;
 
-    // Word Stat Tracker:
+    // Word Statistics Trackers:
+    // Total Count of Letters Typed Wrong in Word:
     private int wordErrorCount = 0;
+    // Total Count of Letters Typed in Word:
     private int wordLetterCount = 0;
 
-    public GameSession(Level level, Object gameProgress) {
+    /**
+     * Constructs a new game session with the given level and sets up the word list, the
+     * current score, food waste strikes and the current time.
+     * @param level The level of the game session
+     */
+    public GameSession(Level level) {
         // Store Current Level:
         currentLevel = level;
-        // Store Game Progress:
-        this.gameProgress = gameProgress;
 
         // Set Current Score to 0:
         currentScore = 0;
@@ -52,54 +74,107 @@ public class GameSession {
         startTime = System.currentTimeMillis();
     }
 
-    // GETTERS:
-
+    /**
+     * Gets the level of this game session
+     * @return The level of this game session
+     */
     public Level getLevel() {
+        // Return the Level:
         return currentLevel;
     }
 
-    public Object getGameProgress() {
-        return gameProgress;
-    }
-
+    /**
+     * Gets the session statistics for this game session
+     * @return The session statistics
+     */
     public SessionStats getSessionStats() {
+        // Return Session Statistics:
         return stats;
     }
 
+    /**
+     * Gets the powerups
+     * @return Current power ups
+     */
     public ArrayList<Object> getPowerUps() {
+        // Return Power Ups:
         return activePowerups;
     }
 
+    /**
+     * Gets the current score 
+     * @return The current score
+     */
     public int getCurrentScore() {
+        // Return Current Score:
         return currentScore;
     }
 
+    /**
+     * Gets the current number of food waste strikes
+     * @return
+     */
     public int getFoodWasteStrikes() {
+        // Return Food Waste Strikes:
         return foodWasteStrikes;
     }
 
+    /**
+     * Gets the current WPM
+     * @return The current WPM
+     */
     public double getCurrentWPM() {
+        // Return Current WPM:
         return stats.getCurrentWPM();
     }
     
+    /**
+     * Gets the current word
+     * @return The current word
+     */
+    public String getCurrentWord() {
+        // Return Current Word:
+        return words.get(currentWord);
+    }
+
+    /**
+     * Gets the word at a specific index
+     * @param index The index of the word
+     * @return The word if index is within bounds. Returns null if invalid index.
+     */
     public String getWord(int index) {
+        // Return Word at Index:
         if (index >= 0 && index < words.size()) return words.get(index);
+        // Return Null if Invalid Index:
         else return null;
     }
 
+    /**
+     * Gets the state of the current word for each letter
+     * @return The state of the current word for each letter
+     */
     public WordState getWordState() {
+        // Return the Word State of the Current Word:
         return wordState;
     }
 
+    /**
+     * Gets the index of the current letter
+     * @return The index of the current letter
+     */
     public int getCurrentLetterIndex() {
+        // Return Index of Current Letter:
         return currentLetter;
     }
     
+    /**
+     * Gets the index of the current word
+     * @return The index of the current word
+     */
     public int getCurrentWordIndex() {
+        // Return Index of Current Word:
         return currentWord;
     }
-
-    // SETTERS:
 
     public boolean validateLetter(char letter) {
         // Return False if Invalid Check:
@@ -146,8 +221,7 @@ public class GameSession {
 
     public boolean validateWord() {
         // Return False if Invalid Check:
-        if (currentWord == words.size()) 
-            return false;
+        if (currentWord == words.size() || wordLetterCount == 0) return false;
 
         // Get Elapsed Time:
         long currentTime = System.currentTimeMillis();

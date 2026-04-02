@@ -7,9 +7,9 @@
       "sfxEnabled": true,
       "points": 300,
       "ownedAccessories": [
+        "BOW_YELLOW_2",
         "CROWN_2",
-        "TOP_HAT_2",
-        "BOW_YELLOW_2"
+        "TOP_HAT_2"
       ],
       "equippedAccessory": "CROWN_2"
     },
@@ -28,9 +28,9 @@
       "sfxEnabled": true,
       "points": 300,
       "ownedAccessories": [
+        "BOW_YELLOW_2",
         "CROWN_2",
-        "TOP_HAT_2",
-        "BOW_YELLOW_2"
+        "TOP_HAT_2"
       ],
       "equippedAccessory": "CROWN_2"
     }

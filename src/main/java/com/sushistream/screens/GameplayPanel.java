@@ -3,7 +3,7 @@ package com.sushistream.screens;
 // Import Packages:
 import com.sushistream.*;
 import com.sushistream.gameplay_gui.*;
-import com.sushistream.logic.*;
+import com.sushistream.gameplay_logic.*;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -57,13 +57,21 @@ public class GameplayPanel extends JPanel {
         add(middle);
         add(bottom);
 
-        // Add Gameplay Controller:
-        controller = new GameController(frame, top, middle, bottom);
-
         // Set Focusable to be True:
         setFocusable(true);
+        // Set Opaque:
+        setOpaque(true);
+        // Set White Background:
+        setBackground(UIStyle.WHITE_COLOUR);
+
+        // Add Gameplay Controller:
+        controller = new GameController(frame, this);
+
+        // Set Bottom Panel Controller:
+        bottom.setController(controller);
 
         // Key Listener for Typing:
+        // @author Clara
         addKeyListener(new KeyAdapter() {
             // Handle Key:
             @Override
@@ -73,6 +81,7 @@ public class GameplayPanel extends JPanel {
         });
 
         // Add Component Listener For When to Start Game:
+        // @author Clara
         addComponentListener(new ComponentAdapter() {
             // Show Screen:
             @Override
@@ -95,5 +104,20 @@ public class GameplayPanel extends JPanel {
     public void startGame(Level level) {
         // Starts Game from Controller:
         controller.startGame(level);
+
+        // Repaint:
+        repaint();
+    }
+
+    public TopPanel getTopPanel() {
+        return top;
+    }
+
+    public MiddlePanel getMiddlePanel() {
+        return middle;
+    }
+
+    public BottomPanel getBottomPanel() {
+        return bottom;
     }
 }

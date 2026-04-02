@@ -1,4 +1,4 @@
-package com.sushistream.logic;
+package com.sushistream.gameplay_logic;
 
 // Import Packages:
 import com.sushistream.*;
@@ -28,8 +28,6 @@ public class LevelLibrary {
         if (level == LevelID.EASY) levels.add(new Level(level, words, 10, 5, ImageID.EASY_TANUKI_IDLE_2, ImageID.BACKGROUND_EASY_1, SoundID.EASY));
         else if (level == LevelID.MEDIUM) levels.add(new Level(level, words,8, 4, ImageID.MEDIUM_BEAR_IDLE_2, ImageID.BACKGROUND_MEDIUM_1, SoundID.MEDIUM));
         else levels.add(new Level(level, words, 6, 3, ImageID.HARD_CAT_IDLE_2, ImageID.BACKGROUND_HARD_1, SoundID.HARD));
-
-        System.out.println("Success loading level: " + level);
     }
 
     public static void loadAll() {
