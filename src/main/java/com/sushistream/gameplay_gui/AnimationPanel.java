@@ -37,11 +37,11 @@ public class AnimationPanel extends JPanel{
         machines = SpriteLibrary.getSprite(ImageID.MACHINES_1);
     }
 
-    public void startGame(Level level) {
+    public void startGame(Level level, ImageID accessory) {
         // Make Sushi for Level:
         sushiBox = creator.makeAllSushi(level);
         // Make Character for Level:
-        character = creator.createCharacter(level);
+        character = creator.createCharacter(level, accessory);
         // Create Timer:
         timer = creator.createTimer();
         // Make Background for Level:
