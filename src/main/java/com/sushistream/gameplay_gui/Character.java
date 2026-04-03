@@ -31,6 +31,10 @@ public class Character {
     public void resetAnimation() {
         sprite.resetAllSpriteFrames();
     }
+    
+    public void setFrame(int frame) {
+        sprite.setAllSpriteFrame(frame);
+    }
 
     public void nextFrame() {
         sprite.nextFrame();

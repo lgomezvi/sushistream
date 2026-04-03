@@ -3,9 +3,10 @@ package com.sushistream.gameplay_logic;
 /**
  * Session Stats stores all the statistics for a single gameplay session ({@link GameSession}). 
  * There are getters for total letters typed, total words typed, total time played, the total 
- * number of letters that were wrong (error count), the current words per minute (WPM) and the
- * accuracy. There are setters (used by GameSession) to add a word to the word count, to add 
- * error counts and total letters typed, to set the WPM, and set the time played (in milliseconds).
+ * number of letters that were wrong (error count), the current words per minute (WPM), the peak
+ * WPM and the accuracy. There are setters (used by GameSession) to add a word to the word count, 
+ * to add  error counts and total letters typed, to set the WPM (which updates peak WPM), and set 
+ * the time played (in milliseconds).
  * @author Anqi Wu
  */
 public class SessionStats {
@@ -17,12 +18,12 @@ public class SessionStats {
     private int errorCount = 0;
     // Current WPM:
     private double currentWPM = 0;
+    // Peak WPM:
+    private double peakWPM = 0;
     // Time Played in Milliseconds:
     private long timePlayed = 0;
     // Level Cleared:
     private boolean isLevelCleared = false;
-
-    // GETTERS:
 
     /**
      * Gets the total letters typed in the game session
@@ -58,6 +59,15 @@ public class SessionStats {
     public double getCurrentWPM() {
         // Return Current WPM:
         return currentWPM;
+    }
+
+    /**
+     * Gets the peak cumulative words per minute in the game session
+     * @return The peak cumulative WPM of the game session
+     */
+    public double getPeakWPM() {
+        // Return Peak WPM:
+        return peakWPM;
     }
 
     /**
@@ -112,12 +122,15 @@ public class SessionStats {
     }
 
     /**
-     * Sets the words per minute (WPM) by the given WPM
+     * Sets the words per minute (WPM) by the given WPM and updates peak WPM if necessary
      * @param wpm The given WPM
      */
     public void setWPM(double wpm) {
         // Set Current WPM:
         currentWPM = wpm;
+        
+        // Update Peak WPM:
+        if (currentWPM > peakWPM) peakWPM = currentWPM;
     }
 
     /**

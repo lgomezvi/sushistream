@@ -2,6 +2,7 @@ package com.sushistream;
 
 // Import Packages:
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 
 /**
  * Audio Box is currently only for playing music (no sound effects). It can set the music from
@@ -24,6 +25,10 @@ public class AudioBox {
         if (currentClip != null) stopMusic();
         // Set Current Clip:
         currentClip = AssetLibrary.getSound(audioID);
+
+        // Set Volume
+        FloatControl gainControl = (FloatControl) currentClip.getControl(FloatControl.Type.MASTER_GAIN);
+        gainControl.setValue(-40);
     }
 
     /**
