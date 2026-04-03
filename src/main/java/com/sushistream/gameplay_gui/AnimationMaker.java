@@ -55,16 +55,24 @@ public class AnimationMaker {
         return sushiBox;
     }
 
-    public Character createCharacter(Level level)
+    public Character createCharacter(Level level, ImageID accessory)
     {
+        // Make Layered Sprite
         LayeredSprite charSprite = new LayeredSprite();
         
+        // Add Character:
         charSprite.addSpriteLayer(SpriteLibrary.getSprite(level.getCharacter()));
+        // Add Accessory:
+        if (accessory != null) charSprite.addSpriteLayer(SpriteLibrary.getSprite(accessory));
+        // Add Eating Overlay:
         charSprite.addSpriteLayer(SpriteLibrary.getSprite(ImageID.EATING_2));
+        // Set Visibility of Eating to False Initially:
         charSprite.setVisibilityOfLayer(charSprite.getTotalLayersNum() - 1, false);
 
+        // Make New Character:
         Character character = new Character(charSprite);
         
+        // Return Character:
         return character;
     }
 

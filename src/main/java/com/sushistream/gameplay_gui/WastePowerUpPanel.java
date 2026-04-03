@@ -52,7 +52,9 @@ public class WastePowerUpPanel extends JPanel{
     public void setFoodWaste(int foodWasteStrikes) {
         if (foodWasteStrikes == 0) return;
         currentFoodWaste = foodWasteStrikes;
-        foodWasteSprites.get(foodWasteSprites.size() - currentFoodWaste).nextFrame();
+        int spriteIndex = foodWasteSprites.size() - currentFoodWaste;
+        if (foodWasteSprites.get(spriteIndex).getCurrentFrameNum() == 0)
+            foodWasteSprites.get(spriteIndex).nextFrame();
     }
 
     public void addPowerUp(ImageID powerUpKey) {

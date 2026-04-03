@@ -121,13 +121,15 @@ public class GameController implements ActionListener{
         // Get Last High Score:
         highScore = player.getHighScore();
 
+        // Get Accessory:
+        ImageID accessory = player.getEquippedAccessory();
 
         // Start Game for Waste and Power Up Panel:
         wastePowerUpPanel.startGame(level.getMaxFoodWaste());
         // Start Game for Score Panel:
         scorePanel.startGame(highScore);
         // Start Game for Animation Panel:
-        animationPanel.startGame(level);
+        animationPanel.startGame(level, accessory);
         // Start Game for Bottom Panel:
         bottomPanel.startGame();
 
@@ -310,7 +312,9 @@ public class GameController implements ActionListener{
         // Stop Game:
         gameInProgress = false;
         
+        // Validate Last Word:
         session.validateWord();
+        // End Session:
         session.endSession();
 
         // Save Session Stats:
