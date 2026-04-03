@@ -384,6 +384,7 @@ public class GameController implements ActionListener{
         SessionStats sessionStats = session.getSessionStats();
         long sessionScore = session.getCurrentScore();
         long coinsEarned = Math.max(0, sessionScore / 100);
+        frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
         player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
         highScore = player.getHighScore();
 

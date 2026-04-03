@@ -2,6 +2,9 @@ package com.sushistream.persistence;
 
 import com.sushistream.accounts.Admin;
 import com.sushistream.accounts.Player;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -9,6 +12,7 @@ public final class AccountData {
 
     private final Map<String, Player> players = new ConcurrentHashMap<>();
     private final Map<String, Admin> admins = new ConcurrentHashMap<>();
+    private final List<GlobalHighScoreEntry> globalHighScores = new ArrayList<>();
 
     public Map<String, Player> getPlayers() {
         return players;
@@ -16,5 +20,28 @@ public final class AccountData {
 
     public Map<String, Admin> getAdmins() {
         return admins;
+    }
+
+    public List<GlobalHighScoreEntry> getGlobalHighScores() {
+        return globalHighScores;
+    }
+
+    public void addGlobalHighScore(String username, long score) {
+        String name = username == null || username.isBlank() ? "unknown" : username;
+        globalHighScores.add(new GlobalHighScoreEntry(name, score));
+        normalizeGlobalHighScores();
+    }
+
+    public void clearGlobalHighScores() {
+        globalHighScores.clear();
+    }
+
+    public void normalizeGlobalHighScores() {
+        globalHighScores.sort(
+            Comparator.comparingLong(GlobalHighScoreEntry::getScore).reversed()
+        );
+        if (globalHighScores.size() > 25) {
+            globalHighScores.subList(25, globalHighScores.size()).clear();
+        }
     }
 }
