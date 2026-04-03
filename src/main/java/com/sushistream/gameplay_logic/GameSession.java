@@ -405,6 +405,7 @@ public class GameSession {
         else if (currentWord >= words.size()) {
             // Update Whether Level Cleared in Session Stats:
             stats.setLevelCleared(true);
+            System.out.println("Next Level Unlocked!");
             return true;
         }
         else return false;

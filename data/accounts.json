@@ -12,7 +12,6 @@
       "hardUnlocked": true,
       "ownedAccessories": [
         "CROWN_2",
-        "BOW_YELLOW_2",
         "TOP_HAT_2"
       ],
       "equippedAccessory": "CROWN_2"
@@ -30,19 +29,31 @@
       "ownedAccessories": []
     },
     {
+      "username": "anqi",
+      "password": "meow",
+      "musicEnabled": true,
+      "sfxEnabled": true,
+      "highScore": 3246,
+      "coins": 5032,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
+      "ownedAccessories": []
+    },
+    {
       "username": "demo",
       "password": "demo1",
       "musicEnabled": true,
       "sfxEnabled": true,
-      "highScore": 300,
-      "coins": 0,
+      "highScore": 4037,
+      "coins": 748,
       "easyUnlocked": true,
       "mediumUnlocked": false,
       "hardUnlocked": false,
       "ownedAccessories": [
-        "CROWN_2",
         "BOW_YELLOW_2",
         "MONOCLE_2",
+        "CROWN_2",
         "TOP_HAT_2"
       ],
       "equippedAccessory": "TOP_HAT_2"
