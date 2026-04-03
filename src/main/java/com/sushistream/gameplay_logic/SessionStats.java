@@ -75,6 +75,9 @@ public class SessionStats {
      * @return The accuracy as a proportion (from 0 to 1)
      */
     public double getAccuracy() {
+        // Return 0 if No Letters Typed:
+        if (lettersTotal == 0) return 0;
+
         // Calculate and Return Accuracy:
         return 1 - ((double) errorCount / (double) lettersTotal);
     }

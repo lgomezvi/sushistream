@@ -103,6 +103,12 @@ public class GameController implements ActionListener{
      * 
      */
     public void actionPerformed(ActionEvent event) {
+        if (session.isGameOver()) {
+            timer.stop();
+            endGame("results");
+            return;
+        }
+
         middlePanel.nextFrame();
        //middlePanel.nextTimerFrame();
 
