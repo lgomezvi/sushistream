@@ -164,7 +164,6 @@ public class GameController implements ActionListener{
         if (!gameInProgress) return;
 
         if (session.isGameOver()) {
-            timer.stop();
             endGame("results");
             return;
         }
@@ -283,6 +282,9 @@ public class GameController implements ActionListener{
     }
 
     public void handleTyping(char character) {
+        // Only Update When Game in Progress:
+        if (!gameInProgress) return;
+
         // Update Game Session:
         if (character == '\n' || character == '\r') {
             // Get Word to Be Validated:
@@ -336,14 +338,25 @@ public class GameController implements ActionListener{
         gameplayPanel.repaint();
     }
 
+    private void showSaveWindow() {
+        JLabel saveMessage = new JLabel("Your progress has been saved!", SwingConstants.CENTER);
+        saveMessage.setFont(UIStyle.BODY_TEXT);
+
+        JOptionPane.showConfirmDialog(frame, saveMessage, "Progress Saved",
+        JOptionPane.PLAIN_MESSAGE);
+    }
+
     public void endGame(String screen) {
+        if (!gameInProgress) return;
+
+        System.out.println("End Game");
+        
         // Stop Game:
         gameInProgress = false;
         
-        // Validate Last Word:
-        session.validateWord();
         // End Session:
         session.endSession();
+        timer.stop();
 
         // Save Session Stats:
         SessionStats sessionStats = session.getSessionStats();
@@ -351,6 +364,9 @@ public class GameController implements ActionListener{
 
         // Update Coins:
         player.addGameScore(highScore);
+
+        // Show Save Confirmation:
+        showSaveWindow();
 
         // Stop Level Background Music:
         AudioBox.stopMusic();
