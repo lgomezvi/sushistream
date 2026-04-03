@@ -59,6 +59,37 @@ public class AppFrame extends JFrame {
             }
         });
 
+        JButton muteToggleBtn = new JButton();
+        muteToggleBtn.setOpaque(false);
+        muteToggleBtn.setContentAreaFilled(false);
+        muteToggleBtn.setBorderPainted(false);
+        muteToggleBtn.setFocusPainted(false);
+        muteToggleBtn.setFocusable(false);
+        
+        java.lang.Runnable updateMuteIcon = () -> {
+            if (AudioBox.isMuted()) {
+                ButtonPainter.paintButton(muteToggleBtn, ImageID.UNMUTE_BUTTON_3);
+            } else {
+                ButtonPainter.paintButton(muteToggleBtn, ImageID.MUTE_BUTTON_3);
+            }
+        };
+        
+        muteToggleBtn.addActionListener(e -> {
+            if (AudioBox.isMuted()) {
+                AudioBox.unmute();
+            } else {
+                AudioBox.mute();
+            }
+            updateMuteIcon.run();
+        });
+        
+        updateMuteIcon.run();
+        
+        JLayeredPane layeredPane = getLayeredPane();
+        muteToggleBtn.setBounds(960, 20, 100, 100);
+        layeredPane.add(muteToggleBtn, JLayeredPane.PALETTE_LAYER);
+
+
         container.add(new MainMenuPanel(this), "mainMenu");
         container.add(new MainMenuDataPanel(this), "mainMenuData");
         container.add(new LoginPanel(this), "login");
@@ -86,6 +117,9 @@ public class AppFrame extends JFrame {
 
         add(container);
         showScreen("mainMenu");
+
+        AudioBox.setMusic(SoundID.BACKGROUND);
+        AudioBox.playMusic();
 
         setVisible(true);
     }
