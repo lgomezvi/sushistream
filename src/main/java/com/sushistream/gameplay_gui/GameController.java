@@ -53,7 +53,10 @@ public class GameController implements ActionListener{
     // Sound Effects:
     private Clip eatingSound;
     private Clip timerSound;
+    private Clip powerUpSound;
+    private Clip powerUpUseSound;
 
+    private boolean isFrenzyCurrentlyActive = false;
     private boolean gameInProgress = false;
 
     /**
@@ -83,6 +86,8 @@ public class GameController implements ActionListener{
         // Set Sound Effects:
         eatingSound = AssetLibrary.getSound(SoundID.BITE);
         timerSound = AssetLibrary.getSound(SoundID.BUTTON);
+        powerUpSound = AssetLibrary.getSound(SoundID.POWER_UP_GET);
+        powerUpUseSound = AssetLibrary.getSound(SoundID.POWER_UP_USE);
     }
 
     /**
@@ -163,6 +168,11 @@ public class GameController implements ActionListener{
         }
 
         // Update Power Ups:
+        if (isFrenzyCurrentlyActive && !session.isFrenzyActive()) {
+            isFrenzyCurrentlyActive = false;
+            wastePowerUpPanel.removePowerUp(ImageID.POWER_UP_SUSHI_FRENZY_1);
+            playSound(powerUpUseSound);
+        }
 
         // Update Animations:
         // Update Character:
@@ -194,6 +204,7 @@ public class GameController implements ActionListener{
             String currentWord = session.getCurrentWord();
             // Get Whether Word is Correct:
             boolean isCorrect = session.validateWord();
+            checkPowerUpEvents();
             // If Correct: Eat Sushi for Word:
             if (isCorrect) {
                 // Play Bite Sound Effect:
@@ -253,6 +264,22 @@ public class GameController implements ActionListener{
         bottomPanel.updateWord(session.getCurrentWord(), session.getWordState());
     }
     
+    private void checkPowerUpEvents() {
+        if (session.getLifesaverEarnedThisWord()) {
+            wastePowerUpPanel.addPowerUp(ImageID.POWER_UP_LIFESAVER_1);
+            playSound(powerUpSound);
+        }
+        if (session.getFrenzyEarnedThisWord()) {
+            wastePowerUpPanel.addPowerUp(ImageID.POWER_UP_SUSHI_FRENZY_1);
+            isFrenzyCurrentlyActive = true;
+            playSound(powerUpSound);
+        }
+        if (session.getLifesaverUsedThisWord()) {
+            wastePowerUpPanel.removePowerUp(ImageID.POWER_UP_LIFESAVER_1);
+            playSound(powerUpUseSound);
+        }
+    }
+
     public void handleTyping(char character) {
         // Update Game Session:
         if (character == '\n' || character == '\r') {
@@ -260,6 +287,7 @@ public class GameController implements ActionListener{
             String currentWord = session.getCurrentWord();
             // Get Whether Word is Correct:
             boolean isCorrect = session.validateWord();
+            checkPowerUpEvents();
 
             // Update Food Waste and Power Up Panel:
             wastePowerUpPanel.setFoodWaste(session.getFoodWasteStrikes());
