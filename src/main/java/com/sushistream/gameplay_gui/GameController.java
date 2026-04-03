@@ -2,7 +2,6 @@ package com.sushistream.gameplay_gui;
 
 // Import Packages:
 import java.awt.event.*;
-
 import javax.sound.sampled.Clip;
 import javax.swing.*;
 import com.sushistream.*;
@@ -119,6 +118,9 @@ public class GameController implements ActionListener{
         session = new GameSession(level);
         // Starts the Timer:
         timer.start();
+
+        // Set Frenzy State to Inactive:
+        isFrenzyCurrentlyActive = false;
 
         // Start Game:
         gameInProgress = true;
@@ -337,6 +339,11 @@ public class GameController implements ActionListener{
         }
         // Repaint Panel:
         gameplayPanel.repaint();
+
+        if (session.isGameOver()) {
+            endGame("results");
+            return;
+        }
     }
 
     private void showSaveWindow() {
@@ -356,6 +363,7 @@ public class GameController implements ActionListener{
         gameInProgress = false;
         
         // End Session:
+        session.validateWord();
         session.endSession();
         timer.stop();
 
