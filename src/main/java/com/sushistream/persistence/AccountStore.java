@@ -16,21 +16,33 @@ public final class AccountStore {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private final Path path;
+    private final Path leaderboardPath;
 
     public AccountStore() {
-        this(Path.of("data", "accounts.json"));
+        this(Path.of("data", "accounts.json"), Path.of("data", "global-leaderboard.json"));
     }
 
     public AccountStore(Path path) {
+        this(path, Path.of("data", "global-leaderboard.json"));
+    }
+
+    public AccountStore(Path path, Path leaderboardPath) {
         this.path = path;
+        this.leaderboardPath = leaderboardPath;
     }
 
     public Path getPath() {
         return path;
     }
 
+    public Path getLeaderboardPath() {
+        return leaderboardPath;
+    }
+
     public AccountData load() throws IOException {
         AccountData data = new AccountData();
+        
+        // Load accounts
         if (!Files.exists(path)) {
             return data;
         }
@@ -100,6 +112,26 @@ public final class AccountStore {
                 data.getAdmins().put(row.username, admin);
             }
         }
+        
+        // Load leaderboard
+        if (Files.exists(leaderboardPath)) {
+            String leaderboardJson = Files.readString(leaderboardPath, StandardCharsets.UTF_8);
+            if (!leaderboardJson.isBlank()) {
+                LeaderboardRoot leaderboardRoot = GSON.fromJson(leaderboardJson, LeaderboardRoot.class);
+                if (leaderboardRoot != null && leaderboardRoot.globalHighScores != null) {
+                    for (GlobalScoreRow row : leaderboardRoot.globalHighScores) {
+                        if (row == null || row.username == null || row.username.isBlank() || row.score == null) {
+                            continue;
+                        }
+                        data.getGlobalHighScores().add(
+                            new GlobalHighScoreEntry(row.username, row.score)
+                        );
+                    }
+                    data.normalizeGlobalHighScores();
+                }
+            }
+        }
+        
         return data;
     }
 
@@ -111,6 +143,8 @@ public final class AccountStore {
         if (parent != null) {
             Files.createDirectories(parent);
         }
+        
+        // Save accounts
         Root root = new Root();
         root.players = new ArrayList<>();
         root.admins = new ArrayList<>();
@@ -152,11 +186,32 @@ public final class AccountStore {
         }
         String json = GSON.toJson(root);
         Files.writeString(path, json, StandardCharsets.UTF_8);
+        
+        // Save leaderboard
+        LeaderboardRoot leaderboardRoot = new LeaderboardRoot();
+        leaderboardRoot.globalHighScores = new ArrayList<>();
+        data.normalizeGlobalHighScores();
+        for (GlobalHighScoreEntry entry : data.getGlobalHighScores()) {
+            GlobalScoreRow row = new GlobalScoreRow();
+            row.username = entry.getUsername();
+            row.score = entry.getScore();
+            leaderboardRoot.globalHighScores.add(row);
+        }
+        String leaderboardJson = GSON.toJson(leaderboardRoot);
+        Path leaderboardParent = leaderboardPath.getParent();
+        if (leaderboardParent != null) {
+            Files.createDirectories(leaderboardParent);
+        }
+        Files.writeString(leaderboardPath, leaderboardJson, StandardCharsets.UTF_8);
     }
 
     private static class Root {
         List<PlayerRow> players;
         List<AdminRow> admins;
+    }
+
+    private static class LeaderboardRoot {
+        List<GlobalScoreRow> globalHighScores;
     }
 
     private static class PlayerRow {
@@ -186,5 +241,10 @@ public final class AccountStore {
     private static class AdminRow {
         String username;
         String password;
+    }
+
+    private static class GlobalScoreRow {
+        String username;
+        Long score;
     }
 }
