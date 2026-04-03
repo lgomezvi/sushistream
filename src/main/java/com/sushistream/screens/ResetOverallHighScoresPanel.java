@@ -48,8 +48,16 @@ public class ResetOverallHighScoresPanel extends JPanel {
         yesButton.setBorder(BorderFactory.createEmptyBorder(10, 28, 10, 28));
         yesButton.setAlignmentX(CENTER_ALIGNMENT);
         yesButton.addActionListener(e -> {
-            // FILL IN RESET HIGH SCORES FUNCTIONALITY HERE
-            confirmationLabel.setText("Overall high scores reset successfully.");
+            frame.getAccountData().clearGlobalHighScores();
+            for (com.sushistream.accounts.Player player : frame.getAccountData().getPlayers().values()) {
+                player.setHighScore(0);
+            }
+            try {
+                frame.getAccountStore().save(frame.getAccountData());
+                confirmationLabel.setText("Overall high scores reset successfully.");
+            } catch (java.io.IOException ex) {
+                confirmationLabel.setText("Error: could not reset high scores.");
+            }
         });
 
         confirmationLabel.setFont(UIStyle.BODY_TEXT);
