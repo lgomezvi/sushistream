@@ -11,8 +11,6 @@ import java.util.*;
 public class GameSession {
     // Current Level:
     private Level currentLevel;
-    // Game Progress:
-    private Object gameProgress;
     // Session Stats:
     private SessionStats stats = new SessionStats();
 
@@ -130,9 +128,11 @@ public class GameSession {
     
     /**
      * Gets the current word
-     * @return The current word
+     * @return The current word. Returns null if no more words
      */
     public String getCurrentWord() {
+        // Check if Index in In Bounds:
+        if (currentWord >= words.size()) return null;
         // Return Current Word:
         return words.get(currentWord);
     }
@@ -147,6 +147,17 @@ public class GameSession {
         if (index >= 0 && index < words.size()) return words.get(index);
         // Return Null if Invalid Index:
         else return null;
+    }
+
+    /**
+     * Gets the current letter of the current word
+     * @return The current word. Returns null if no current word or letter
+     */
+    public Character getCurrentLetter() {
+        // Check if Index in In Bounds:
+        if (getCurrentWord() != null && currentLetter >= getCurrentWord().length()) return null;
+        // Return Current Word:
+        return getCurrentWord().charAt(currentLetter);
     }
 
     /**
@@ -174,6 +185,15 @@ public class GameSession {
     public int getCurrentWordIndex() {
         // Return Index of Current Word:
         return currentWord;
+    }
+
+    /**
+     * Gets the start time of the game session in milliseconds
+     * @return The start time of the game in milliseconds
+     */
+    public long getStartTime() {
+        // Return Start Time:
+        return startTime;
     }
 
     public boolean validateLetter(char letter) {
@@ -211,8 +231,8 @@ public class GameSession {
     public boolean deleteLetter() {
         if (currentLetter == 0) return false;
         else {
-            wordState.deleteLetter(currentLetter);
             currentLetter--;
+            wordState.deleteLetter(currentLetter);
             wordsCorrectSinceBackspace = -1;
 
             return true;
@@ -230,7 +250,8 @@ public class GameSession {
         // Calculate WPM:
         stats.addWordCount();
         int wordsTyped = stats.getWordsTyped();
-        double wpm = (wordsTyped * 60) / (timeElapsed/1000);
+        double wpm = 0;
+        if (timeElapsed > 0) wpm = (wordsTyped * 60.0) / (timeElapsed/1000.0);
 
         // Update WPM in Session Stats:
         stats.setWPM(wpm);
@@ -242,7 +263,7 @@ public class GameSession {
         if (!isCorrect) foodWasteStrikes ++;
 
         // Calculate Accuracy:
-        double accuracy = 0;
+        double accuracy = 0.0;
         if (wordLetterCount == 0) accuracy = 0;
         else if (wordLetterCount < words.get(currentWord).length()) {
             int errorDifference = words.get(currentWord).length() - wordLetterCount;
@@ -305,6 +326,16 @@ public class GameSession {
 
         // Return If Word is Correct:
         return isCorrect;
+    }
+    
+    public boolean isGameOver() {
+        if (foodWasteStrikes >= currentLevel.getMaxFoodWaste()) return true;
+        else if (currentWord >= words.size()) {
+            // Update Whether Level Cleared in Session Stats:
+            stats.setLevelCleared(true);
+            return true;
+        }
+        else return false;
     }
 
     public void endSession() {
