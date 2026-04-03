@@ -9,6 +9,7 @@ import com.sushistream.*;
 import com.sushistream.accounts.Player;
 import com.sushistream.gameplay_logic.*;
 import com.sushistream.screens.GameplayPanel;
+import java.io.IOException;
 import java.lang.Character;
 
 /** 
@@ -339,16 +340,36 @@ public class GameController implements ActionListener{
         gameplayPanel.repaint();
     }
 
-    private void showSaveWindow() {
-        JLabel saveMessage = new JLabel("Your progress has been saved!", SwingConstants.CENTER);
-        saveMessage.setFont(UIStyle.BODY_TEXT);
+    private boolean confirmQuitGame() {
+        int choice = JOptionPane.showConfirmDialog(
+            frame,
+            "Are you sure you want to quit this game?",
+            "Quit Game",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+        return choice == JOptionPane.YES_OPTION;
+    }
 
-        JOptionPane.showConfirmDialog(frame, saveMessage, "Progress Saved",
-        JOptionPane.PLAIN_MESSAGE);
+    private void persistAccountData() {
+        try {
+            frame.getAccountStore().save(frame.getAccountData());
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                frame,
+                "Could not save accounts: " + ex.getMessage(),
+                "SushiStream",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
     public void endGame(String screen) {
         if (!gameInProgress) return;
+
+        if ("playerScreen".equals(screen) && !confirmQuitGame()) {
+            return;
+        }
 
         System.out.println("End Game");
         
@@ -361,13 +382,22 @@ public class GameController implements ActionListener{
 
         // Save Session Stats:
         SessionStats sessionStats = session.getSessionStats();
-        // player.updateLastSession(sessionStats);
+        long sessionScore = session.getCurrentScore();
+        long coinsEarned = Math.max(0, sessionScore / 100);
+        player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
+        highScore = player.getHighScore();
 
-        // Update Coins:
-        player.addGameScore(highScore);
+        // Persist account updates to JSON immediately.
+        persistAccountData();
 
-        // Show Save Confirmation:
-        showSaveWindow();
+        if ("results".equals(screen)) {
+            frame.setLastGameplayResults(sessionStats, sessionScore, highScore, coinsEarned);
+            if (sessionStats.getIsLevelCleared()) {
+                frame.setGameplayResultMessage("Level completed!");
+            } else {
+                frame.setGameplayResultMessage("No more lives, game over!");
+            }
+        }
 
         // Stop Level Background Music:
         AudioBox.stopMusic();
