@@ -1,6 +1,7 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
+import com.sushistream.AssetLibrary;
 import com.sushistream.ButtonPainter;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
@@ -11,6 +12,7 @@ import java.awt.GridLayout;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -29,7 +31,8 @@ public class MainMenuPanel extends JPanel {
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
-    add(Box.createRigidArea(new Dimension(0, 140)), BorderLayout.CENTER);
+    JLabel imageLabel = new JLabel(new ImageIcon(AssetLibrary.getImage(ImageID.MAIN_MENU_1)), SwingConstants.CENTER);
+    add(imageLabel, BorderLayout.CENTER);
 
     JPanel buttonsRow = new JPanel(new GridLayout(1, 6, 28, 0));
     buttonsRow.setOpaque(false);
