@@ -15,7 +15,13 @@ public class GameSession {
     private SessionStats stats = new SessionStats();
 
     // Active Power Ups:
-    private ArrayList<Object> activePowerups = new ArrayList<Object>();
+    private int activeLifesavers = 0;
+    private long frenzyEndTimeMillis = 0;
+
+    // Power-up flags for UI events
+    private boolean lifesaverEarnedThisWord = false;
+    private boolean lifesaverUsedThisWord = false;
+    private boolean frenzyEarnedThisWord = false;
     // Current Score:
     private long currentScore = 0;
     // Current Food Waste Strikes:
@@ -94,14 +100,10 @@ public class GameSession {
         return stats;
     }
 
-    /**
-     * Gets the powerups
-     * @return Current power ups
-     */
-    public ArrayList<Object> getPowerUps() {
-        // Return Power Ups:
-        return activePowerups;
-    }
+    public boolean getLifesaverEarnedThisWord() { return lifesaverEarnedThisWord; }
+    public boolean getLifesaverUsedThisWord() { return lifesaverUsedThisWord; }
+    public boolean getFrenzyEarnedThisWord() { return frenzyEarnedThisWord; }
+    public boolean isFrenzyActive() { return System.currentTimeMillis() <= frenzyEndTimeMillis; }
 
     /**
      * Gets the current score 
@@ -303,8 +305,21 @@ public class GameSession {
         // Check if Word is Correct:
         boolean isCorrect = wordState.isAllCorrect();
 
+        // Reset flags for this word
+        lifesaverEarnedThisWord = false;
+        lifesaverUsedThisWord = false;
+        frenzyEarnedThisWord = false;
+
         // Update Food Waste Strikes If Incorrect:
-        if (!isCorrect) foodWasteStrikes ++;
+        if (!isCorrect) {
+            if (activeLifesavers > 0) {
+                // Negate the strike
+                activeLifesavers--;
+                lifesaverUsedThisWord = true;
+            } else {
+                foodWasteStrikes ++;
+            }
+        }
 
         // Calculate Accuracy:
         double accuracy = 0.0;
@@ -332,11 +347,26 @@ public class GameSession {
         if (isCorrect) {
             wordsCorrectInRow ++;
             wordsCorrectSinceBackspace ++;
+        } else {
+            wordsCorrectInRow = 0;
+            wordsCorrectSinceBackspace = 0;
         }
 
         // Activate Power Ups:
-        //if (wordsCorrectInRow == 10) activePowerups.add(new Object());
-        //else if (wordsCorrectSinceBackspace == 5) activePowerups.add(new Object());
+        if (wordsCorrectInRow == 10) {
+            if (activeLifesavers < 1) {
+                activeLifesavers++;
+                lifesaverEarnedThisWord = true;
+            }
+            wordsCorrectInRow = 0;
+        }
+        if (wordsCorrectSinceBackspace == 5) {
+            if (!isFrenzyActive()) {
+                frenzyEndTimeMillis = System.currentTimeMillis() + 10000;
+                frenzyEarnedThisWord = true;
+            }
+            wordsCorrectSinceBackspace = 0;
+        }
 
         // Calculate Word Score:
         long wordScore = (long) ((75 * accuracy + wpm));
@@ -344,15 +374,12 @@ public class GameSession {
         wordScore = wordScore * levelNum;
         if (accuracy == 0) wordScore = 0;
 
+        if (isFrenzyActive()) {
+            wordScore *= 2;
+        }
+
         // Add Score:
         currentScore += wordScore;
-
-        // Power Up Effects:
-        //for(Object powerup: activePowerups) {
-            // Power Up Stuff
-            // If SushiFrenzy: double score
-            // If LifeSaver: check if incorrect (if incorrect, redo word), add 1 back to food waste strikes)
-        //}
 
         // Next Word:
 
