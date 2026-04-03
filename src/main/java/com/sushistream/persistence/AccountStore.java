@@ -54,12 +54,25 @@ public final class AccountStore {
                 player.applyAudioSettings(music, sfx);
                 player.setHighScore(row.highScore != null ? row.highScore : 0);
                 player.setCoins(row.coins != null ? row.coins : 5000);
+                player.setTotalWordsTyped(row.totalWordsTyped != null ? row.totalWordsTyped : 0);
+                player.setAverageWPM(row.averageWPM != null ? row.averageWPM : 0);
+                player.setPeakWPM(row.peakWPM != null ? row.peakWPM : 0);
+                player.setAccuracy(row.accuracy != null ? row.accuracy : 0);
+                player.setAverageErrorCount(row.averageErrorCount != null ? row.averageErrorCount : 0);
+                player.setTotalTimePlayed(row.totalTimePlayed != null ? row.totalTimePlayed : 0);
+                player.setTotalLettersTyped(row.totalLettersTyped != null ? row.totalLettersTyped : 0);
+                player.setTotalErrorsTyped(row.totalErrorsTyped != null ? row.totalErrorsTyped : 0);
+                player.setGamesPlayed(row.gamesPlayed != null ? row.gamesPlayed : 0);
                 boolean easy = row.easyUnlocked != null ? row.easyUnlocked : true;
                 boolean medium = row.mediumUnlocked != null ? row.mediumUnlocked : false;
                 boolean hard = row.hardUnlocked != null ? row.hardUnlocked : false;
                 player.setEasyUnlocked(easy);
                 player.setMediumUnlocked(medium);
                 player.setHardUnlocked(hard);
+                int highestFromFlags = hard ? 3 : (medium ? 2 : 1);
+                player.setHighestLevelUnlocked(
+                    row.highestLevelUnlocked != null ? row.highestLevelUnlocked : highestFromFlags
+                );
                 if (row.ownedAccessories != null) {
                     java.util.Set<com.sushistream.ImageID> owned = new java.util.HashSet<>();
                     for (String s : row.ownedAccessories) {
@@ -109,6 +122,16 @@ public final class AccountStore {
             row.sfxEnabled = player.isSfxEnabled();
             row.highScore = player.getHighScore();
             row.coins = player.getCoins();
+            row.totalWordsTyped = player.getTotalWordsTyped();
+            row.averageWPM = player.getAverageWPM();
+            row.peakWPM = player.getPeakWPM();
+            row.accuracy = player.getAccuracy();
+            row.averageErrorCount = player.getAverageErrorCount();
+            row.totalTimePlayed = player.getTotalTimePlayed();
+            row.totalLettersTyped = player.getTotalLettersTyped();
+            row.totalErrorsTyped = player.getTotalErrorsTyped();
+            row.gamesPlayed = player.getGamesPlayed();
+            row.highestLevelUnlocked = player.getHighestLevelUnlocked();
             row.easyUnlocked = player.isEasyUnlocked();
             row.mediumUnlocked = player.isMediumUnlocked();
             row.hardUnlocked = player.isHardUnlocked();
@@ -143,6 +166,16 @@ public final class AccountStore {
         Boolean sfxEnabled;
         Long highScore;
         Long coins;
+        Long totalWordsTyped;
+        Double averageWPM;
+        Double peakWPM;
+        Double accuracy;
+        Double averageErrorCount;
+        Long totalTimePlayed;
+        Long totalLettersTyped;
+        Long totalErrorsTyped;
+        Long gamesPlayed;
+        Integer highestLevelUnlocked;
         Boolean easyUnlocked;
         Boolean mediumUnlocked;
         Boolean hardUnlocked;
