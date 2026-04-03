@@ -2,8 +2,11 @@ package com.sushistream.gameplay_gui;
 
 // Import Packages:
 import java.awt.event.*;
+
+import javax.sound.sampled.Clip;
 import javax.swing.*;
 import com.sushistream.*;
+import com.sushistream.accounts.Player;
 import com.sushistream.gameplay_logic.*;
 import com.sushistream.screens.GameplayPanel;
 import java.lang.Character;
@@ -16,7 +19,7 @@ import java.lang.Character;
  * @see GameSession
  * @see GameplayPanel
  * @see TopPanel
- * @see MiddlePanel
+ * @see AnimationPanel
  * @see BottomPanel
  * @author Anqi Wu
  */
@@ -26,20 +29,32 @@ public class GameController implements ActionListener{
 
     // Gameplay Panel:
     private GameplayPanel gameplayPanel;
-    // Top Panel:
-    private TopPanel topPanel;
+    // Waste and Power Up Panel:
+    private WastePowerUpPanel wastePowerUpPanel;
+    // Score Panel:
+    private ScorePanel scorePanel;
     // Middle Panel:
-    private MiddlePanel middlePanel;
+    private AnimationPanel animationPanel;
     // Bottom Panel:
     private BottomPanel bottomPanel;
 
     // Game Session:
     private GameSession session;
+    // Current Player:
+    private Player player;
     // Swing Timer:
     private Timer timer;
     // Level:
     private Level level;
     private int test = 3;
+    private long highScore = 0;
+    private int characterCounter = 0;
+
+    // Sound Effects:
+    private Clip eatingSound;
+    private Clip timerSound;
+
+    private boolean gameInProgress = false;
 
     /**
      * Constructs a Game Controller with a given frame and gameplay panel
@@ -53,15 +68,21 @@ public class GameController implements ActionListener{
         // Set Gameplay Panel:
         this.gameplayPanel = gameplayPanel;
 
-        // Set Top Panel:
-        topPanel = gameplayPanel.getTopPanel();
-        // Set Middle Panel:
-        middlePanel = gameplayPanel.getMiddlePanel();
+        // Set Food Waste and Power Up Panel:
+        wastePowerUpPanel = gameplayPanel.getWastePowerUpPanel();
+        // Set Score Panel:
+        scorePanel = gameplayPanel.getScorePanel();
+        // Set Animation Panel:
+        animationPanel = gameplayPanel.getMiddlePanel();
         // Set Bottom Panel:
         bottomPanel = gameplayPanel.getBottomPanel();
         
         // Set Swing Timer:
-        timer = new Timer(1000, this);
+        timer = new Timer(100, this);
+
+        // Set Sound Effects:
+        eatingSound = AssetLibrary.getSound(SoundID.BITE);
+        timerSound = AssetLibrary.getSound(SoundID.BUTTON);
     }
 
     /**
@@ -77,77 +98,237 @@ public class GameController implements ActionListener{
         // Level of Game Session:
         this.level = level;
 
+        // Get Current Player:
+        String username = frame.getCurrentPlayerUsername();
+        if (username == null) {
+            System.out.println("No current username!");
+            return;
+        }
+        player = frame.getAccountData().getPlayers().get(username);
+        if (player == null) {
+            System.out.println("No current player");
+            return;
+        }
+
         // Creates a new Game Session with Level:
         session = new GameSession(level);
         // Starts the Timer:
         timer.start();
 
-        // Start Game for Top Panel:
-        topPanel.startGame();
-        // Start Game for Middle Panel:
-        middlePanel.startGame(level);
+        // Start Game:
+        gameInProgress = true;
+
+        // Get Last High Score:
+        highScore = player.getHighScore();
+
+
+        // Start Game for Waste and Power Up Panel:
+        wastePowerUpPanel.startGame(level.getMaxFoodWaste());
+        // Start Game for Score Panel:
+        scorePanel.startGame(highScore);
+        // Start Game for Animation Panel:
+        animationPanel.startGame(level);
         // Start Game for Bottom Panel:
         bottomPanel.startGame();
 
         String word;
         for (int i = 0; i < 3; i++) {
             word = session.getWord(i);
-            middlePanel.loadSushi(word);
+            animationPanel.loadSushi(word);
         }
 
-        bottomPanel.updateWord(session.getCurrentWord(), session.getWordState());
+        updateBottomPanel();
+    }
+
+    private void playSound(Clip soundEffect) {
+        // Play Sound Effect:
+        soundEffect.stop();
+        soundEffect.flush();
+        soundEffect.setFramePosition(0);
+        soundEffect.start();
     }
 
     /**
-     * Controls what happens when the swing timer updates (controls character animation).
-     * 
+     * Controls what happens when the swing timer updates (controls character and timer 
+     * animations).
      */
     public void actionPerformed(ActionEvent event) {
+        // Only Update When Game in Progress:
+        if (!gameInProgress) return;
+
         if (session.isGameOver()) {
             timer.stop();
             endGame("results");
             return;
         }
 
-        middlePanel.nextFrame();
-       //middlePanel.nextTimerFrame();
+        // Update Power Ups:
 
-        //if (test < 26) {
-        //    middlePanel.loadSushi(session.getWord(test));
-        //    test ++;
-        //}
+        // Update Animations:
+        // Update Character:
+        characterCounter++;
+        // Check if Character Moves:
+        if (characterCounter >= 10) {
+            // Move Character:
+            animationPanel.nextCharacterFrame();
+            // Reset Character Counter:
+            characterCounter = 0;
+        }
 
-        middlePanel.repaint();
+        // Update Timer:
+        long timeLeft = session.getTimeLeft();
+        // Get Time Left In Seconds Rounded Up: e.g. 1090 milliseconds --> 2 seconds
+        int timeLeftSeconds = (int) Math.ceil(timeLeft/1000.0);
+        // Find Timer Frame: e.g. 3rd frame (2 bars) = 5 - 2 seconds
+        int timerFrame = 5 - timeLeftSeconds;
+        // Set Timer Frame to 0 If No Need for Countdown:
+        if (timerFrame < 0) timerFrame = 0;
+        // Set Timer Frame:
+        animationPanel.setTimerFrame(timerFrame);
+
+        // When Time Runs Out:
+        if (timeLeftSeconds == 0) {
+            // Play Timer Sound Effect:
+            playSound(timerSound);
+            // Get Word to Be Validated:
+            String currentWord = session.getCurrentWord();
+            // Get Whether Word is Correct:
+            boolean isCorrect = session.validateWord();
+            // If Correct: Eat Sushi for Word:
+            if (isCorrect) {
+                // Play Bite Sound Effect:
+                playSound(eatingSound);
+                // Set Character Animation:
+                animationPanel.setCharacterAnimation(1);
+                // Set Character to Be Eating:
+                animationPanel.setIsEating(isCorrect);
+                // Set Sushi as Eaten:
+                animationPanel.setSushiEaten(currentWord);
+                // Reset Character Counter:
+                characterCounter = 0;
+            }
+
+            // Get Sushi for Next Word:
+            animationPanel.loadSushi(session.getWord(session.getCurrentWordIndex() + 2));
+
+            // Update Food Waste and Power Up Panel:
+            wastePowerUpPanel.setFoodWaste(session.getFoodWasteStrikes());
+            // Update Score Panel:
+            updateScorePanel();
+            // Update Bottom Panel:
+            updateBottomPanel();
+        }
+
+        // Repaint Gameplay Panel:
+        gameplayPanel.repaint();
     }
 
+    private void updateScorePanel() {
+        // Get Current Score:
+        long currentScore = session.getCurrentScore();
+
+        // Update Current Score in Score Panel:
+        scorePanel.setCurrentScore(currentScore);
+
+        // Update High Score:
+        if (currentScore > highScore) {
+            highScore = currentScore;
+            player.setHighScore(currentScore);
+        }
+
+        // Update High Score in Score Panel:
+        scorePanel.setHighScore(highScore);
+
+        // Get Current WPM:
+        int currentWPM = (int) session.getCurrentWPM();
+
+        // Update Current WPM:
+        scorePanel.setCurrentWPM(currentWPM);
+
+        // Refresh Score Panel:
+        scorePanel.update();
+    }
+
+    private void updateBottomPanel() {
+        bottomPanel.updateWord(session.getCurrentWord(), session.getWordState());
+    }
     
     public void handleTyping(char character) {
         // Update Game Session:
         if (character == '\n' || character == '\r') {
+            // Get Word to Be Validated:
+            String currentWord = session.getCurrentWord();
+            // Get Whether Word is Correct:
             boolean isCorrect = session.validateWord();
-            if (isCorrect) middlePanel.setIsEating(isCorrect);
-            middlePanel.resetCharacterAnimation();
-            middlePanel.repaint();
+
+            // Update Food Waste and Power Up Panel:
+            wastePowerUpPanel.setFoodWaste(session.getFoodWasteStrikes());
+
+            // Update Score Panel:
+            updateScorePanel();
+
+            // Update Animation Panel:
+            // If Correct:
+            if (isCorrect) {
+                // Play Bite Sound Effect:
+                playSound(eatingSound);
+                // Set Character Animation:
+                animationPanel.setCharacterAnimation(1);
+                // Set Character to Be Eating:
+                animationPanel.setIsEating(isCorrect);
+                // Set Sushi as Eaten:
+                animationPanel.setSushiEaten(currentWord);
+                // Reset Character Counter:
+                characterCounter = 0;
+            }
+
+            // Play Timer Sound Effect:
+            playSound(timerSound);
+            // Get Sushi for Next Word:
+            animationPanel.loadSushi(session.getWord(session.getCurrentWordIndex() + 2));
+
+            // Update Bottom Panel:
+            updateBottomPanel();
         } else if (character == '\b') {
+            // Delete Letter:
             session.deleteLetter();
+
+            // Update Bottom Panel:
+            updateBottomPanel();
         } else if (Character.isLetter(character)) { 
+            // Validate Letter:
             session.validateLetter(character);
+
+            // Update Bottom Panel:
+            updateBottomPanel();
         }
+        // Repaint Panel:
+        gameplayPanel.repaint();
     }
 
     public void endGame(String screen) {
+        // Stop Game:
+        gameInProgress = false;
         
         session.validateWord();
         session.endSession();
-        // WORK ON THIS
-        session.getSessionStats();
 
-        // Play Background Music:
+        // Save Session Stats:
+        SessionStats sessionStats = session.getSessionStats();
+        // player.updateLastSession(sessionStats);
+
+        // Update Coins:
+        player.addGameScore(highScore);
+
+        // Stop Level Background Music:
         AudioBox.stopMusic();
         AudioBox.resetMusic();
+
+        // Set New Background Music:
         AudioBox.setMusic(SoundID.BACKGROUND);
         AudioBox.playMusic();
         
+        // Show New Screen:
         frame.showScreen(screen);
     }
 }

@@ -17,7 +17,7 @@ public class GameSession {
     // Active Power Ups:
     private ArrayList<Object> activePowerups = new ArrayList<Object>();
     // Current Score:
-    private int currentScore = 0;
+    private long currentScore = 0;
     // Current Food Waste Strikes:
     private int foodWasteStrikes = 0;
 
@@ -33,6 +33,8 @@ public class GameSession {
 
     // Start Time:
     private long startTime;
+    // Word Start Time:
+    private long wordStartTime;
 
     // Power Up Condition Trackers:
     // 10 Correct In Row = LifeSaver Power Up:
@@ -70,6 +72,8 @@ public class GameSession {
 
         // Get Start Time of Session:
         startTime = System.currentTimeMillis();
+        // Get Start Time of First Word:
+        wordStartTime = startTime;
     }
 
     /**
@@ -103,7 +107,7 @@ public class GameSession {
      * Gets the current score 
      * @return The current score
      */
-    public int getCurrentScore() {
+    public long getCurrentScore() {
         // Return Current Score:
         return currentScore;
     }
@@ -196,6 +200,46 @@ public class GameSession {
         return startTime;
     }
 
+    /**
+     * Gets the start time of the current word in milliseconds
+     * @return The start time of the current word in milliseconds
+     */
+    public long getWordStartTime() {
+        // Return Word Start Time:
+        return wordStartTime;
+    }
+
+    /**
+     * Gets the amount of time left for the current word in milliseconds
+     * @return The amount of time left for the current word in milliseconds
+     */
+    public long getTimeLeft() {
+        // Get Level Time Limit:
+        int timeLimitSeconds = currentLevel.getTimeLimit();
+
+        // Calculate End Time:
+        long endTime = wordStartTime + ((long) timeLimitSeconds) * 1000;
+
+        // Calculate Time Left:
+        long timeLeft = endTime - System.currentTimeMillis();
+        if (timeLeft < 0) timeLeft = 0;
+
+        // Return Time Left:
+        return timeLeft;
+    }
+
+    /**
+     * Gets whether the timer is up for the current word
+     * @return True if timer is up and false if timer is not up
+     */
+    public boolean isTimerUp() {
+        // Get Time Left:
+        long timeLeft = getTimeLeft();
+        
+        // Return If Timer is Up:
+        return (timeLeft <= 0);
+    }
+
     public boolean validateLetter(char letter) {
         // Return False if Invalid Check:
         if (currentWord == words.size() || currentLetter == words.get(currentWord).length()) 
@@ -241,7 +285,7 @@ public class GameSession {
 
     public boolean validateWord() {
         // Return False if Invalid Check:
-        if (currentWord == words.size() || wordLetterCount == 0) return false;
+        if (currentWord == words.size()) return false;
 
         // Get Elapsed Time:
         long currentTime = System.currentTimeMillis();
@@ -294,11 +338,14 @@ public class GameSession {
         //if (wordsCorrectInRow == 10) activePowerups.add(new Object());
         //else if (wordsCorrectSinceBackspace == 5) activePowerups.add(new Object());
 
-        // Calculate Score:
-        currentScore = (int) ((75 * accuracy + wpm));
-        if (isCorrect) currentScore += 25;
-        currentScore = currentScore * levelNum;
-        if (accuracy == 0) currentScore = 0;
+        // Calculate Word Score:
+        long wordScore = (long) ((75 * accuracy + wpm));
+        if (isCorrect) wordScore += 25;
+        wordScore = wordScore * levelNum;
+        if (accuracy == 0) wordScore = 0;
+
+        // Add Score:
+        currentScore += wordScore;
 
         // Power Up Effects:
         //for(Object powerup: activePowerups) {
@@ -307,17 +354,15 @@ public class GameSession {
             // If LifeSaver: check if incorrect (if incorrect, redo word), add 1 back to food waste strikes)
         //}
 
-        // Update High Score:
-        // Check Game Progress for high score and update if current score > high score
-        
-        // Update Coins:
-        // Update coins in Game Progress
-
         // Next Word:
+
+        // Increment Index of Current Word:
         currentWord ++;
         if (currentWord < words.size()) {
+            // Get Word State for New Word:
             wordState = new WordState(words.get(currentWord));
-        }
+            // Reset Word Timer:
+            wordStartTime = System.currentTimeMillis();        }
 
         // Refresh Current Word Stats:
         currentLetter = 0;

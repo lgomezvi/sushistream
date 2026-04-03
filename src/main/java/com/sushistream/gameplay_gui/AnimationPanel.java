@@ -7,32 +7,51 @@ import javax.swing.JPanel;
 import com.sushistream.*;
 import com.sushistream.gameplay_logic.*;
 
-public class MiddlePanel extends JPanel{
+public class AnimationPanel extends JPanel{
+    // Animation Maker:
+    private AnimationMaker creator = new AnimationMaker();
+
+    // Sushi Box: Contains All Sushi
     private HashMap<String, Sushi> sushiBox;
+    // Active Sushi on Conveyor Belt:
     private ArrayList<Sushi> activeSushi = new ArrayList<Sushi>();
+    // Character:
     private Character character;
+    // Timer:
     private ConveyorTimer timer;
+    // Background:
     private LayeredSprite background;
+    // Overlay of Machines:
     private Sprite machines;
 
-    public MiddlePanel(Dimension dimensions) {
+    public AnimationPanel(Dimension dimensions) {
+        // Set Dimensions:
         setMaximumSize(dimensions);
         setMinimumSize(dimensions);
         setPreferredSize(dimensions);
-        setAlignmentX(Component.CENTER_ALIGNMENT);
-    }
 
-    public void startGame(Level level) {
-        AnimationMaker creator = new AnimationMaker();
-        sushiBox = creator.makeAllSushi(level);
-        character = creator.createCharacter(level);
-        timer = creator.createTimer();
-        background = creator.createBackground(level);
+        // Set Alignment:
+        setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        // Get Machines:
         machines = SpriteLibrary.getSprite(ImageID.MACHINES_1);
     }
 
+    public void startGame(Level level) {
+        // Make Sushi for Level:
+        sushiBox = creator.makeAllSushi(level);
+        // Make Character for Level:
+        character = creator.createCharacter(level);
+        // Create Timer:
+        timer = creator.createTimer();
+        // Make Background for Level:
+        background = creator.createBackground(level);
+        // Make Sure Active Sushi is Clear:
+        activeSushi.clear();
+    }
+
     public void loadSushi(String key) {
-        activeSushi.add(sushiBox.get(key));
+        if (key != null) activeSushi.add(sushiBox.get(key));
 
         Iterator<Sushi> sushiList = activeSushi.iterator();
 
@@ -43,38 +62,53 @@ public class MiddlePanel extends JPanel{
         }
     }
 
-    public void nextFrame() {
+    public void nextCharacterFrame() {
         character.nextFrame();
     }
 
-    public void nextTimerFrame() {
-        timer.nextState();
+    public void setTimerFrame(int frame) {
+        timer.setState(frame);
     }
 
-    public void resetCharacterAnimation() {
-        character.resetAnimation();
+    public void resetTimer() {
+        timer.setState(0);
+    }
+
+    public void setCharacterAnimation(int frame) {
+        character.setFrame(frame);
     }
 
     public void setIsEating(boolean isEating) {
         character.setEating(isEating);
     }
 
+    public void setSushiEaten(String word) {
+        sushiBox.get(word).setEaten(true);
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        if (background == null) return;
-        
+        if (background == null) return; 
+    
+        // Draw Background:
         background.draw(g, 0, 0, this);
+
+        // Draw Character:
         character.draw(g, this);
 
+        // Draw Active Sushi:
         if (!activeSushi.isEmpty()) {
             for(Sushi sushi: activeSushi) {
                 sushi.draw(g, this);
             }
         }
 
+        // Draw Machines:
         machines.draw(g, 0, 0, this);
+
+        // Draw Timer:
         timer.draw(g, this);
     }
 }

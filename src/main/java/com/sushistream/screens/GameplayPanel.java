@@ -11,7 +11,7 @@ import java.awt.event.*;
 
 /**
  * GameplayPanel controls the gameplay by setting up the controller {@link GameController}
- * and the panels ({@link TopPanel}, {@link MiddlePanel}, {@link BottomPanel}), listens
+ * and the panels ({@link TopPanel}, {@link AnimationPanel}, {@link BottomPanel}), listens
  * for when the panel is being viewed, initiating the start of a new game and also listens
  * for keyboard input from the player.
  * @author Anqi Wu
@@ -19,14 +19,19 @@ import java.awt.event.*;
 public class GameplayPanel extends JPanel {
     // App Frame:
     private AppFrame frame;
-    // Top Panel:
-    private TopPanel top;
+    // Waste and Power Up Panel:
+    private WastePowerUpPanel wastePowerUpPanel;
+    // Score Panel:
+    private ScorePanel scorePanel;
     // Middle Panel:
-    private MiddlePanel middle;
+    private AnimationPanel middlePanel;
     // Bottom Panel:
-    private BottomPanel bottom;
+    private BottomPanel bottomPanel;
     // Game Controller:
     private GameController controller;
+
+    // Whether Game in Progress:
+    private boolean gameInProgress = false;
     
     /**
      * Constructs a new Gameplay Panel with the given frame. Sets up the layout, adds a 
@@ -41,21 +46,17 @@ public class GameplayPanel extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(new EmptyBorder(50, 50, 50, 50));
 
-        // Dimension for Top and Bottom Panels:
-        Dimension dimensions = new Dimension(860, 125);
-
         // Initialize Panels:
-        top = new TopPanel(dimensions);
-        //top.setBackground(Color.PINK);
-        middle = new MiddlePanel(new Dimension(860, 320));
-        //middle.setBackground(Color.GREEN);
-        bottom = new BottomPanel(dimensions, frame);
-        //bottom.setBackground(Color.blue);
+        wastePowerUpPanel = new WastePowerUpPanel(new Dimension(860, 70));
+        scorePanel = new ScorePanel(new Dimension(860, 55));
+        middlePanel = new AnimationPanel(new Dimension(860, 320));
+        bottomPanel = new BottomPanel(new Dimension(860, 125), frame);
 
         // Add All Panels:
-        add(top);
-        add(middle);
-        add(bottom);
+        add(wastePowerUpPanel);
+        add(scorePanel);
+        add(middlePanel);
+        add(bottomPanel);
 
         // Set Focusable to be True:
         setFocusable(true);
@@ -68,7 +69,7 @@ public class GameplayPanel extends JPanel {
         controller = new GameController(frame, this);
 
         // Set Bottom Panel Controller:
-        bottom.setController(controller);
+        bottomPanel.setController(controller);
 
         // Key Listener for Typing:
         // @author Clara
@@ -86,6 +87,9 @@ public class GameplayPanel extends JPanel {
             // Show Screen:
             @Override
             public void componentShown(ComponentEvent e) {
+                // Request Focus:
+                requestFocusInWindow();
+
                 // Get Current Level:
                 int level = frame.getCurrentLevel();
                 
@@ -95,6 +99,8 @@ public class GameplayPanel extends JPanel {
                 else if (level == 3) startGame(LevelLibrary.getLevel(LevelID.HARD));
             }
         });
+
+        // when hidden, should end the game!!
     }
 
     /**
@@ -102,6 +108,9 @@ public class GameplayPanel extends JPanel {
      * @param level
      */
     public void startGame(Level level) {
+        // Set Game to Be in Progress:
+        gameInProgress = true;
+
         // Starts Game from Controller:
         controller.startGame(level);
 
@@ -109,15 +118,32 @@ public class GameplayPanel extends JPanel {
         repaint();
     }
 
-    public TopPanel getTopPanel() {
-        return top;
+    public void endGame() {
+        // Set Game to Be Not in Progress:
+        gameInProgress = false;
     }
 
-    public MiddlePanel getMiddlePanel() {
-        return middle;
+    public WastePowerUpPanel getWastePowerUpPanel() {
+        return wastePowerUpPanel;
+    }
+
+    public ScorePanel getScorePanel() {
+        return scorePanel;
+    }
+
+    public AnimationPanel getMiddlePanel() {
+        return middlePanel;
     }
 
     public BottomPanel getBottomPanel() {
-        return bottom;
+        return bottomPanel;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Do Not Draw Until Game Started:
+        if (!gameInProgress) return;
     }
 }
