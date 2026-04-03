@@ -1,6 +1,8 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -54,15 +56,15 @@ public class ResultsScreenPanel extends JPanel {
         buttonsRow.setOpaque(false);
         buttonsRow.setMaximumSize(new Dimension(500, 180));
 
-        buttonsRow.add(createRectangleItem("<html><div style='text-align: center;'>Next<br>Level</div></html>", e -> {
+        buttonsRow.add(createRectangleItem(ImageID.NEXT_BUTTON_3, "<html><div style='text-align: center;'>Next<br>Level</div></html>", e -> {
             // "next level should leave to nothing for now"
         }));
                 
-        buttonsRow.add(createRectangleItem("Retry", e -> {
+        buttonsRow.add(createRectangleItem(ImageID.RETRY_BUTTON_3, "Retry", e -> {
             frame.showScreen("gameplay");
         }));
                 
-        buttonsRow.add(createRectangleItem("Back", e -> {
+        buttonsRow.add(createRectangleItem(ImageID.BACK_BUTTON_3, "Back", e -> {
             frame.showScreen("chooseLevel");
         }));
 
@@ -80,17 +82,13 @@ public class ResultsScreenPanel extends JPanel {
         return label;
     }
 
-    private JPanel createRectangleItem(String labelText, java.awt.event.ActionListener action) {
+    private JPanel createRectangleItem(ImageID imageID, String labelText, java.awt.event.ActionListener action) {
         JPanel item = new JPanel();
         item.setOpaque(false);
         item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
 
         JButton button = new JButton();
-        button.setBackground(new Color(217, 217, 217)); // Wireframe Light Gray
-        button.setOpaque(true);
-        button.setBorderPainted(false);
-        button.setPreferredSize(new Dimension(100, 100)); // Medium square
-        button.setMaximumSize(new Dimension(100, 100));
+        ButtonPainter.paintButton(button, imageID);
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
         button.addActionListener(action);
 
