@@ -146,6 +146,7 @@ public class GameController implements ActionListener{
     }
 
     private void playSound(Clip soundEffect) {
+        if (AudioBox.isMuted()) return;
         // Play Sound Effect:
         soundEffect.stop();
         soundEffect.flush();
