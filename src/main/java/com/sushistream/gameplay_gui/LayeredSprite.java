@@ -86,21 +86,8 @@ public class LayeredSprite {
      }
 
      public void draw(Graphics graphics, int x, int y, ImageObserver observor) {
-          if (layers.isEmpty()) return;
-
-          // Assumes the first layer is the base (character)
-          java.awt.image.BufferedImage baseFrame = layers.get(0).getCurrentFrame();
-          int baseW = (baseFrame != null) ? baseFrame.getWidth() : 0;
-
           for(Sprite layer: layers) {
-               java.awt.image.BufferedImage layerFrame = layer.getCurrentFrame();
-               if (layerFrame != null && baseW > 0 && layerFrame.getWidth() < baseW) {
-                    // Center smaller layers (like accessories) at the top
-                    int xOffset = (baseW - layerFrame.getWidth()) / 2;
-                    layer.draw(graphics, x + xOffset, y, observor);
-               } else {
-                    layer.draw(graphics, x, y, observor);
-               }
+               layer.draw(graphics, x, y, observor);
           }
      }
 }
