@@ -10,21 +10,23 @@ import javax.swing.border.EmptyBorder;
 import java.awt.event.*;
 
 /**
- * GameplayPanel controls the gameplay by setting up the controller {@link GameController}
- * and the panels ({@link TopPanel}, {@link AnimationPanel}, {@link BottomPanel}), listens
- * for when the panel is being viewed, initiating the start of a new game and also listens
- * for keyboard input from the player.
+ * Gameplay Panel controls the gameplay by setting up the controller, panels and listeners for when
+ * the panel is being viewed and when a player has keyboard input. It has methods to initiate the 
+ * start of a new game, end the game, get the child panels and paint the panel.
+ * @see GameController
+ * @see WastePowerUpPanel
+ * @see ScorePanel
+ * @see AnimationPanel
+ * @see BottomPanel
  * @author Anqi Wu
  */
 public class GameplayPanel extends JPanel {
-    // App Frame:
-    private AppFrame frame;
     // Waste and Power Up Panel:
     private WastePowerUpPanel wastePowerUpPanel;
     // Score Panel:
     private ScorePanel scorePanel;
     // Middle Panel:
-    private AnimationPanel middlePanel;
+    private AnimationPanel animationPanel;
     // Bottom Panel:
     private BottomPanel bottomPanel;
     // Game Controller:
@@ -34,14 +36,11 @@ public class GameplayPanel extends JPanel {
     private boolean gameInProgress = false;
     
     /**
-     * Constructs a new Gameplay Panel with the given frame. Sets up the layout, adds a 
+     * Constructs a new Gameplay Panel with the given app frame. Sets up the layout, adds a 
      * game controller, sets up the component listener and sets up the key listener.
      * @param frame The frame
      */
     public GameplayPanel(AppFrame frame){
-        // Set App Frame:
-        this.frame = frame;
-
         // Set Box Layout:
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(new EmptyBorder(50, 50, 50, 50));
@@ -49,13 +48,13 @@ public class GameplayPanel extends JPanel {
         // Initialize Panels:
         wastePowerUpPanel = new WastePowerUpPanel(new Dimension(860, 70));
         scorePanel = new ScorePanel(new Dimension(860, 55));
-        middlePanel = new AnimationPanel(new Dimension(860, 320));
+        animationPanel = new AnimationPanel(new Dimension(860, 320));
         bottomPanel = new BottomPanel(new Dimension(860, 125));
 
         // Add All Panels:
         add(wastePowerUpPanel);
         add(scorePanel);
-        add(middlePanel);
+        add(animationPanel);
         add(bottomPanel);
 
         // Set Focusable to be True:
@@ -74,7 +73,7 @@ public class GameplayPanel extends JPanel {
         // Key Listener for Typing:
         // @author Clara
         addKeyListener(new KeyAdapter() {
-            // Handle Key:
+            // Handle Key Press:
             @Override
             public void keyTyped(KeyEvent e) {
                 controller.handleTyping(e.getKeyChar());
@@ -85,6 +84,7 @@ public class GameplayPanel extends JPanel {
         // @author Clara
         addComponentListener(new ComponentAdapter() {
             // Show Screen:
+            // @author Anqi Wu
             @Override
             public void componentShown(ComponentEvent e) {
                 // Request Focus:
@@ -99,8 +99,6 @@ public class GameplayPanel extends JPanel {
                 else if (level == 3) startGame(LevelLibrary.getLevel(LevelID.HARD));
             }
         });
-
-        // when hidden, should end the game!!
     }
 
     /**
@@ -118,29 +116,56 @@ public class GameplayPanel extends JPanel {
         repaint();
     }
 
+    /**
+     * Informs the panel that the game has ended
+     */
     public void endGame() {
         // Set Game to Be Not in Progress:
         gameInProgress = false;
     }
 
+    /**
+     * Gets the food waste and power up panel
+     * @return The food waste and power up panel
+     */
     public WastePowerUpPanel getWastePowerUpPanel() {
+        // Return Waste Power Up Panel:
         return wastePowerUpPanel;
     }
 
+    /**
+     * Gets the score panel
+     * @return The score panel
+     */
     public ScorePanel getScorePanel() {
+        // Return Score Panel:
         return scorePanel;
     }
 
-    public AnimationPanel getMiddlePanel() {
-        return middlePanel;
+    /**
+     * Gets the animation panel
+     * @return The animation panel
+     */
+    public AnimationPanel getAnimationPanel() {
+        // Return Animation Panel:
+        return animationPanel;
     }
 
+    /**
+     * Gets the bottom panel
+     * @return The bottom panel
+     */
     public BottomPanel getBottomPanel() {
+        // Return Bottom Panel:
         return bottomPanel;
     }
 
+    /**
+     * Draws the child panels, but does not if game is not in progress.
+     */
     @Override
     protected void paintComponent(Graphics g) {
+        // Call Super:
         super.paintComponent(g);
 
         // Do Not Draw Until Game Started:

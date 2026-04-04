@@ -9,6 +9,13 @@ import java.util.ArrayList;
 
 //stores layers of sprites
 //should have its own draw class
+/**
+ * Layered Sprite represents a sprites that have been layered on top of each other. This class
+ * has methods to add a new sprite layer on top of the existing layers, remove a sprite layer
+ * by layer index, set the visibility of a layer by layer index, get
+ * @see Sprite
+ * @author Anqi Wu
+ */
 public class LayeredSprite {
      private ArrayList<Sprite> layers = new ArrayList<Sprite>();
      private int totalLayers = 0;

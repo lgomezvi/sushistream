@@ -11,7 +11,6 @@ import com.sushistream.SpriteLibrary;
 import com.sushistream.UIStyle;
 
 public class WastePowerUpPanel extends JPanel{
-    private int maxFoodWaste;
     private int currentFoodWaste;
     private ArrayList<Sprite> foodWasteSprites = new ArrayList<Sprite>();
     private ArrayList<Sprite> lifeSaverSprites = new ArrayList<Sprite>();
@@ -35,11 +34,11 @@ public class WastePowerUpPanel extends JPanel{
     public void startGame(int maxFoodWaste) {
         // Clear Food Waste Sprites:
         foodWasteSprites.clear();
+
         // Clear Power Up Sprites:
         lifeSaverSprites.clear();
         sushiFrenzySprites.clear();
-        // Set Max Food Waste:
-        this.maxFoodWaste = maxFoodWaste;
+
         // Reset Food Waste Strikes:
         currentFoodWaste = 0;
         
