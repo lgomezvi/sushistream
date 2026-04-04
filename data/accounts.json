@@ -65,8 +65,8 @@
       "mediumUnlocked": true,
       "hardUnlocked": true,
       "ownedAccessories": [
-        "MONOCLE_2",
         "BOW_YELLOW_2",
+        "MONOCLE_2",
         "TOP_HAT_2"
       ],
       "equippedAccessory": "TOP_HAT_2"
