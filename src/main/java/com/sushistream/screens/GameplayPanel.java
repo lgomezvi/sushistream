@@ -57,18 +57,21 @@ public class GameplayPanel extends JPanel {
         add(animationPanel);
         add(bottomPanel);
 
+        // Add Gameplay Controller:
+        controller = new GameController(frame, this);
+
+        // Set Bottom Panel Controller:
+        bottomPanel.setController(controller);
+
+        // Set Back Button ActionListener:
+        bottomPanel.addActionListener();
+
         // Set Focusable to be True:
         setFocusable(true);
         // Set Opaque:
         setOpaque(true);
         // Set White Background:
         setBackground(UIStyle.WHITE_COLOUR);
-
-        // Add Gameplay Controller:
-        controller = new GameController(frame, this);
-
-        // Set Bottom Panel Controller:
-        bottomPanel.setController(controller);
 
         // Key Listener for Typing:
         // @author Clara

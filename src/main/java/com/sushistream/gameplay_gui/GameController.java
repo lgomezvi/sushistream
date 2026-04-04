@@ -117,12 +117,13 @@ public class GameController implements ActionListener{
         // Level of Game Session:
         this.level = level;
 
-        // Get Current Player:
+        // Get Current Username:
         String username = frame.getCurrentPlayerUsername();
         if (username == null) {
             System.out.println("No current username!");
             return;
         }
+        // Get Current Player
         player = frame.getAccountData().getPlayers().get(username);
         if (player == null) {
             System.out.println("No current player");
@@ -131,14 +132,15 @@ public class GameController implements ActionListener{
 
         // Creates a new Game Session with Level:
         session = new GameSession(level);
+        
         // Starts the Timer:
         timer.start();
 
-        // Set Frenzy State to Inactive:
-        isFrenzyCurrentlyActive = false;
-
         // Start Game:
         gameInProgress = true;
+
+        // Set Frenzy State to Inactive:
+        isFrenzyCurrentlyActive = false;
 
         // Get Last High Score:
         startingHighScore = player.getHighScore();
@@ -154,7 +156,7 @@ public class GameController implements ActionListener{
         // Start Game for Animation Panel:
         animationPanel.startGame(level, accessory);
         // Start Game for Bottom Panel:
-        bottomPanel.startGame();
+        bottomPanel.startGame(session.getWordState());
 
         // Store Temporary Words:
         String tempWord;
@@ -165,9 +167,6 @@ public class GameController implements ActionListener{
             // Load Sushi:
             animationPanel.loadSushi(tempWord);
         }
-
-        // Update Bottom Panel:
-        updateBottomPanel();
     }
 
     // Play Sound Clip:
@@ -453,11 +452,6 @@ public class GameController implements ActionListener{
         // Makes Sure Game in Progress:
         if (!gameInProgress) return;
 
-        // Stop Game:
-        gameInProgress = false;
-        // Stop Timer:
-        timer.stop();
-
         // If Player Screen: Check with Confirmation Window
         // @author Sarina
         if ("playerScreen".equals(screen)) {
@@ -470,7 +464,11 @@ public class GameController implements ActionListener{
             // Validate Last Word:
             else session.validateWord();
         }
-        
+
+        // Stop Game:
+        gameInProgress = false;
+        // Stop Timer:
+        timer.stop();
         // End Session:
         session.endSession();
 

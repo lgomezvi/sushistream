@@ -1,14 +1,13 @@
 package com.sushistream.gameplay_logic;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameSessionTest {
 
     private Level testLevel;
 
-    @BeforeEach
+    @BeforeAll
     public void setup() {
         LevelLibrary.loadAll();
         testLevel = LevelLibrary.getLevel(LevelID.EASY);

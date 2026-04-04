@@ -74,10 +74,19 @@ public class BottomPanel extends JPanel{
         this.controller = controller;
     }
 
-    public void startGame() {
+    /** 
+     * Adds an action listener to the back button to end game to player screen when pressed
+     */
+    public void addActionListener() {
+        // Add Action Listener:
         backButton.addActionListener(e -> {
+            // End Game to Player Screen:
             controller.endGame("playerScreen");
         });
+    }
+
+    public void startGame(WordState wordState) {
+        updateWord(wordState);
     }
 
     public void updateWord(WordState wordState) {

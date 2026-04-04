@@ -7,8 +7,6 @@ import java.awt.Graphics;
 import java.awt.image.ImageObserver;
 import java.util.ArrayList;
 
-//stores layers of sprites
-//should have its own draw class
 /**
  * Layered Sprite represents a sprites that have been layered on top of each other. This class
  * has methods to add a new sprite layer on top of the existing layers, remove a sprite layer
