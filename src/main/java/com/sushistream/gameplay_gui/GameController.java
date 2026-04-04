@@ -9,6 +9,7 @@ import com.sushistream.*;
 import com.sushistream.accounts.Player;
 import com.sushistream.gameplay_logic.*;
 import com.sushistream.screens.GameplayPanel;
+import java.io.IOException;
 import java.lang.Character;
 
 /** 
@@ -126,13 +127,15 @@ public class GameController implements ActionListener{
         // Get Last High Score:
         highScore = player.getHighScore();
 
+        // Get Accessory:
+        ImageID accessory = player.getEquippedAccessory();
 
         // Start Game for Waste and Power Up Panel:
         wastePowerUpPanel.startGame(level.getMaxFoodWaste());
         // Start Game for Score Panel:
         scorePanel.startGame(highScore);
         // Start Game for Animation Panel:
-        animationPanel.startGame(level);
+        animationPanel.startGame(level, accessory);
         // Start Game for Bottom Panel:
         bottomPanel.startGame();
 
@@ -163,7 +166,6 @@ public class GameController implements ActionListener{
         if (!gameInProgress) return;
 
         if (session.isGameOver()) {
-            timer.stop();
             endGame("results");
             return;
         }
@@ -282,6 +284,9 @@ public class GameController implements ActionListener{
     }
 
     public void handleTyping(char character) {
+        // Only Update When Game in Progress:
+        if (!gameInProgress) return;
+
         // Update Game Session:
         if (character == '\n' || character == '\r') {
             // Get Word to Be Validated:
@@ -335,19 +340,65 @@ public class GameController implements ActionListener{
         gameplayPanel.repaint();
     }
 
+    private boolean confirmQuitGame() {
+        int choice = JOptionPane.showConfirmDialog(
+            frame,
+            "Are you sure you want to quit this game?",
+            "Quit Game",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+        );
+        return choice == JOptionPane.YES_OPTION;
+    }
+
+    private void persistAccountData() {
+        try {
+            frame.getAccountStore().save(frame.getAccountData());
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                frame,
+                "Could not save accounts: " + ex.getMessage(),
+                "SushiStream",
+                JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
     public void endGame(String screen) {
+        if (!gameInProgress) return;
+
+        if ("playerScreen".equals(screen) && !confirmQuitGame()) {
+            return;
+        }
+
+        System.out.println("End Game");
+        
         // Stop Game:
         gameInProgress = false;
         
-        session.validateWord();
+        // End Session:
         session.endSession();
+        timer.stop();
 
         // Save Session Stats:
         SessionStats sessionStats = session.getSessionStats();
-        // player.updateLastSession(sessionStats);
+        long sessionScore = session.getCurrentScore();
+        long coinsEarned = Math.max(0, sessionScore / 100);
+        frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
+        player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
+        highScore = player.getHighScore();
 
-        // Update Coins:
-        player.addGameScore(highScore);
+        // Persist account updates to JSON immediately.
+        persistAccountData();
+
+        if ("results".equals(screen)) {
+            frame.setLastGameplayResults(sessionStats, sessionScore, highScore, coinsEarned);
+            if (sessionStats.getIsLevelCleared()) {
+                frame.setGameplayResultMessage("Level completed!");
+            } else {
+                frame.setGameplayResultMessage("No more lives, game over!");
+            }
+        }
 
         // Stop Level Background Music:
         AudioBox.stopMusic();

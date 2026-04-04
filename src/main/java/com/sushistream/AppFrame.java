@@ -2,6 +2,7 @@ package com.sushistream;
 
 import com.sushistream.persistence.AccountData;
 import com.sushistream.persistence.AccountStore;
+import com.sushistream.gameplay_logic.SessionStats;
 import com.sushistream.screens.*;
 import javax.swing.*;
 import java.awt.*;
@@ -23,6 +24,11 @@ public class AppFrame extends JFrame {
     private String currentPlayerUsername;
     private String inspectedPlayerUsername;
     private int currentLevel = 1;
+    private String gameplayResultMessage = "[results message]";
+    private SessionStats lastSessionStats;
+    private long lastSessionScore = 0;
+    private long lastSessionHighScore = 0;
+    private long lastSessionCoinsEarned = 0;
 
     public AppFrame() {
 
@@ -181,5 +187,36 @@ public class AppFrame extends JFrame {
 
     public void setInspectedPlayerUsername(String inspectedPlayerUsername) {
         this.inspectedPlayerUsername = inspectedPlayerUsername;
+    }
+
+    public String getGameplayResultMessage() {
+        return gameplayResultMessage;
+    }
+
+    public void setGameplayResultMessage(String gameplayResultMessage) {
+        this.gameplayResultMessage = gameplayResultMessage;
+    }
+
+    public void setLastGameplayResults(SessionStats sessionStats, long score, long highScore, long coinsEarned) {
+        this.lastSessionStats = sessionStats;
+        this.lastSessionScore = score;
+        this.lastSessionHighScore = highScore;
+        this.lastSessionCoinsEarned = coinsEarned;
+    }
+
+    public SessionStats getLastSessionStats() {
+        return lastSessionStats;
+    }
+
+    public long getLastSessionScore() {
+        return lastSessionScore;
+    }
+
+    public long getLastSessionHighScore() {
+        return lastSessionHighScore;
+    }
+
+    public long getLastSessionCoinsEarned() {
+        return lastSessionCoinsEarned;
     }
 }
