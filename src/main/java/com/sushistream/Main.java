@@ -3,7 +3,12 @@ package com.sushistream;
 // Import Packages:
 import com.sushistream.gameplay_logic.LevelLibrary;
 
+/**
+ * Application entry point that loads assets, sprites and levels before opening the main window.
+ * @author Sarina Cheng, Anqi Wu
+ */
 public class Main {
+
     public static void main(String[] args) {
         // Load All Assets into Library: Images and Sound
         AssetLibrary.loadAll();

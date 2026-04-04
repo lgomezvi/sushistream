@@ -22,6 +22,11 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+/**
+ * Screen to allow a player to login to an existing account.
+ * 
+ * @author Sarina Cheng
+ */
 public class LoginPanel extends JPanel {
 
     private final AppFrame frame;

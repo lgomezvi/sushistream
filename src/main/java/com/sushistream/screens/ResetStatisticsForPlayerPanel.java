@@ -8,6 +8,11 @@ import com.sushistream.accounts.Player;
 import java.awt.*;
 import javax.swing.*;
 
+/**
+ * Confirmation screen for resetting a player's typing statistics.
+ * 
+ * @author Kathy Dong
+ */
 public class ResetStatisticsForPlayerPanel extends JPanel {
 
     private final AppFrame frame;

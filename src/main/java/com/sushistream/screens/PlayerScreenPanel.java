@@ -16,6 +16,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Player home screen that provides access to gameplay, stats, shop, and logout actions.
+ * 
+ * @author Sarina Cheng
+ */
 public class PlayerScreenPanel extends JPanel {
 
     private final AppFrame frame;

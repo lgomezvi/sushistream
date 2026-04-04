@@ -19,6 +19,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Admin controls for each player when selected in Player Management.
+ * 
+ * @author Laura Gomez
+ */
 public class PlayerAdminControlsPanel extends JPanel {
 
     private final AppFrame frame;

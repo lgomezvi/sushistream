@@ -11,6 +11,11 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Loads and saves account data and global leaderboard data using JSON files on disk.
+ * 
+ * @author Laura Gomez
+ */
 public final class AccountStore {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

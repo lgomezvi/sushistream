@@ -10,6 +10,12 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
 
+/**
+ * Main application frame that owns the card layout and shared runtime state.
+ * Screens use this class as their central navigation and persistence hub.
+ * 
+ * @author Sarina Cheng
+ */
 public class AppFrame extends JFrame {
 
     CardLayout layout = new CardLayout();

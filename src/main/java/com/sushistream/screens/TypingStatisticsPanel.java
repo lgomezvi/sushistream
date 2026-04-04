@@ -19,6 +19,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
+/**
+ * Player statistics screen that shows the current user's cumulative typing progress.
+ * 
+ * @author Clara Chen
+ */
 public class TypingStatisticsPanel extends JPanel {
 
     private final AppFrame frame;
