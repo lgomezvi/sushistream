@@ -65,6 +65,14 @@ public class ItemShopPanel extends JPanel {
         backButton.setBorder(BorderFactory.createEmptyBorder());
         ButtonPainter.paintButton(backButton, ImageID.BACK_BUTTON_3);
         backButton.addActionListener(e -> frame.showScreen("playerScreen"));
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                frame.showScreen("playerScreen");
+            }
+        });
         footer.add(backButton);
         add(footer, BorderLayout.SOUTH);
     }

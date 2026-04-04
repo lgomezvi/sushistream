@@ -58,6 +58,14 @@ public class MainMenuDataPanel extends JPanel {
         JButton backBtn = new JButton();
         ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
         backBtn.addActionListener(e -> frame.showScreen("mainMenu"));
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                frame.showScreen("mainMenu");
+            }
+        });
         
         bottomPanel.add(backBtn);
         add(bottomPanel, BorderLayout.SOUTH);
