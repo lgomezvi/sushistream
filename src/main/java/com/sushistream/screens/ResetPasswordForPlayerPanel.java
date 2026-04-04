@@ -42,7 +42,7 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(36, 56, 28, 56));
 
         titleLabel = new JLabel("Reset Password for Player", SwingConstants.CENTER);
-        titleLabel.setFont(UIStyle.TITLE);
+        titleLabel.setFont(UIStyle.getTitle());
         titleLabel.setForeground(UIStyle.BLACK_COLOUR);
         add(titleLabel, BorderLayout.NORTH);
 
@@ -61,11 +61,11 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         JLabel pLabel = new JLabel("New password: ");
-        pLabel.setFont(UIStyle.BODY_TEXT);
+        pLabel.setFont(UIStyle.getBodyText());
         form.add(pLabel, c);
 
         c.gridx = 1;
-        passwordField.setFont(UIStyle.BODY_TEXT);
+        passwordField.setFont(UIStyle.getBodyText());
         passwordField.setPreferredSize(new Dimension(400, 48));
         passwordField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         passwordField.setBackground(new Color(224, 224, 224));
@@ -79,7 +79,7 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         center.add(Box.createRigidArea(new Dimension(0, 24)));
 
         JButton resetBtn = new JButton("Submit");
-        resetBtn.setFont(UIStyle.BODY_TEXT);
+        resetBtn.setFont(UIStyle.getBodyText());
         resetBtn.setBackground(UIStyle.BUTTON_COLOUR);
         resetBtn.setForeground(UIStyle.BLACK_COLOUR);
         resetBtn.setOpaque(true);
@@ -89,7 +89,7 @@ public class ResetPasswordForPlayerPanel extends JPanel {
 
         resetBtn.addActionListener(this::onResetPassword);
 
-        messageLabel.setFont(UIStyle.BODY_TEXT);
+        messageLabel.setFont(UIStyle.getBodyText());
         messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
         messageLabel.setAlignmentX(CENTER_ALIGNMENT);
         messageLabel.setPreferredSize(new Dimension(800, 40));

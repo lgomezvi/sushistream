@@ -45,7 +45,7 @@ public class ScorePanel extends JPanel{
         setLayout(new GridLayout(1, 3));
 
         // Set Font:
-        font = UIStyle.HEADING_TWO.deriveFont(Font.BOLD);
+        font = UIStyle.getHeadingTwo().deriveFont(Font.BOLD);
 
         // Create Labels:
         highScoreLabel = new JLabel("", SwingConstants.CENTER);
