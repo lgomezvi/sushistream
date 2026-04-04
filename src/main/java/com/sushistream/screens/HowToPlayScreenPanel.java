@@ -2,7 +2,6 @@ package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
 import com.sushistream.ButtonPainter;
-import com.sushistream.AssetLibrary;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import javax.swing.*;
@@ -12,9 +11,17 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.BorderLayout;
 /**
- * The HowToPlayScreenPanel class provides a scrollable instruction manual for the game.
- * It features text-only content styled according to UIStyle, with generous padding on all sides.
- * This panel explains the core mechanics, health system, scoring, and power-ups.
+ * Displays the in-game "How to Play" manual in a scrollable panel.
+ *
+ * <p>This screen is composed of three main regions:
+ * <ul>
+ *   <li>A title area at the top</li>
+ *   <li>A vertically scrollable content section containing instructional text</li>
+ *   <li>A bottom navigation bar containing a Back button</li>
+ * </ul>
+ *
+ * <p>Content styling (fonts and colours) is provided via {@link UIStyle}. The panel also
+ * registers an Escape key binding that returns the user to the main menu.
  * 
  * @author Kathy Dong
  */
@@ -25,9 +32,12 @@ public class HowToPlayScreenPanel extends JPanel {
 
     /**
      * Constructs a new HowToPlayScreenPanel.
-     * Sets up the scrollable layout, title, and "Back" navigation.
+        * Initializes layout, visual styling, scroll behaviour, and navigation controls.
+        *
+        * <p>The constructor builds the static UI once and populates instructional content through
+        * {@link #addInstructions()}.
      * 
-     * @param frame The main application frame used for screen switching.
+        * @param frame the application frame used to switch screens; expected to be non-null
      */
     public HowToPlayScreenPanel(AppFrame frame) {
         setLayout(new BorderLayout());
@@ -83,7 +93,10 @@ public class HowToPlayScreenPanel extends JPanel {
     }
 
     /**
-     * Populates the scroll content with all game instruction sections.
+        * Populates {@link #scrollContent} with all instructional sections and paragraphs.
+        *
+        * <p>Sections are added in display order using {@link #addHeader(String, Font)} and
+        * {@link #addBody(String)}.
      */
     private void addInstructions() {
         // The Basics
@@ -122,8 +135,8 @@ public class HowToPlayScreenPanel extends JPanel {
     /**
      * Adds a header label to the instruction list.
      * 
-     * @param text The text to display in the header.
-     * @param font The font style to apply to the header.
+        * @param text the heading text shown for a section
+        * @param font the font used to render the heading
      */
     private void addHeader(String text, Font font) {
         JLabel label = new JLabel(text, SwingConstants.LEFT);
@@ -136,9 +149,12 @@ public class HowToPlayScreenPanel extends JPanel {
 
     /**
      * Adds a body text paragraph to the instruction list.
-     * The text is wrapped in HTML to support word wrapping within a fixed width.
+        * The text is wrapped in simple HTML to support line wrapping at a fixed content width.
+        *
+        * <p>Input text may include lightweight HTML markup supported by {@link JLabel},
+        * such as {@code <b>} tags used for emphasis in shortcut and power-up descriptions.
      * 
-     * @param text The descriptive text to display.
+        * @param text the paragraph content to display
      */
     private void addBody(String text) {
         // Use a container with horizontal flow to allow the layout to handle centering/padding equally

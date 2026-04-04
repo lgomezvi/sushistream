@@ -12,17 +12,40 @@ import java.util.Map;
 import javax.swing.*;
 
 /**
- * Item shop screen to allow users to purchase and equip cosmetic items.
+ * Displays the in-game item shop where players can buy and equip cosmetic accessories.
+ *
+ * <p>This panel shows the player's current coin total, a fixed grid of available accessory
+ * items, and a Back button to return to the player screen. Each item card reflects one of three
+ * states: purchasable (with price), owned, or equipped.
  * 
  * @author Kathy Dong
  */
 public class ItemShopPanel extends JPanel {
+    /** Main application frame used for navigation and account/player lookups. */
     private final AppFrame frame;
+
+    /** Label displaying the currently selected player's coin total. */
     private final JLabel coinsLabel;
+
+    /** Container holding all accessory item cards. */
     private final JPanel itemsGrid;
+
+    /** Mapping from item icon identifier to its purchase price in coins. */
     private final Map<ImageID, Integer> itemPrices = new HashMap<>();
+
+    /** Mapping from icon button artwork to the actual accessory image identifier. */
     private final Map<ImageID, ImageID> iconToAccessory = new HashMap<>();
 
+    /**
+     * Constructs the item shop panel and initializes static UI structure.
+     *
+     * <p>The constructor sets up item-to-accessory mappings, price definitions, the panel layout,
+     * and Back navigation bindings. Dynamic player-specific values are populated in
+     * {@link #refresh()}.
+     *
+     * @param frame application frame used for screen switching and account data access; expected
+     *              to be non-null
+     */
     public ItemShopPanel(AppFrame frame) {
         this.frame = frame;
 
@@ -81,6 +104,12 @@ public class ItemShopPanel extends JPanel {
         add(footer, BorderLayout.SOUTH);
     }
 
+    /**
+     * Reloads player-specific shop content.
+     *
+     * <p>This method resolves the currently logged-in player, updates the coin label, and rebuilds
+     * the item grid so ownership/equipment/pricing state is current.
+     */
     public void refresh() {
         String username = frame.getCurrentPlayerUsername();
         if (username == null)
@@ -105,6 +134,16 @@ public class ItemShopPanel extends JPanel {
         repaint();
     }
 
+    /**
+     * Creates a single accessory card for display in the shop grid.
+     *
+     * <p>The card includes accessory name, icon-based action button, and a status label that
+     * changes based on whether the item is equipped, owned, or still purchasable.
+     *
+     * @param player active player whose inventory and coins determine card state
+     * @param iconId icon identifier used for rendering the accessory's shop button
+     * @return a configured panel representing one accessory card
+     */
     private JPanel createItemCard(Player player, ImageID iconId) {
         ImageID accessoryId = iconToAccessory.get(iconId);
         
