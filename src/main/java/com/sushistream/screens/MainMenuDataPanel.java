@@ -29,7 +29,7 @@ public class MainMenuDataPanel extends JPanel {
 
         // Top Title
         JLabel title = new JLabel("About Us", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -46,7 +46,7 @@ public class MainMenuDataPanel extends JPanel {
     "Laura Gomez<br>" +
     "Anqi Wu<br>" +
 "</div></html>", SwingConstants.CENTER);
-        content.setFont(UIStyle.HEADING_TWO);
+        content.setFont(UIStyle.getHeadingTwo());
         content.setForeground(UIStyle.BLACK_COLOUR);
         centerPanel.add(content);
         

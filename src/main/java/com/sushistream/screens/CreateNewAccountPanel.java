@@ -43,7 +43,7 @@ public class CreateNewAccountPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(36, 56, 28, 56));
 
         JLabel title = new JLabel("Create New Account", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -62,11 +62,11 @@ public class CreateNewAccountPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         JLabel uLabel = new JLabel("Username: ");
-        uLabel.setFont(UIStyle.BODY_TEXT);
+        uLabel.setFont(UIStyle.getBodyText());
         form.add(uLabel, c);
 
         c.gridx = 1;
-        usernameField.setFont(UIStyle.BODY_TEXT);
+        usernameField.setFont(UIStyle.getBodyText());
         usernameField.setPreferredSize(new Dimension(400, 48));
         usernameField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         usernameField.setBackground(new Color(224, 224, 224));
@@ -75,11 +75,11 @@ public class CreateNewAccountPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 1;
         JLabel pLabel = new JLabel("Password: ");
-        pLabel.setFont(UIStyle.BODY_TEXT);
+        pLabel.setFont(UIStyle.getBodyText());
         form.add(pLabel, c);
 
         c.gridx = 1;
-        passwordField.setFont(UIStyle.BODY_TEXT);
+        passwordField.setFont(UIStyle.getBodyText());
         passwordField.setPreferredSize(new Dimension(400, 48));
         passwordField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         passwordField.setBackground(new Color(224, 224, 224));
@@ -93,7 +93,7 @@ public class CreateNewAccountPanel extends JPanel {
         center.add(Box.createRigidArea(new Dimension(0, 16)));
 
         JButton createBtn = new JButton("Create");
-        createBtn.setFont(UIStyle.HEADING_TWO);
+        createBtn.setFont(UIStyle.getHeadingTwo());
         createBtn.setBackground(UIStyle.BUTTON_COLOUR);
         createBtn.setForeground(UIStyle.BLACK_COLOUR);
         createBtn.setOpaque(true);
@@ -127,7 +127,7 @@ public class CreateNewAccountPanel extends JPanel {
             }
         });
 
-        messageLabel.setFont(UIStyle.BODY_TEXT);
+        messageLabel.setFont(UIStyle.getBodyText());
         messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
         messageLabel.setAlignmentX(CENTER_ALIGNMENT);
         messageLabel.setPreferredSize(new Dimension(800, 30));

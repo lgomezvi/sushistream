@@ -181,7 +181,7 @@ public class ResultsScreenPanel extends JPanel {
 
     private JLabel createStatLine(String text) {
         JLabel label = new JLabel(text, SwingConstants.CENTER);
-        label.setFont(UIStyle.BODY_TEXT); 
+        label.setFont(UIStyle.getBodyText()); 
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         return label;
@@ -198,7 +198,7 @@ public class ResultsScreenPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.HEADING_TWO); 
+        label.setFont(UIStyle.getHeadingTwo()); 
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
 

@@ -68,12 +68,12 @@ public class ItemShopPanel extends JPanel {
         JPanel header = new JPanel(new BorderLayout(0, 8));
         header.setOpaque(false);
         JLabel title = new JLabel("Item Shop", SwingConstants.LEFT);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         header.add(title, BorderLayout.NORTH);
 
         coinsLabel = new JLabel("Coins: 0", SwingConstants.LEFT);
-        coinsLabel.setFont(UIStyle.HEADING_ONE);
+        coinsLabel.setFont(UIStyle.getHeadingOne());
         coinsLabel.setForeground(UIStyle.ACCENT2_COLOUR);
         header.add(coinsLabel, BorderLayout.CENTER);
         add(header, BorderLayout.NORTH);
@@ -156,7 +156,7 @@ public class ItemShopPanel extends JPanel {
                 .replace("_3", "")
                 .replace("_", " ");
         JLabel nameLabel = new JLabel(name, SwingConstants.CENTER);
-        nameLabel.setFont(UIStyle.HEADING_TWO);
+        nameLabel.setFont(UIStyle.getHeadingTwo());
         card.add(nameLabel, BorderLayout.NORTH);
 
         // Action Button using visual icon (CENTER)
@@ -200,7 +200,7 @@ public class ItemShopPanel extends JPanel {
         }
 
         JLabel statusLabel = new JLabel(statusText, SwingConstants.CENTER);
-        statusLabel.setFont(UIStyle.BODY_TEXT);
+        statusLabel.setFont(UIStyle.getBodyText());
         statusLabel.setForeground(statusColor);
         card.add(statusLabel, BorderLayout.SOUTH);
 

@@ -34,7 +34,7 @@ public class PlayerScreenPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
         welcomeLabel = new JLabel("Welcome,<br>[username]", SwingConstants.CENTER);
-        welcomeLabel.setFont(UIStyle.TITLE);
+        welcomeLabel.setFont(UIStyle.getTitle());
         welcomeLabel.setForeground(UIStyle.BLACK_COLOUR);
         welcomeLabel.setHorizontalAlignment(SwingConstants.CENTER);
         refreshWelcomeText();
@@ -95,7 +95,7 @@ public class PlayerScreenPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel("<html><div style='text-align: center;'>" + labelText + "</div></html>", SwingConstants.CENTER);
-        label.setFont(UIStyle.BODY_TEXT);
+        label.setFont(UIStyle.getBodyText());
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setPreferredSize(new Dimension(140, 52));

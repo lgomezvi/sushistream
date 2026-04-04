@@ -45,7 +45,7 @@ public class PlayerTypingStatisticsPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
         title = new JLabel("Typing Statistics", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -140,14 +140,14 @@ public class PlayerTypingStatisticsPanel extends JPanel {
 
     private JLabel createNameLabel(String text) {
         JLabel label = new JLabel(text + ":");
-        label.setFont(UIStyle.HEADING_TWO);
+        label.setFont(UIStyle.getHeadingTwo());
         label.setForeground(UIStyle.BLACK_COLOUR);
         return label;
     }
 
     private JLabel createValueLabel() {
         JLabel label = new JLabel("-");
-        label.setFont(UIStyle.BODY_TEXT);
+        label.setFont(UIStyle.getBodyText());
         label.setForeground(Color.BLACK);
         return label;
     }
