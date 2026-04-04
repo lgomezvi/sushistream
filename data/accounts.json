@@ -97,6 +97,18 @@
         "TOP_HAT_2"
       ],
       "equippedAccessory": "TOP_HAT_2"
+    },
+    {
+      "username": "jasmine",
+      "password": "mwah",
+      "musicEnabled": true,
+      "sfxEnabled": true,
+      "highScore": 0,
+      "coins": 5000,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
+      "ownedAccessories": []
     }
   ],
   "admins": [

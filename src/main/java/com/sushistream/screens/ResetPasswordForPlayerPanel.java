@@ -73,14 +73,11 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         center.add(form);
         center.add(Box.createRigidArea(new Dimension(0, 24)));
 
-        JButton resetBtn = new JButton("Reset");
-        resetBtn.setFont(UIStyle.HEADING_TWO);
-        resetBtn.setBackground(UIStyle.BUTTON_COLOUR);
-        resetBtn.setForeground(UIStyle.BLACK_COLOUR);
-        resetBtn.setOpaque(true);
-        resetBtn.setContentAreaFilled(true);
-        resetBtn.setBorder(BorderFactory.createEmptyBorder(10, 48, 10, 48));
+        JButton resetBtn = new JButton();
+        resetBtn.setContentAreaFilled(false);
+        resetBtn.setBorder(BorderFactory.createEmptyBorder());
         resetBtn.setAlignmentX(CENTER_ALIGNMENT);
+        ButtonPainter.paintButton(resetBtn, ImageID.RETRY_BUTTON_3);
 
         resetBtn.addActionListener(this::onResetPassword);
 
