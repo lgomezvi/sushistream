@@ -49,7 +49,7 @@ public class AdminControlsPanel extends JPanel {
                 ImageID.DOOR_BUTTON_3,
                 e -> frame.showScreen("mainMenu")));
 
-        add(buttonsRow, BorderLayout.SOUTH);
+        add(buttonsRow, BorderLayout.CENTER);
     }
 
     private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {

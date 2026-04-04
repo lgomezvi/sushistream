@@ -47,6 +47,7 @@ public class GameController implements ActionListener{
     // Level:
     private Level level;
     private int test = 3;
+    private long startingHighScore = 0;
     private long highScore = 0;
     private int characterCounter = 0;
 
@@ -127,6 +128,7 @@ public class GameController implements ActionListener{
         gameInProgress = true;
 
         // Get Last High Score:
+        startingHighScore = player.getHighScore();
         highScore = player.getHighScore();
 
         // Get Accessory:
@@ -399,8 +401,10 @@ public class GameController implements ActionListener{
         SessionStats sessionStats = session.getSessionStats();
         long sessionScore = session.getCurrentScore();
         long coinsEarned = Math.max(0, sessionScore / 100);
-        frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
         player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
+        if (sessionScore > startingHighScore) {
+            frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
+        }
         highScore = player.getHighScore();
 
         // Persist account updates to JSON immediately.
