@@ -15,6 +15,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Confirmation screen that clears the global leaderboard and player high scores.
+ * 
+ * @author Sarina Cheng
+ */
 public class ResetOverallHighScoresPanel extends JPanel {
 
     private JLabel confirmationLabel = new JLabel(" ", SwingConstants.CENTER);
@@ -29,17 +34,17 @@ public class ResetOverallHighScoresPanel extends JPanel {
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
 
         JLabel title = new JLabel("<html><div style='text-align: center;'>Reset Overall<br>High Scores</div></html>", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         title.setAlignmentX(CENTER_ALIGNMENT);
 
         JLabel prompt = new JLabel("Are you sure?", SwingConstants.CENTER);
-        prompt.setFont(UIStyle.BODY_TEXT);
+        prompt.setFont(UIStyle.getBodyText());
         prompt.setForeground(UIStyle.BLACK_COLOUR);
         prompt.setAlignmentX(CENTER_ALIGNMENT);
 
         JButton yesButton = new JButton("Yes");
-        yesButton.setFont(UIStyle.BODY_TEXT);
+        yesButton.setFont(UIStyle.getBodyText());
         yesButton.setBackground(UIStyle.BUTTON_COLOUR);
         yesButton.setForeground(UIStyle.BLACK_COLOUR);
         yesButton.setOpaque(true);
@@ -59,7 +64,7 @@ public class ResetOverallHighScoresPanel extends JPanel {
             }
         });
 
-        confirmationLabel.setFont(UIStyle.BODY_TEXT);
+        confirmationLabel.setFont(UIStyle.getBodyText());
         confirmationLabel.setOpaque(false);
         confirmationLabel.setHorizontalAlignment(SwingConstants.CENTER);
         confirmationLabel.setAlignmentX(CENTER_ALIGNMENT);

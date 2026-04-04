@@ -1,99 +1,128 @@
 # SushiStream
 
-A sushi-themed typing game designed to make typing practice engaging and fun!
+SushiStream is a sushi-themed typing game designed to make typing practice engaging and fun.
 
-## Overview
+## 1. Project Summary
 
-SushiStream turns standard typing drills into an entertaining game experience. Type words before sushi plates reach the end of the conveyor belt. If you fail to finish in time and the plate falls, wasting food. Accumulate five wasted plates and it's game over. Progress through multiple difficulty levels as conveyor belt speed increases and word complexity ramps up.
+Type words correctly to eat sushi off of the conveyor belt. Missed words (words that are typed wrong or not typed in time) increase food waste, and the game ends when food waste reaches the limit. A level is completed after the user finishes typing all words. Players earn points and coins, unlock levels, track typing statistics, and compete on a global leaderboard.
 
-### Core Features
+### Core features
 
-- **Progressive Difficulty**: Three difficulty levels (Easy, Medium, Hard) with increasing word complexity and conveyor belt speed
-- **Real-Time Feedback**: Immediate visual and audio feedback for correct/incorrect keystrokes
-- **Scoring System**: Earn points for each correctly typed word; track personal high scores
-- **Player Accounts**: Create and manage multiple player profiles with persistent progress tracking
-- **Typing Statistics**: Monitor your improvement with detailed metrics:
-  - Words typed
-  - Average & peak WPM (words per minute)
-  - Typing accuracy
-  - Total playtime
-  - Games played
-- **Global Leaderboard**: Compete with other players and track top 25 session scores
-- **Audio & Visual Settings**: Customize music and sound effects to your preference
-- **Accessory Shop**: Equip cosmetic accessories to customize your in-game character
+- Three difficulty levels (Easy, Medium, Hard)
+- Real-time typing feedback
+- Personal high score and global high score leaderboard (top 25)
+- Persistent player accounts and progression
+- Detailed typing statistics
+- Admin controls for player management and score/stat resets
+- Accessory shop and cosmetic customization
 
-## How to Play
+## 2. Requirements (Libraries and Tools)
 
-### Basic Mechanics
+The following are required to build and run SushiStream.
 
-1. **Login or Create Account**: Start with a new player account or login to an existing one
-2. **Select Level**: Choose a difficulty (Easy, Medium, or Hard)
-3. **Type to Eat**: Each sushi plate displays a word, type it correctly before the plate reaches the end of the belt
-4. **Track Resources**: Watch your "Food Waste" counter; five wasted plates ends the game
-5. **Earn Points**: Successfully typed words add to your score
+- Java Development Kit (JDK) 23 or newer
+- Gson 2.10.1 (included in repository at lib/gson-2.10.1.jar)
+- JUnit Jupiter 5.10.1 (declared in pom.xml)
+- junit-platform-console-standalone 1.10.1 (included in repository at lib/junit-platform-console-standalone-1.10.1.jar)
 
-### Controls
+## 3. Windows Setup Guide
 
-- **Keyboard**: Type words exactly as displayed (case-insensitive)
-- **Mouse**: Navigate menus, select levels, manage account
+### 3.1 Install JDK
 
-### Difficulty Levels
+1. Install JDK 23+.
+2. Confirm installation:
 
-- **Easy**: Single-syllable words, slower conveyor belt, good for beginners
-- **Medium**: Multi-syllable words, moderate speed, intermediate challenge
-- **Hard**: Complex and longer words, fast conveyor belt, expert mode
-
-## Installation & Setup
-
-### Requirements
-
-- Java 11 or higher
-- ~50MB disk space for the application and data files
-
-### Build Instructions
-
-From the project root:
-
-```bash
-mkdir -p target/classes
-javac -cp "lib/gson-2.10.1.jar" -d target/classes $(find src/main/java -name "*.java")
-java -cp "lib/gson-2.10.1.jar:target/classes:src/main/resources" com.sushistream.Main
+```powershell
+java -version
+javac -version
 ```
 
-## Game Modes
+## 4. Build From Source Code
 
-### Player Mode
-- Select a difficulty level and play sessions
-- Watch your cumulative typing statistics improve over time
-- Aim for the top spot on the global leaderboard
+```powershell
+New-Item -ItemType Directory -Force -Path target/classes | Out-Null
+$sources = Get-ChildItem -Path src/main/java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -cp "lib/gson-2.10.1.jar" -d target/classes $sources
+```
 
-### Admin Mode
-- Manage player accounts
-- View detailed statistics for any player
-- Reset the global high score table
-- Monitor overall game usage
+## 5. Run the Software
 
-## Scoring & Statistics
+### 5.1 Run compiled classes (already built executable form)
 
-Your account tracks comprehensive typing metrics:
+```powershell
+java -cp "lib/gson-2.10.1.jar;target/classes;src/main/resources" com.sushistream.Main
+```
 
-- **High Score**: Your best single-session score
-- **Total Words Typed**: Cumulative across all sessions
-- **Average WPM**: Your typical typing speed
-- **Peak WPM**: Your fastest typing speed achieved
-- **Accuracy**: Percentage of correctly typed characters
-- **Total Time Played**: Hours logged in the game
-- **Games Played**: Total number of complete sessions
+## 6. Login Credentials and Access
 
-## Customization
+### 6.1 Player login
 
-- **Audio**: Toggle background music and sound effects
-- **Accessories**: Unlock and equip cosmetic items to personalize your character
-- **Difficulty Preference**: Play at your own pace and challenge level
+Use Main Menu -> Login. 
 
-## Architecture
+Current player credentials:
+- demo / demo123
 
-SushiStream is built with:
+### 9.2 Admin / parental controls access
 
-- **Java Swing**: Cross-platform GUI framework
-- **GSON**: JSON serialization for persistent data storage
+Parental/admin controls are provided through the Admin Controls flow:
+
+1. Main Menu -> Admin Controls
+2. Log in with admin credentials
+3. Use Admin features (player management, player stats view, player password reset, player typing-stat reset, reset overall high scores)
+
+Current admin credential:
+- admin / admin123
+
+Parental controls are integrated into the main SushiStream app via Admin Controls (not a separate executable), so no extra install/build steps are required beyond the standard project build.
+
+## 10. User Guide
+
+### 10.1 Basic play
+
+1. Launch the app.
+2. Log in as a player.
+3. Start New Game (runs Easy) or choose a level.
+4. Each word not typed before the time runs out or typed incorrectly will lead to a food waste strike.
+5a. The level ends unsuccessfully when the food waste strikes reaches its limit. 
+5b. The level is completed when all words are completed, unlocking the next level.
+
+### 10.2 Controls
+
+- Keyboard letters: type words
+- Enter: submit current word or click confirmation button
+- Backspace: delete typed character
+- Escape: return to previous screen
+- Mouse: menu navigation and button selection
+
+### 10.3 Player features
+
+- View personal typing statistics
+- View personal high score
+- Spend coins in the item shop
+- Equip cosmetic accessories
+
+### 10.4 Global high scores
+
+- Main Menu -> High Scores
+- Displays sorted top 25 scores
+
+### 10.5 Admin features
+
+- Player Management
+- View any player's typing statistics
+- Reset a selected player's typing statistics
+- Reset selected player's password
+- Reset overall high score table
+
+## 11. Additional Notes for TA/Marker
+
+- This project uses Java Swing for GUI and Gson for JSON persistence.
+- Source root: src/main/java
+- Test root: src/test/java
+- Main class: com.sushistream.Main
+
+## 12. Architecture
+
+- Java Swing: UI
+- Gson: serialization/deserialization of account and leaderboard data
+- JUnit 5: unit testing

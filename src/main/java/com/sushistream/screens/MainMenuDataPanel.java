@@ -15,6 +15,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Informational screen that shows project team details and background information.
+ * 
+ * @author Laura Gomez
+ */
 public class MainMenuDataPanel extends JPanel {
 
     public MainMenuDataPanel(AppFrame frame) {
@@ -24,7 +29,7 @@ public class MainMenuDataPanel extends JPanel {
 
         // Top Title
         JLabel title = new JLabel("About Us", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -41,7 +46,7 @@ public class MainMenuDataPanel extends JPanel {
     "Laura Gomez<br>" +
     "Anqi Wu<br>" +
 "</div></html>", SwingConstants.CENTER);
-        content.setFont(UIStyle.HEADING_TWO);
+        content.setFont(UIStyle.getHeadingTwo());
         content.setForeground(UIStyle.BLACK_COLOUR);
         centerPanel.add(content);
         

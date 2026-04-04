@@ -9,6 +9,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * In-memory account repository containing players, admins, and leaderboard entries.
+ * 
+ * @author Laura Gomez, Sarina Cheng
+ */
 public final class AccountData {
 
     private final Map<String, Player> players = new ConcurrentHashMap<>();

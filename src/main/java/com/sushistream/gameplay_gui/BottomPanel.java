@@ -52,8 +52,9 @@ public class BottomPanel extends JPanel{
         // Set Border Layout:
         setLayout(new BorderLayout());
 
-        // Set Font:
-        font = new Font(Font.MONOSPACED, Font.BOLD, 50);
+        // Set Font using current accessibility scale (base size 50)
+        int scaledSize = Math.round(50 * UIStyle.getScale().getMultiplier());
+        font = new Font(Font.MONOSPACED, Font.BOLD, scaledSize);
 
         // Paint Back Button:
         ButtonPainter.paintButton(backButton, ImageID.BACK_BUTTON_3);

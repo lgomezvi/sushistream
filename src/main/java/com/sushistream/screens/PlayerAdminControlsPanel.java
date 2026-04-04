@@ -19,6 +19,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Admin controls for each player when selected in Player Management.
+ * 
+ * @author Laura Gomez
+ */
 public class PlayerAdminControlsPanel extends JPanel {
 
     private final AppFrame frame;
@@ -31,7 +36,7 @@ public class PlayerAdminControlsPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
         title = new JLabel("Admin Controls", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -110,7 +115,7 @@ public class PlayerAdminControlsPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.BODY_TEXT);
+        label.setFont(UIStyle.getBodyText());
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setPreferredSize(new Dimension(140, 52));

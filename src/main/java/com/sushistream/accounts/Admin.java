@@ -1,5 +1,10 @@
 package com.sushistream.accounts;
 
+/**
+ * Administrative account with access to player management actions.
+ * Admins inherit the player model so they can be managed through the same account store.
+ * @author Laura Gomez
+ */
 public class Admin extends Player {
     public Admin(String username, String password) {
         super(username, password);

@@ -19,6 +19,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
+/**
+ * Leaderboard screen that displays the top 25 global high scores.
+ * 
+ * @author Sarina Cheng
+ */
 public class ViewHighScoresPanel extends JPanel {
 
     private final AppFrame frame;
@@ -32,7 +37,7 @@ public class ViewHighScoresPanel extends JPanel {
 
         // Title
         JLabel title = new JLabel("High Scores!", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE); // matches MainMenuPanel's title for consistent sizing
+        title.setFont(UIStyle.getTitle()); // matches MainMenuPanel's title for consistent sizing
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -84,7 +89,7 @@ public class ViewHighScoresPanel extends JPanel {
         List<GlobalHighScoreEntry> scores = frame.getAccountData().getGlobalHighScores();
         if (scores.isEmpty()) {
             JLabel emptyLabel = new JLabel("No high scores yet. Play a game to set one!");
-            emptyLabel.setFont(UIStyle.BODY_TEXT);
+            emptyLabel.setFont(UIStyle.getBodyText());
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             emptyLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
             listPanel.add(emptyLabel);
@@ -92,7 +97,7 @@ public class ViewHighScoresPanel extends JPanel {
             int rank = 1;
             for (GlobalHighScoreEntry entry : scores) {
                 JLabel scoreLabel = new JLabel(rank + ". " + entry.getUsername() + " - " + entry.getScore());
-                scoreLabel.setFont(UIStyle.BODY_TEXT);
+                scoreLabel.setFont(UIStyle.getBodyText());
                 scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
                 scoreLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
                 listPanel.add(scoreLabel);

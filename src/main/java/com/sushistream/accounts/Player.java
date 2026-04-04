@@ -3,12 +3,18 @@ package com.sushistream.accounts;
 import com.sushistream.gameplay_logic.LevelID;
 import com.sushistream.gameplay_logic.SessionStats;
 
+/**
+ * Player account that tracks gameplay progress, statistics, inventory, and settings.
+ * Instances are persisted to the main account save file.
+ * @author Laura Gomez
+ */
 public class Player extends Account {
     private final Object stats;
     private final Object progress;
     private final Object inventory;
     private boolean musicEnabled = true;
     private boolean sfxEnabled = true;
+    private String fontScale = "NORMAL";
 
     private long highScore = 0;
     private long coins = 0;
@@ -97,6 +103,16 @@ public class Player extends Account {
     public void applyAudioSettings(boolean musicEnabled, boolean sfxEnabled) {
         this.musicEnabled = musicEnabled;
         this.sfxEnabled = sfxEnabled;
+    }
+
+    /** Returns the player's saved font scale preference (e.g. "SMALL", "NORMAL", "LARGE"). */
+    public String getFontScale() {
+        return fontScale == null ? "NORMAL" : fontScale;
+    }
+
+    /** Stores the player's font scale preference so it survives a save/load cycle. */
+    public void setFontScale(String fontScale) {
+        this.fontScale = fontScale;
     }
 
     public void updatePassword(String newPassword) {
