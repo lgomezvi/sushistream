@@ -86,34 +86,66 @@ public class BottomPanel extends JPanel{
         });
     }
 
+    /**
+     * Starts a new game with the give word state.
+     * @param wordState The given word state
+     * @see WordState
+     */
     public void startGame(WordState wordState) {
+        // Update Word State:
         updateWord(wordState);
     }
 
+    /**
+     * Updates the word state
+     * @param wordState The new word state
+     */
     public void updateWord(WordState wordState) {
+        // Set Word State:
         this.state = wordState;
+        // Set Word:
         this.word = wordState.getWord();
     }
 
+    /**
+     * Paints the bottom panel (word and button panel) with the given graphics. Will draw
+     * the word in the middle top portion of the panel and the back button at the left of the
+     * panel.
+     * @param The given graphics
+     */
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
+    protected void paintComponent(Graphics graphics) {
+        // Call Super:
+        super.paintComponent(graphics);
 
-        g.setFont(font);
+        // Set Fond:
+        graphics.setFont(font);
 
+        // If Word Exists:
         if (word != null) {
-            int textWidth = g.getFontMetrics().stringWidth(word);
+            // Get Text Width:
+            int textWidth = graphics.getFontMetrics().stringWidth(word);
+            // Get Starting Position:
             int xPosition = (int) (860/2 - textWidth/2);
+            // Get Letter Width:
             int letterWidth = textWidth/word.length();
 
+            // For Each Letter:
             for (int i = 0; i < word.length(); i++) {
+                // Get Letter:
                 char character = word.charAt(i);
-                if (state.getLetterState(i) == LetterState.CORRECT) g.setColor(Color.GREEN);
-                else if (state.getLetterState(i) == LetterState.INCORRECT) g.setColor(Color.RED);
-                else g.setColor(Color.BLACK);
+                // If Correct: Set Green Letter
+                if (state.getLetterState(i) == LetterState.CORRECT) graphics.setColor(Color.GREEN);
+                // If Incorrect: Set Red Letter
+                else if (state.getLetterState(i) == LetterState.INCORRECT) graphics.setColor(Color.RED);
+                // If Unattempted: Set Black Letter
+                else graphics.setColor(Color.BLACK);
 
+                // Get Letter as String:
                 String letter = String.valueOf(character);
-                g.drawString(letter, xPosition, 75);
+                // Draw Letter:
+                graphics.drawString(letter, xPosition, 75);
+                // Increment X Position:
                 xPosition += letterWidth;
             }
         }
