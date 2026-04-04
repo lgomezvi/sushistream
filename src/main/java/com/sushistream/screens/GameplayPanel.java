@@ -78,13 +78,6 @@ public class GameplayPanel extends JPanel {
             public void keyTyped(KeyEvent e) {
                 controller.handleTyping(e.getKeyChar());
             }
-            
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                    controller.endGame("playerScreen");
-                }
-            }
         });
 
         // Add Component Listener For When to Start Game:
