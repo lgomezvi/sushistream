@@ -84,7 +84,34 @@ public class ResultsScreenPanel extends JPanel {
         buttonsRow.setMaximumSize(new Dimension(500, 180));
 
         buttonsRow.add(createRectangleItem(ImageID.NEXT_BUTTON_3, "Next Level", e -> {
-            // "next level should leave to nothing for now"
+            String message = frame.getGameplayResultMessage();
+            if (message != null && message.trim().toLowerCase().startsWith("level completed")) {
+                int currentLevel = frame.getCurrentLevel();
+                int nextLevel = currentLevel + 1;
+                
+                String username = frame.getCurrentPlayerUsername();
+                if (username != null) {
+                    com.sushistream.accounts.Player p = frame.getAccountData().getPlayers().get(username);
+                    if (p != null) {
+                        p.setHighestLevelUnlocked(nextLevel);
+                        
+                        try {
+                            frame.getAccountStore().save(frame.getAccountData());
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                }
+
+                if (nextLevel <= 3) {
+                    frame.setCurrentLevel(nextLevel);
+                    frame.showScreen("gameplay");
+                } else {
+                    frame.showScreen("chooseLevel");
+                }
+            } else {
+                frame.showScreen("chooseLevel");
+            }
         }));
                 
         buttonsRow.add(createRectangleItem(ImageID.RETRY_BUTTON_3, "Play Again", e -> {

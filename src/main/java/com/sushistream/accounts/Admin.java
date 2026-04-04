@@ -1,6 +1,6 @@
 package com.sushistream.accounts;
 
-public class Admin extends Account {
+public class Admin extends Player {
     public Admin(String username, String password) {
         super(username, password);
     }
