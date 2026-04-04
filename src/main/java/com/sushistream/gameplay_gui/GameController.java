@@ -347,36 +347,44 @@ public class GameController implements ActionListener{
         }
     }
 
+    private void showSaveWindow(boolean isSaved) {
+        // Create Save Message:
+        JLabel saveMessage = new JLabel("Your progress has been saved!", SwingConstants.CENTER);
+        // Style Save Message:
+        saveMessage.setFont(UIStyle.BODY_TEXT);
+
+        // Create Save Window:
+        JOptionPane.showConfirmDialog(frame, saveMessage, "Progress Saved", JOptionPane.PLAIN_MESSAGE);
+    }
+
+    // Confirms Quit Game:
+    // @author Sarina
     private boolean confirmQuitGame() {
-        int choice = JOptionPane.showConfirmDialog(
-            frame,
-            "Are you sure you want to quit this game?",
-            "Quit Game",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE
-        );
+        int choice = JOptionPane.showConfirmDialog(frame, "Are you sure you want to save and quit this game?",
+            "Quit Game", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
         return choice == JOptionPane.YES_OPTION;
     }
 
+    // Saves Account Data:
+    // @author Sarina
+    // @author Anqi
     private void persistAccountData() {
         try {
+            // Save Data:
             frame.getAccountStore().save(frame.getAccountData());
+            // Show Save Confirmation:
+            showSaveWindow(true);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(
-                frame,
-                "Could not save accounts: " + ex.getMessage(),
-                "SushiStream",
-                JOptionPane.ERROR_MESSAGE
-            );
+            JOptionPane.showMessageDialog(frame, "Could not save accounts: " + ex.getMessage(),
+                "SushiStream", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     public void endGame(String screen) {
         if (!gameInProgress) return;
 
-        if ("playerScreen".equals(screen) && !confirmQuitGame()) {
-            return;
-        }
+        if ("playerScreen".equals(screen) && !confirmQuitGame()) return;
 
         System.out.println("End Game");
         
@@ -387,7 +395,6 @@ public class GameController implements ActionListener{
         session.validateWord();
         session.endSession();
         timer.stop();
-
         // Save Session Stats:
         SessionStats sessionStats = session.getSessionStats();
         long sessionScore = session.getCurrentScore();
