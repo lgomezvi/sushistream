@@ -24,6 +24,11 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+/**
+ * Page to create an account for new player profiles.
+ * 
+ * @author Clara Chen
+ */
 public class CreateNewAccountPanel extends JPanel {
 
     private final AppFrame frame;

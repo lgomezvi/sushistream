@@ -19,6 +19,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
+/**
+ * Admin facing typing statistics for the currently inspected player account.
+ * 
+ * @author Sarina Cheng
+ */
 public class PlayerTypingStatisticsPanel extends JPanel {
 
     private final AppFrame frame;

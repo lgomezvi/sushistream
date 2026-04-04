@@ -47,8 +47,6 @@ public class GameController implements ActionListener{
     private Timer timer;
     // Level:
     private Level level;
-    // Starting High Score:
-    private long startingHighScore = 0;
     // High Score:
     private long highScore = 0;
 
@@ -143,7 +141,6 @@ public class GameController implements ActionListener{
         isFrenzyCurrentlyActive = false;
 
         // Get Last High Score:
-        startingHighScore = player.getHighScore();
         highScore = player.getHighScore();
 
         // Get Accessory:
@@ -479,8 +476,9 @@ public class GameController implements ActionListener{
         long sessionScore = session.getCurrentScore();
         long coinsEarned = Math.max(0, sessionScore / 100); 
         player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
-        if (sessionScore > startingHighScore) {
-            frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
+        long personalBest = player.getHighScore();
+        if (personalBest > 0) {
+            frame.getAccountData().addGlobalHighScore(player.getUsername(), personalBest);
         }
         highScore = player.getHighScore();
         // Save Data:

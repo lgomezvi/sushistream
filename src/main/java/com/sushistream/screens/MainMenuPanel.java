@@ -19,6 +19,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Main landing page that routes the player to login, help, leaderboard, and admin pages.
+ * 
+ * @author Sarina Cheng
+ */
 public class MainMenuPanel extends JPanel {
 
     public MainMenuPanel(AppFrame frame) {

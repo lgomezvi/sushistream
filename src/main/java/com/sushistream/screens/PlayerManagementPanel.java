@@ -28,6 +28,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
+/**
+ * Adminstrative view that lists all players accounts and allows for creation of new accounts.
+ * 
+ * @author Clara Chen
+ */
 public class PlayerManagementPanel extends JPanel {
 
     private final AppFrame frame;

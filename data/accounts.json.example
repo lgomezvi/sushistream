@@ -2,7 +2,7 @@
   "players": [
     {
       "username": "demo",
-      "password": "demo",
+      "password": "demo123",
       "musicEnabled": true,
       "sfxEnabled": true
     }
@@ -10,7 +10,7 @@
   "admins": [
     {
       "username": "admin",
-      "password": "yay"
+      "password": "admin123"
     }
   ]
 }

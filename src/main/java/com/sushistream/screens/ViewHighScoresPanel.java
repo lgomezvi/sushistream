@@ -19,6 +19,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 
+/**
+ * Leaderboard screen that displays the top 25 global high scores.
+ * 
+ * @author Sarina Cheng
+ */
 public class ViewHighScoresPanel extends JPanel {
 
     private final AppFrame frame;

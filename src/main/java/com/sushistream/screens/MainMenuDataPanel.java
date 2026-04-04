@@ -15,6 +15,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Informational screen that shows project team details and background information.
+ * 
+ * @author Laura Gomez
+ */
 public class MainMenuDataPanel extends JPanel {
 
     public MainMenuDataPanel(AppFrame frame) {

@@ -17,6 +17,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Admin screen for player management, leaderboard reset, and logout actions.
+ * 
+ * @author Laura Gomez
+ */
 public class AdminControlsPanel extends JPanel {
 
     public AdminControlsPanel(AppFrame frame) {

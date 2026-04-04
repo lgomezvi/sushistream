@@ -21,6 +21,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Post-game summary screen that displays the session score, stats, and navigation options.
+ * 
+ * @author Clara Chen
+ */
 public class ResultsScreenPanel extends JPanel {
 
     private final AppFrame frame;

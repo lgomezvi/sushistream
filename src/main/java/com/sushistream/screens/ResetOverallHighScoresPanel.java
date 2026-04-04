@@ -15,6 +15,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Confirmation screen that clears the global leaderboard and player high scores.
+ * 
+ * @author Sarina Cheng
+ */
 public class ResetOverallHighScoresPanel extends JPanel {
 
     private JLabel confirmationLabel = new JLabel(" ", SwingConstants.CENTER);

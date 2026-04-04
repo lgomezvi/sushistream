@@ -3,6 +3,11 @@ package com.sushistream.accounts;
 import com.sushistream.gameplay_logic.LevelID;
 import com.sushistream.gameplay_logic.SessionStats;
 
+/**
+ * Player account that tracks gameplay progress, statistics, inventory, and settings.
+ * Instances are persisted to the main account save file.
+ * @author Laura Gomez
+ */
 public class Player extends Account {
     private final Object stats;
     private final Object progress;

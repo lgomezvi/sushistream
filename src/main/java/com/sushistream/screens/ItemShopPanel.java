@@ -11,8 +11,12 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.swing.*;
 
+/**
+ * Item shop screen to allow users to purchase and equip cosmetic items.
+ * 
+ * @author Kathy Dong
+ */
 public class ItemShopPanel extends JPanel {
-
     private final AppFrame frame;
     private final JLabel coinsLabel;
     private final JPanel itemsGrid;

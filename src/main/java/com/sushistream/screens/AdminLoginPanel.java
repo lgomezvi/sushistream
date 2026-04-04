@@ -22,8 +22,12 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+/**
+ * Screen that allows an admin to log in. 
+ * 
+ * @author Sarina Cheng
+ */
 public class AdminLoginPanel extends JPanel {
-
     private final AppFrame frame;
     private final Login login;
     private final JTextField usernameField = new JTextField();

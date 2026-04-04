@@ -13,6 +13,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+/**
+ * Level-selection screen that lets the player choose Easy, Medium, or Hard.
+ * 
+ * @author Clara Chen
+ */
 public class ChooseLevelPanel extends JPanel {
 
     public ChooseLevelPanel(AppFrame frame) {

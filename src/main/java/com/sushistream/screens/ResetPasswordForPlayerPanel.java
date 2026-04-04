@@ -23,6 +23,11 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
 
+/**
+ * Confirmation screen for changing a selected player's password.
+ * 
+ * @author Kathy Dong
+ */
 public class ResetPasswordForPlayerPanel extends JPanel {
 
     private final AppFrame frame;
