@@ -27,6 +27,7 @@ public class Player extends Account {
     private boolean hardUnlocked = false;
     private java.util.Set<com.sushistream.ImageID> ownedAccessories = new java.util.HashSet<>();
     private com.sushistream.ImageID equippedAccessory = null;
+    private com.sushistream.ImageID avatarIcon = null;
 
     public Player(String username, String password) {
         super(username, password);
@@ -312,5 +313,13 @@ public class Player extends Account {
         } else {
             equippedAccessory = id;
         }
+    }
+
+    public com.sushistream.ImageID getAvatarIcon() {
+        return avatarIcon;
+    }
+
+    public void setAvatarIcon(com.sushistream.ImageID avatarIcon) {
+        this.avatarIcon = avatarIcon;
     }
 }

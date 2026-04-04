@@ -62,12 +62,14 @@ public class PlayerAdminControlsPanel extends JPanel {
                 ImageID.FISH_BUTTON_3,
                 e -> frame.showScreen("playerTypingStatistics")));
                 
-        buttonsRow.add(createRectangleItem(
+        buttonsRow.add(createMenuItem(
                 "<html><div style='text-align: center;'>Reset<br>Password</div></html>",
+                ImageID.RETRY_BUTTON_3,
                 e -> frame.showScreen("resetPasswordForPlayer")));
                 
-        buttonsRow.add(createRectangleItem(
+        buttonsRow.add(createMenuItem(
                 "<html><div style='text-align: center;'>Reset Typing<br>Statistics</div></html>",
+                ImageID.RETRY_BUTTON_3,
                 e -> frame.showScreen("resetStatisticsForPlayer")));
 
         centerWrapper.add(buttonsRow);
@@ -112,30 +114,5 @@ public class PlayerAdminControlsPanel extends JPanel {
         return item;
     }
 
-    private JPanel createRectangleItem(String labelText, java.awt.event.ActionListener action) {
-        JPanel item = new JPanel();
-        item.setOpaque(false);
-        item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
 
-        JButton button = new JButton();
-        button.setBackground(Color.LIGHT_GRAY);
-        button.setOpaque(true);
-        button.setBorderPainted(false);
-        button.setPreferredSize(new Dimension(80, 80));
-        button.setMaximumSize(new Dimension(80, 80));
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.addActionListener(action);
-
-        JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.BODY_TEXT);
-        label.setForeground(UIStyle.BLACK_COLOUR);
-        label.setAlignmentX(Component.CENTER_ALIGNMENT);
-        label.setPreferredSize(new Dimension(140, 52));
-        label.setMaximumSize(new Dimension(140, 52));
-
-        item.add(button);
-        item.add(Box.createRigidArea(new Dimension(0, 12)));
-        item.add(label);
-        return item;
-    }
 }
