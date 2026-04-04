@@ -65,7 +65,7 @@ public class PlayerScreenPanel extends JPanel {
                     frame.showScreen("mainMenu");
                 }));
 
-        add(buttonsRow, BorderLayout.SOUTH);
+        add(buttonsRow, BorderLayout.CENTER);
     }
 
     public void refreshWelcomeText() {

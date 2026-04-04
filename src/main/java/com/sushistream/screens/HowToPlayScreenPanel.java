@@ -90,16 +90,16 @@ public class HowToPlayScreenPanel extends JPanel {
     private void addInstructions() {
         // The Basics
         addHeader("The Basics", UIStyle.HEADING_ONE);
-        addBody("Type the word closest to the right side of the screen exactly as it appears. Your keyboard only controls this specific plate.");
+        addBody("Type the word on the screen.");
         addBody("Correct letters will turn green, and mistakes will turn red.");
         addBody("Press the Enter key to submit the word. If the word is perfectly typed, your character will eat the sushi, and the next plate in line becomes active!");
-        addBody("Choose your difficulty! Level 1 is a relaxed pace, Level 2 speeds things up, and Level 3 is for typing masters.");
+        addBody("Choose your difficulty! Level 1 is a relaxed pace, Level 2 speeds things up, and Level 3 is for typing masters. You can only move on to the next level once you have completed the previous level.");
 
         // Health
         addHeader("Health", UIStyle.HEADING_ONE);
         addBody("Time is ticking. If a plate reaches the end of the belt before you type the full word, it shatters on the floor.");
         addBody("Watch your errors. Pressing Enter while your word still has red, incorrect letters will also cause you to fail that plate.");
-        addBody("Food Waste Strikes. Every shattered or failed plate gives you a strike. If you collect three strikes, the level ends!");
+        addBody("Food Waste Strikes. Every shattered or failed plate gives you a strike. If you collect five strikes, the level ends!");
 
         // Maximizing Your Score
         addHeader("Maximizing Your Score", UIStyle.HEADING_ONE);

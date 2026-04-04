@@ -60,7 +60,7 @@ public class ChooseLevelPanel extends JPanel {
                         else if (chosenLevel == 3 && p.isHardUnlocked()) canPlay = true;
                         
                         if (!canPlay) {
-                            javax.swing.JOptionPane.showMessageDialog(ChooseLevelPanel.this, "you have to unlock this level first");
+                            javax.swing.JOptionPane.showMessageDialog(ChooseLevelPanel.this, "Finish the previous levels to unlock this one!");
                             return;
                         }
                     }

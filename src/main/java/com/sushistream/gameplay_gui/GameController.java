@@ -139,6 +139,7 @@ public class GameController implements ActionListener{
         gameInProgress = true;
 
         // Get Last High Score:
+        startingHighScore = player.getHighScore();
         highScore = player.getHighScore();
 
         // Get Accessory:
@@ -471,8 +472,10 @@ public class GameController implements ActionListener{
         // @author Sarina
         long sessionScore = session.getCurrentScore();
         long coinsEarned = Math.max(0, sessionScore / 100);
-        frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
         player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
+        if (sessionScore > startingHighScore) {
+            frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
+        }
         highScore = player.getHighScore();
 
         // Save Data:
