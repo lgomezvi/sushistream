@@ -36,29 +36,43 @@ public class CreateNewAccountPanel extends JPanel {
     private final JPasswordField passwordField = new JPasswordField();
     private final JLabel messageLabel = new JLabel(" ", SwingConstants.CENTER);
 
+    /**
+     * Constructs the Create New Account screen.
+     * <p>
+     * Lays out a form with username and password fields and a Create button.
+     * Validation feedback is displayed inline via {@code messageLabel}. On success,
+     * the new {@link Player} is persisted immediately. ESC and the Back button
+     * return to the player management screen without saving.
+     *
+     * @param frame The main application frame used for navigation and account data access.
+     */
     public CreateNewAccountPanel(AppFrame frame) {
         this.frame = frame;
         setLayout(new BorderLayout(16, 16));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(36, 56, 28, 56));
 
+        // --- Title ---
         JLabel title = new JLabel("Create New Account", SwingConstants.CENTER);
         title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
+        // --- Centre: form + action button + feedback label ---
         JPanel center = new JPanel();
         center.setOpaque(false);
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
 
         center.add(Box.createRigidArea(new Dimension(0, 18)));
 
+        // GridBagLayout for the two-column label+field form
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(14, 12, 14, 12);
         c.anchor = GridBagConstraints.WEST;
 
+        // Row 0: Username
         c.gridx = 0;
         c.gridy = 0;
         JLabel uLabel = new JLabel("Username: ");
@@ -72,6 +86,7 @@ public class CreateNewAccountPanel extends JPanel {
         usernameField.setBackground(new Color(224, 224, 224));
         form.add(usernameField, c);
 
+        // Row 1: Password
         c.gridx = 0;
         c.gridy = 1;
         JLabel pLabel = new JLabel("Password: ");
@@ -85,6 +100,7 @@ public class CreateNewAccountPanel extends JPanel {
         passwordField.setBackground(new Color(224, 224, 224));
         form.add(passwordField, c);
 
+        // Lock the form to its natural size so it doesn't stretch
         Dimension formSize = form.getPreferredSize();
         form.setMaximumSize(formSize);
         form.setAlignmentX(CENTER_ALIGNMENT);
@@ -92,6 +108,7 @@ public class CreateNewAccountPanel extends JPanel {
         center.add(form);
         center.add(Box.createRigidArea(new Dimension(0, 16)));
 
+        // --- Create button ---
         JButton createBtn = new JButton("Create");
         createBtn.setFont(UIStyle.getHeadingTwo());
         createBtn.setBackground(UIStyle.BUTTON_COLOUR);
@@ -101,11 +118,14 @@ public class CreateNewAccountPanel extends JPanel {
         createBtn.setBorder(BorderFactory.createEmptyBorder(10, 28, 10, 28));
         createBtn.setAlignmentX(CENTER_ALIGNMENT);
 
+        // --- Back button ---
         JButton backBtn = new JButton();
         ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
 
+        // Wire up actions: Create button, Back button, and Enter key on both fields
         createBtn.addActionListener(this::onCreateAccount);
         backBtn.addActionListener(e -> {
+            // Clear fields and feedback before navigating away
             messageLabel.setText(" ");
             messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
             usernameField.setText("");
@@ -115,7 +135,9 @@ public class CreateNewAccountPanel extends JPanel {
         usernameField.addActionListener(this::onCreateAccount);
         passwordField.addActionListener(this::onCreateAccount);
 
-        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        // ESC key mirrors the Back button behaviour
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW)
+            .put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
         getActionMap().put("goBack", new javax.swing.AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -127,6 +149,7 @@ public class CreateNewAccountPanel extends JPanel {
             }
         });
 
+        // --- Inline feedback label shown below the Create button ---
         messageLabel.setFont(UIStyle.getBodyText());
         messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
         messageLabel.setAlignmentX(CENTER_ALIGNMENT);
@@ -139,16 +162,27 @@ public class CreateNewAccountPanel extends JPanel {
 
         add(center, BorderLayout.CENTER);
 
+        // --- Bottom bar: back button aligned left ---
         JPanel bottomBar = new JPanel(new BorderLayout());
         bottomBar.setOpaque(false);
         bottomBar.add(backBtn, BorderLayout.WEST);
         add(bottomBar, BorderLayout.SOUTH);
     }
 
+    /**
+     * Validates form input and creates a new player account.
+     * <p>
+     * Both username and password must be non-empty. If the username already exists in
+     * {@link AccountData}, an error message is shown. Otherwise, a new {@link Player}
+     * is added and the data is persisted immediately. The fields are cleared on success.
+     *
+     * @param e The action event triggered by the Create button or Enter key.
+     */
     private void onCreateAccount(ActionEvent e) {
         String user = usernameField.getText().trim();
         String pass = new String(passwordField.getPassword());
-        
+
+        // Both fields must be filled in
         if (user.isEmpty() || pass.isEmpty()) {
             messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
             messageLabel.setText("Username and password cannot be empty.");
@@ -157,19 +191,22 @@ public class CreateNewAccountPanel extends JPanel {
 
         AccountData data = frame.getAccountData();
         if (data.getPlayers().containsKey(user)) {
+            // Username is already taken; prompt the user to choose another
             messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
             messageLabel.setText("select another username this one is already in use");
         } else {
+            // Create the player, add to data store, and persist
             Player newPlayer = new Player(user, pass);
             data.getPlayers().put(user, newPlayer);
-            
+
             try {
                 frame.getAccountStore().save(data);
             } catch (IOException ex) {
                 ex.printStackTrace();
             }
 
-            messageLabel.setForeground(new Color(0, 153, 0)); // Success green color
+            // Show success feedback and clear the form
+            messageLabel.setForeground(new Color(0, 153, 0));
             messageLabel.setText("New Account has been created");
             usernameField.setText("");
             passwordField.setText("");
