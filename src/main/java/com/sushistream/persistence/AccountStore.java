@@ -18,32 +18,63 @@ import java.util.List;
  */
 public final class AccountStore {
 
+    // Shared GSON instance configured with pretty-printing for human-readable output files:
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
+    // Path to the main accounts JSON file:
     private final Path path;
+    // Path to the global leaderboard JSON file:
     private final Path leaderboardPath;
 
+    /**
+     * Constructs an AccountStore using the default file paths:
+     * {@code data/accounts.json} for accounts and {@code data/global-leaderboard.json} for the leaderboard.
+     */
     public AccountStore() {
         this(Path.of("data", "accounts.json"), Path.of("data", "global-leaderboard.json"));
     }
 
+    /**
+     * Constructs an AccountStore with a custom accounts file path and the default leaderboard path.
+     * @param path the path to the accounts JSON file
+     */
     public AccountStore(Path path) {
         this(path, Path.of("data", "global-leaderboard.json"));
     }
 
+    /**
+     * Constructs an AccountStore with custom paths for both the accounts and leaderboard JSON files.
+     * @param path the path to the accounts JSON file
+     * @param leaderboardPath the path to the global leaderboard JSON file
+     */
     public AccountStore(Path path, Path leaderboardPath) {
         this.path = path;
         this.leaderboardPath = leaderboardPath;
     }
 
+    /**
+     * Returns the path to the accounts JSON file used by this store.
+     * @return the accounts file path
+     */
     public Path getPath() {
         return path;
     }
 
+    /**
+     * Returns the path to the global leaderboard JSON file used by this store.
+     * @return the leaderboard file path
+     */
     public Path getLeaderboardPath() {
         return leaderboardPath;
     }
 
+    /**
+     * Reads the accounts JSON file and the leaderboard JSON file from disk and returns
+     * an in-memory {@link AccountData} object populated with all players, admins, and
+     * global high-score entries. Returns an empty {@code AccountData} if the file does not exist.
+     * @return the loaded account data
+     * @throws IOException if an I/O error occurs while reading either file
+     */
     public AccountData load() throws IOException {
         AccountData data = new AccountData();
         
@@ -147,6 +178,14 @@ public final class AccountStore {
         return data;
     }
 
+    /**
+     * Persists all players, admins, and global high-score entries from the given
+     * {@link AccountData} to the accounts JSON file and the leaderboard JSON file on disk.
+     * Parent directories are created automatically if they do not exist.
+     * @param data the account data to save; must not be null
+     * @throws IllegalArgumentException if data is null
+     * @throws IOException if an I/O error occurs while writing either file
+     */
     public void save(AccountData data) throws IOException {
         if (data == null) {
             throw new IllegalArgumentException("data");
@@ -217,46 +256,67 @@ public final class AccountStore {
         Files.writeString(leaderboardPath, leaderboardJson, StandardCharsets.UTF_8);
     }
 
+    /**
+     * GSON deserialization root for the accounts JSON file.
+     * Contains separate lists for player and admin rows.
+     */
     private static class Root {
-        List<PlayerRow> players;
-        List<AdminRow> admins;
+        List<PlayerRow> players; // all player account entries
+        List<AdminRow> admins;   // all admin account entries
     }
 
+    /**
+     * GSON deserialization root for the global leaderboard JSON file.
+     * Contains the ordered list of global high-score rows.
+     */
     private static class LeaderboardRoot {
-        List<GlobalScoreRow> globalHighScores;
+        List<GlobalScoreRow> globalHighScores; // ordered list of top scores, best first
     }
 
+    /**
+     * GSON-serializable representation of a single player's saved data.
+     * All fields are nullable so that missing fields in the JSON file
+     * can be detected and replaced with sensible defaults when loading.
+     */
     private static class PlayerRow {
-        String username;
-        String password;
-        Boolean musicEnabled;
-        Boolean sfxEnabled;
-        Long highScore;
-        Long coins;
-        Long totalWordsTyped;
-        Double averageWPM;
-        Double peakWPM;
-        Double accuracy;
-        Double averageErrorCount;
-        Long totalTimePlayed;
-        Long totalLettersTyped;
-        Long totalErrorsTyped;
-        Long gamesPlayed;
-        Integer highestLevelUnlocked;
-        Boolean easyUnlocked;
-        Boolean mediumUnlocked;
-        Boolean hardUnlocked;
-        List<String> ownedAccessories;
-        String equippedAccessory;
+        String username;             // unique login name
+        String password;             // stored password (plain text)
+        Boolean musicEnabled;        // background music preference
+        Boolean sfxEnabled;          // sound effects preference
+        Long highScore;              // all-time best score
+        Long coins;                  // in-game currency balance
+        Long totalWordsTyped;        // cumulative correctly typed words
+        Double averageWPM;           // rolling average words per minute
+        Double peakWPM;              // highest WPM in a single session
+        Double accuracy;             // correct-letter ratio [0.0, 1.0]
+        Double averageErrorCount;    // average errors per session
+        Long totalTimePlayed;        // total gameplay time in milliseconds
+        Long totalLettersTyped;      // total key presses
+        Long totalErrorsTyped;       // total incorrect key presses
+        Long gamesPlayed;            // total completed sessions
+        Integer highestLevelUnlocked; // highest difficulty index unlocked (1–3)
+        Boolean easyUnlocked;        // whether Easy level is accessible
+        Boolean mediumUnlocked;      // whether Medium level is accessible
+        Boolean hardUnlocked;        // whether Hard level is accessible
+        List<String> ownedAccessories; // ImageID names of purchased accessories
+        String equippedAccessory;    // ImageID name of the currently equipped accessory
     }
 
+    /**
+     * GSON-serializable representation of a single admin account.
+     * Only stores credentials; admin privileges are determined by presence in the admins list.
+     */
     private static class AdminRow {
-        String username;
-        String password;
+        String username; // unique login name
+        String password; // stored password (plain text)
     }
 
+    /**
+     * GSON-serializable representation of a single global leaderboard entry.
+     * Maps a username to their best recorded score.
+     */
     private static class GlobalScoreRow {
-        String username;
-        Long score;
+        String username; // player username
+        Long score;      // best score recorded for this player
     }
 }
