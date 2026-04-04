@@ -47,7 +47,7 @@ public class AssetLibrary {
         imageLibrary.put(key, image);
     }
 
-    // Loads A sound Asset from Resources from Key:
+    // Loads a Sound Asset from Resources from Key:
     private static void addAsset(SoundID key) {
         // Get Sound Path as URL:
         URL pathURL = AssetLibrary.class.getResource("/sounds/" + key.name() + ".wav");

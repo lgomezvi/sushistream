@@ -5,6 +5,9 @@ import java.awt.Graphics;
 import java.awt.image.ImageObserver;
 import com.sushistream.Sprite;
 
+/**
+ * Conveyor Timer represents the timer animation on the conveyor belt that
+ */
 public class ConveyorTimer {
     private Sprite timerSprite;
     private int state = 0;
