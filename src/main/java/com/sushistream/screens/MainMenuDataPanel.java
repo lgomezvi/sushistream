@@ -33,8 +33,8 @@ public class MainMenuDataPanel extends JPanel {
         centerPanel.setBackground(UIStyle.WHITE_COLOUR);
         centerPanel.setPreferredSize(new Dimension(500, 300));
         
-        JLabel content = new JLabel("<html><div style='text-align: center;'>" +
-    "CS2212 Group 63 Winter 2026 <br>" +
+        JLabel content = new JLabel("<html><div style='text-align: center;'>" + "Western University <br>" +
+    "CS2212 Winter 2026 - Group 63<br>" + "<br>" +
     "Clara Chen<br>" +
     "Sarina Cheng<br>" +
     "Kathy Dong<br>" +
@@ -58,6 +58,14 @@ public class MainMenuDataPanel extends JPanel {
         JButton backBtn = new JButton();
         ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
         backBtn.addActionListener(e -> frame.showScreen("mainMenu"));
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                frame.showScreen("mainMenu");
+            }
+        });
         
         bottomPanel.add(backBtn);
         add(bottomPanel, BorderLayout.SOUTH);

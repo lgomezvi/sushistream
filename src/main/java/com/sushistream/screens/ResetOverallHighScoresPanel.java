@@ -5,7 +5,6 @@ import com.sushistream.ButtonPainter;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import javax.swing.BorderFactory;
@@ -61,8 +60,7 @@ public class ResetOverallHighScoresPanel extends JPanel {
         });
 
         confirmationLabel.setFont(UIStyle.BODY_TEXT);
-        confirmationLabel.setForeground(UIStyle.ACCENT2_COLOUR);
-        confirmationLabel.setBackground(new Color(224, 224, 224));
+        confirmationLabel.setOpaque(false);
         confirmationLabel.setHorizontalAlignment(SwingConstants.CENTER);
         confirmationLabel.setAlignmentX(CENTER_ALIGNMENT);
         confirmationLabel.setPreferredSize(new Dimension(380, 42));
@@ -85,6 +83,14 @@ public class ResetOverallHighScoresPanel extends JPanel {
         JButton backBtn = new JButton();
         ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
         backBtn.addActionListener(e -> frame.showScreen("adminControls"));
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                frame.showScreen("adminControls");
+            }
+        });
         bottomBar.add(backBtn);
         add(bottomBar, BorderLayout.SOUTH);
     }

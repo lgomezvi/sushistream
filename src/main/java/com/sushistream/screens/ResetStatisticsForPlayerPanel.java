@@ -38,19 +38,16 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
 
         centerPanel.add(Box.createRigidArea(new Dimension(0, 32)));
 
-        JButton yesBtn = new JButton();
-        yesBtn.setContentAreaFilled(false);
-        yesBtn.setBorderPainted(false);
+        JButton yesBtn = new JButton("Yes");
+        yesBtn.setFont(UIStyle.BODY_TEXT);
+        yesBtn.setBackground(UIStyle.BUTTON_COLOUR);
+        yesBtn.setForeground(UIStyle.BLACK_COLOUR);
+        yesBtn.setOpaque(true);
+        yesBtn.setContentAreaFilled(true);
+        yesBtn.setBorder(BorderFactory.createEmptyBorder(10, 28, 10, 28));
         yesBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        ButtonPainter.paintButton(yesBtn, ImageID.RETRY_BUTTON_3);
         yesBtn.addActionListener(e -> onResetStats());
         centerPanel.add(yesBtn);
-
-        JLabel yesLabel = new JLabel("Yes", SwingConstants.CENTER);
-        yesLabel.setFont(UIStyle.BODY_TEXT);
-        yesLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        centerPanel.add(Box.createRigidArea(new Dimension(0, 8)));
-        centerPanel.add(yesLabel);
 
         centerPanel.add(Box.createVerticalGlue());
 
@@ -58,7 +55,6 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
         confirmationLabel.setForeground(UIStyle.BLACK_COLOUR);
         confirmationLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         confirmationLabel.setOpaque(false);
-        confirmationLabel.setBackground(new Color(217, 217, 217)); // Gray bar area for "CONFIRMATION LOCATION"
         confirmationLabel.setPreferredSize(new Dimension(500, 80));
         confirmationLabel.setMaximumSize(new Dimension(500, 80));
         
@@ -74,6 +70,15 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
         backBtn.addActionListener(e -> {
             confirmationLabel.setText(" ");
             frame.showScreen("playerAdminControls");
+        });
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                confirmationLabel.setText(" ");
+                frame.showScreen("playerAdminControls");
+            }
         });
         bottomBar.add(backBtn, BorderLayout.WEST);
         add(bottomBar, BorderLayout.SOUTH);
@@ -92,10 +97,8 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
     private void setConfirmationMessage(String msg) {
         if (msg == null || msg.trim().isEmpty()) {
             confirmationLabel.setText(" ");
-            confirmationLabel.setOpaque(false);
         } else {
             confirmationLabel.setText(msg);
-            confirmationLabel.setOpaque(true);
         }
         repaint();
     }
@@ -114,6 +117,7 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
         }
 
         player.resetStats();
+        frame.getAccountData().removeGlobalHighScore(username);
         try {
             frame.getAccountStore().save(frame.getAccountData());
             setConfirmationMessage("Statistics have been successfully reset.");

@@ -56,7 +56,7 @@ public class CreateNewAccountPanel extends JPanel {
 
         c.gridx = 0;
         c.gridy = 0;
-        JLabel uLabel = new JLabel("username");
+        JLabel uLabel = new JLabel("Username: ");
         uLabel.setFont(UIStyle.BODY_TEXT);
         form.add(uLabel, c);
 
@@ -69,7 +69,7 @@ public class CreateNewAccountPanel extends JPanel {
 
         c.gridx = 0;
         c.gridy = 1;
-        JLabel pLabel = new JLabel("password");
+        JLabel pLabel = new JLabel("Password: ");
         pLabel.setFont(UIStyle.BODY_TEXT);
         form.add(pLabel, c);
 
@@ -106,6 +106,20 @@ public class CreateNewAccountPanel extends JPanel {
             usernameField.setText("");
             passwordField.setText("");
             frame.showScreen("playerManagement");
+        });
+        usernameField.addActionListener(this::onCreateAccount);
+        passwordField.addActionListener(this::onCreateAccount);
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                messageLabel.setText(" ");
+                messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
+                usernameField.setText("");
+                passwordField.setText("");
+                frame.showScreen("playerManagement");
+            }
         });
 
         messageLabel.setFont(UIStyle.BODY_TEXT);
