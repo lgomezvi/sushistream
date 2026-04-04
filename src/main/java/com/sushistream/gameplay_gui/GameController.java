@@ -2,7 +2,6 @@ package com.sushistream.gameplay_gui;
 
 // Import Packages:
 import java.awt.event.*;
-
 import javax.sound.sampled.Clip;
 import javax.swing.*;
 import com.sushistream.*;
@@ -48,6 +47,7 @@ public class GameController implements ActionListener{
     // Level:
     private Level level;
     private int test = 3;
+    private long startingHighScore = 0;
     private long highScore = 0;
     private int characterCounter = 0;
 
@@ -121,10 +121,14 @@ public class GameController implements ActionListener{
         // Starts the Timer:
         timer.start();
 
+        // Set Frenzy State to Inactive:
+        isFrenzyCurrentlyActive = false;
+
         // Start Game:
         gameInProgress = true;
 
         // Get Last High Score:
+        startingHighScore = player.getHighScore();
         highScore = player.getHighScore();
 
         // Get Accessory:
@@ -338,38 +342,51 @@ public class GameController implements ActionListener{
         }
         // Repaint Panel:
         gameplayPanel.repaint();
+
+        if (session.isGameOver()) {
+            endGame("results");
+            return;
+        }
     }
 
+    private void showSaveWindow(boolean isSaved) {
+        // Create Save Message:
+        JLabel saveMessage = new JLabel("Your progress has been saved!", SwingConstants.CENTER);
+        // Style Save Message:
+        saveMessage.setFont(UIStyle.BODY_TEXT);
+
+        // Create Save Window:
+        JOptionPane.showConfirmDialog(frame, saveMessage, "Progress Saved", JOptionPane.PLAIN_MESSAGE);
+    }
+
+    // Confirms Quit Game:
+    // @author Sarina
     private boolean confirmQuitGame() {
-        int choice = JOptionPane.showConfirmDialog(
-            frame,
-            "Are you sure you want to quit this game?",
-            "Quit Game",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE
-        );
+        int choice = JOptionPane.showConfirmDialog(frame, "Are you sure you want to save and quit this game?",
+            "Quit Game", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
         return choice == JOptionPane.YES_OPTION;
     }
 
+    // Saves Account Data:
+    // @author Sarina
+    // @author Anqi
     private void persistAccountData() {
         try {
+            // Save Data:
             frame.getAccountStore().save(frame.getAccountData());
+            // Show Save Confirmation:
+            showSaveWindow(true);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(
-                frame,
-                "Could not save accounts: " + ex.getMessage(),
-                "SushiStream",
-                JOptionPane.ERROR_MESSAGE
-            );
+            JOptionPane.showMessageDialog(frame, "Could not save accounts: " + ex.getMessage(),
+                "SushiStream", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     public void endGame(String screen) {
         if (!gameInProgress) return;
 
-        if ("playerScreen".equals(screen) && !confirmQuitGame()) {
-            return;
-        }
+        if ("playerScreen".equals(screen) && !confirmQuitGame()) return;
 
         System.out.println("End Game");
         
@@ -377,15 +394,17 @@ public class GameController implements ActionListener{
         gameInProgress = false;
         
         // End Session:
+        session.validateWord();
         session.endSession();
         timer.stop();
-
         // Save Session Stats:
         SessionStats sessionStats = session.getSessionStats();
         long sessionScore = session.getCurrentScore();
         long coinsEarned = Math.max(0, sessionScore / 100);
-        frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
         player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
+        if (sessionScore > startingHighScore) {
+            frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
+        }
         highScore = player.getHighScore();
 
         // Persist account updates to JSON immediately.

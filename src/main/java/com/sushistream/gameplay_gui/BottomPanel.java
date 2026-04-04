@@ -6,23 +6,42 @@ import javax.swing.*;
 import com.sushistream.*;
 import com.sushistream.gameplay_logic.*;
 
+/**
+ * Bottom Panel is a JPanel which creates the back button and the word to type with the
+ * associated visual feedback (correct letter = green, incorrect letter = red and unattempted
+ * = black) at the bottom of the gameplay panel. Contains a constructor and methods to set
+ * the controller, start a new game, update the word and word state, and paint the panel.
+ * @see GameController
+ * @see WordState
+ * @author Anqi Wu
+ */
 public class BottomPanel extends JPanel{
-    private AppFrame frame;
+    // Game Controller Reference:
     private GameController controller;
 
+    // Font of Word:
     private Font font;
+    // Back Button:
     private JButton backButton = new JButton();
 
+    // Word:
     private String word;
+    // Word State:
     private WordState state;
     
-    public BottomPanel(Dimension dimensions, AppFrame frame) {
-        this.frame = frame;
-
+    /**
+     * Constructs a bottom panel with the given dimensions. Aligns the panel to be in
+     * the center of the parent component, configures the necessary style and adds a back 
+     * button.
+     * @param dimensions The given dimensions
+     */
+    public BottomPanel(Dimension dimensions) {
         // Set Dimensions:
         setMaximumSize(dimensions);
         setMinimumSize(dimensions);
         setPreferredSize(dimensions);
+
+        // Set Alignment:
         setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // Set Opaque:
@@ -46,7 +65,12 @@ public class BottomPanel extends JPanel{
         backButton.setFocusable(false);
     }
 
+    /**
+     * Sets the controller to the given game controller
+     * @param controller The given game controller
+     */
     public void setController(GameController controller) {
+        // Set Game Controller:
         this.controller = controller;
     }
 

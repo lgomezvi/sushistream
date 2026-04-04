@@ -11,7 +11,7 @@ public class Player extends Account {
     private boolean sfxEnabled = true;
 
     private long highScore = 0;
-    private long coins = 5000;
+    private long coins = 0;
     private long totalWordsTyped = 0;
     private double averageWPM = 0;
     private double peakWPM = 0;
