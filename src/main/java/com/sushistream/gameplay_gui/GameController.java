@@ -392,7 +392,10 @@ public class GameController implements ActionListener{
             updateBottomPanel();
         }
         // Check if Escape Pressed: End Game to Player Screen
-        else if (character == '\u001b') endGame("playerScreen");
+        else if (character == '\u001b') {
+            endGame("playerScreen");
+            return;
+        }
 
         // Repaint Panel:
         gameplayPanel.repaint();
@@ -450,23 +453,26 @@ public class GameController implements ActionListener{
         // Makes Sure Game in Progress:
         if (!gameInProgress) return;
 
+        // Stop Game:
+        gameInProgress = false;
+        // Stop Timer:
+        timer.stop();
+
         // If Player Screen: Check with Confirmation Window
         // @author Sarina
         if ("playerScreen".equals(screen)) {
             // Go Back if Cancelled:
-            if (!confirmQuitGame()) return;
+            if (!confirmQuitGame()) {
+                gameInProgress = true;
+                timer.start();
+                return;
+            }
             // Validate Last Word:
             else session.validateWord();
         }
-
-        // Stop Game:
-        gameInProgress = false;
         
         // End Session:
         session.endSession();
-
-        // Stop Timer:
-        timer.stop();
 
         // Get Session Stats:
         SessionStats sessionStats = session.getSessionStats();
