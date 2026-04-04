@@ -107,6 +107,20 @@ public class CreateNewAccountPanel extends JPanel {
             passwordField.setText("");
             frame.showScreen("playerManagement");
         });
+        usernameField.addActionListener(this::onCreateAccount);
+        passwordField.addActionListener(this::onCreateAccount);
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                messageLabel.setText(" ");
+                messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
+                usernameField.setText("");
+                passwordField.setText("");
+                frame.showScreen("playerManagement");
+            }
+        });
 
         messageLabel.setFont(UIStyle.BODY_TEXT);
         messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);

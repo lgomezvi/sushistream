@@ -101,6 +101,16 @@ public class LoginPanel extends JPanel {
 
         loginBtn.addActionListener(this::onLogin);
         backBtn.addActionListener(e -> frame.showScreen("mainMenu"));
+        usernameField.addActionListener(this::onLogin);
+        passwordField.addActionListener(this::onLogin);
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.showScreen("mainMenu");
+            }
+        });
 
         errorLabel.setFont(UIStyle.BODY_TEXT);
         errorLabel.setForeground(UIStyle.ACCENT1_COLOUR);

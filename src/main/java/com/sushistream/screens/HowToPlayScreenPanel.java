@@ -6,10 +6,11 @@ import com.sushistream.AssetLibrary;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.BorderLayout;
 /**
  * The HowToPlayScreenPanel class provides a scrollable instruction manual for the game.
  * It features text-only content styled according to UIStyle, with generous padding on all sides.
@@ -72,14 +73,11 @@ public class HowToPlayScreenPanel extends JPanel {
         add(scrollPane, BorderLayout.CENTER);
         add(bottomBar, BorderLayout.SOUTH);
 
-        // Keyboard Shortcuts
-        setFocusable(true);
-        addKeyListener(new KeyAdapter() {
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
             @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                    frame.showScreen("mainMenu");
-                }
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                frame.showScreen("mainMenu");
             }
         });
     }
@@ -114,6 +112,11 @@ public class HowToPlayScreenPanel extends JPanel {
         // The Shop
         addHeader("The Shop", UIStyle.HEADING_ONE);
         addBody("All those points you earn aren't just for the leaderboard. They also convert into coins! Head to the Item Shop from the main menu to spend your coins on fun accessories for your character!");
+
+        // Keyboard Shortcuts
+        addHeader("Keyboard Shortcuts", UIStyle.HEADING_ONE);
+        addBody("<b>ESC:</b> Press the Escape key at any time to instantly go back to the previous menu, or to pause and safely quit an active game.");
+        addBody("<b>ENTER:</b> Use the Enter key to quickly submit your details on the login and account creation menus, or to submit your typed word during gameplay.");
     }
 
     /**

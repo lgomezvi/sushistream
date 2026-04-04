@@ -105,6 +105,16 @@ public class ResetPasswordForPlayerPanel extends JPanel {
             passwordField.setText("");
             frame.showScreen("playerAdminControls");
         });
+
+        getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
+        getActionMap().put("goBack", new javax.swing.AbstractAction() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                messageLabel.setText(" ");
+                passwordField.setText("");
+                frame.showScreen("playerAdminControls");
+            }
+        });
         bottomBar.add(backBtn, BorderLayout.WEST);
         add(bottomBar, BorderLayout.SOUTH);
     }
