@@ -6,7 +6,7 @@
       "musicEnabled": true,
       "sfxEnabled": true,
       "highScore": 0,
-      "coins": 300,
+      "coins": 576,
       "totalWordsTyped": 0,
       "averageWPM": 0.0,
       "peakWPM": 0.0,
@@ -24,7 +24,7 @@
         "CROWN_2",
         "TOP_HAT_2"
       ],
-      "equippedAccessory": "CROWN_2"
+      "equippedAccessory": "TOP_HAT_2"
     },
     {
       "username": "clara",
@@ -91,9 +91,9 @@
       "mediumUnlocked": true,
       "hardUnlocked": true,
       "ownedAccessories": [
-        "MONOCLE_2",
-        "BOW_YELLOW_2",
         "CROWN_2",
+        "BOW_YELLOW_2",
+        "MONOCLE_2",
         "TOP_HAT_2"
       ],
       "equippedAccessory": "TOP_HAT_2"
@@ -105,6 +105,16 @@
       "sfxEnabled": true,
       "highScore": 0,
       "coins": 5000,
+      "totalWordsTyped": 0,
+      "averageWPM": 0.0,
+      "peakWPM": 0.0,
+      "accuracy": 0.0,
+      "averageErrorCount": 0.0,
+      "totalTimePlayed": 0,
+      "totalLettersTyped": 0,
+      "totalErrorsTyped": 0,
+      "gamesPlayed": 0,
+      "highestLevelUnlocked": 1,
       "easyUnlocked": true,
       "mediumUnlocked": false,
       "hardUnlocked": false,
