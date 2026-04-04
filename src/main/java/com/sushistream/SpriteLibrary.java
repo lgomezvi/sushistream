@@ -14,12 +14,12 @@ import java.util.HashMap;
  * @author Anqi Wu
  */
 public class SpriteLibrary {
-    // Sprite Library:
+    // Sprite Hash Map Library:
     private static HashMap <ImageID, Sprite> spriteLibrary = new HashMap <ImageID, Sprite>();
 
     // Loads A Sprite from Given Key into Library:
     private static void addSprite(ImageID key) {
-        // Convert Key Info into Frames:
+        // Convert Key Info into Number of Frames:
         String id = key.name();
         char totalFramesChar = id.charAt(id.length() - 1);
         int totalFrames = ((int) totalFramesChar) - 48;

@@ -3,47 +3,104 @@ package com.sushistream.gameplay_logic;
 // Import Packages:
 import java.util.ArrayList;
 
+/**
+ * Word State represents a word with the state of each letter for a word, given by a letter state. 
+ * Contains a constructor to create word state by the given word and methods to set a specific index
+ * of the word to unattempted, correct or incorrect and get the letter state of a given index, the 
+ * word of the word state and whether all the letters are correct.
+ * @see LetterState
+ * @author Anqi Wu
+ */
 public class WordState {
-    private ArrayList<LetterState> wordState = new ArrayList<LetterState>();
+    // Word of Word State:
+    private String word;
+    // Array List of Letter States:
+    private ArrayList<LetterState> letterStates = new ArrayList<LetterState>();
     
+    /**
+     * Constructs a word state from a given word
+     * @param word The given word
+     */
     public WordState(String word) {
+        // Set Word:
+        this.word = word;
+
+        // Set All Letter States to be Unattempted:
         for(int i = 0; i < word.length(); i++) {
-            wordState.add(LetterState.UNATTEMPTED);
+            letterStates.add(LetterState.UNATTEMPTED);
         }
     }
 
+    /**
+     * Sets the state of the letter at the given index to be unattempted (deleted).
+     * @param index The index of the letter to be deleted
+     */
     public void deleteLetter(int index) {
-        if (index >= 0 && index < wordState.size()) wordState.set(index, LetterState.UNATTEMPTED);
+        // If Index is Within Bounds: Set Letter State to Unattempted
+        if (index >= 0 && index < word.length()) letterStates.set(index, LetterState.UNATTEMPTED);
     }
 
+    /**
+     * Sets the state of the letter at the given index to be correct
+     * @param index The index of the letter to be correct
+     */
     public void setCorrectLetter(int index) {
-        if (index >= 0 && index < wordState.size()) wordState.set(index, LetterState.CORRECT);
+        // If Index is Within Bounds: Set Letter State to Correct
+        if (index >= 0 && index < word.length()) letterStates.set(index, LetterState.CORRECT);
     }
 
+    /**
+     * Sets the state of the letter at the given index to be incorrect
+     * @param index The index of the letter to be incorrect
+     */
     public void setIncorrectLetter(int index) {
-        if (index >= 0 && index < wordState.size()) wordState.set(index, LetterState.INCORRECT);
+        // If Index is Within Bounds: Set Letter State to Incorrect
+        if (index >= 0 && index < word.length()) letterStates.set(index, LetterState.INCORRECT);
 
     }
 
+    /**
+     * Gets the state of the letter at the given index
+     * @param index The given index
+     * @return The state of the letter
+     * @see LetterState
+     */
     public LetterState getLetterState(int index) {
-        if (index >= 0 && index < wordState.size()) return wordState.get(index);
+        // If Index is Within Bounds: Get Letter State
+        if (index >= 0 && index < word.length()) return letterStates.get(index);
+        // If Index Not Within Bounds: Return Null
         else return null;
     }
 
-    public int getSize() {
-        return wordState.size();
+    /**
+     * Gets the word for this word state
+     * @return The word of this word state
+     */
+    public String getWord() {
+        // Return Word:
+        return word;
     }
 
+    /**
+     * Checks if all letter states in this word state is correct
+     * @return Whether all letter states in this word state is correct
+     */
     public boolean isAllCorrect() {
+        // Set Correct to be True by Default:
         boolean isCorrect = true;
 
-        for(LetterState state: wordState) {
-            if(state == LetterState.UNATTEMPTED || state == LetterState.INCORRECT) {
+        // Loop Through All Letter States:
+        for(LetterState letterState: letterStates) {
+            // If Letter State Not Correct:
+            if(letterState == LetterState.UNATTEMPTED || letterState == LetterState.INCORRECT) {
+                // Set Correct to be False:
                 isCorrect = false;
+                // Break Loop:
                 break;
             }
         }
 
+        // Return Whether All Correct:
         return isCorrect;
     }
 }
