@@ -50,7 +50,7 @@ public class GameplayPanel extends JPanel {
         wastePowerUpPanel = new WastePowerUpPanel(new Dimension(860, 70));
         scorePanel = new ScorePanel(new Dimension(860, 55));
         middlePanel = new AnimationPanel(new Dimension(860, 320));
-        bottomPanel = new BottomPanel(new Dimension(860, 125), frame);
+        bottomPanel = new BottomPanel(new Dimension(860, 125));
 
         // Add All Panels:
         add(wastePowerUpPanel);
