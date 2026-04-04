@@ -49,6 +49,14 @@ public final class AccountData {
         globalHighScores.clear();
     }
 
+    public void removeGlobalHighScore(String username) {
+        if (username == null || username.isBlank()) {
+            return;
+        }
+        String name = username.trim();
+        globalHighScores.removeIf(entry -> entry != null && name.equals(entry.getUsername()));
+    }
+
     public void normalizeGlobalHighScores() {
         Map<String, Long> bestScorePerUser = new HashMap<>();
         for (GlobalHighScoreEntry entry : globalHighScores) {

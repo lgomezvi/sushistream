@@ -33,8 +33,8 @@ public class MainMenuDataPanel extends JPanel {
         centerPanel.setBackground(UIStyle.WHITE_COLOUR);
         centerPanel.setPreferredSize(new Dimension(500, 300));
         
-        JLabel content = new JLabel("<html><div style='text-align: center;'>" +
-    "CS2212 Group 63 Winter 2026 <br>" +
+        JLabel content = new JLabel("<html><div style='text-align: center;'>" + "Western University <br>" +
+    "CS2212 Winter 2026 - Group 63<br>" + "<br>" +
     "Clara Chen<br>" +
     "Sarina Cheng<br>" +
     "Kathy Dong<br>" +
