@@ -95,13 +95,13 @@ public class HowToPlayScreenPanel extends JPanel {
 
         // Health
         addHeader("Health", UIStyle.HEADING_ONE);
-        addBody("Time is ticking. If a plate reaches the end of the belt before you type the full word, it shatters on the floor.");
-        addBody("Watch your errors. Pressing Enter while your word still has red, incorrect letters will also cause you to fail that plate.");
-        addBody("Food Waste Strikes. Every shattered or failed plate gives you a strike. If you collect five strikes, the level ends!");
+        addBody("Time is ticking. If a plate runs out of time before you type the full word, you will get a food waste strike.");
+        addBody("Watch your errors. Pressing Enter while your word still has red, incorrect letters will also cause you to get a food waste strike for that plate.");
+        addBody("Food Waste Strikes. If you collect five strikes, the level ends!");
 
         // Maximizing Your Score
         addHeader("Maximizing Your Score", UIStyle.HEADING_ONE);
-        addBody("The faster you finish a word before it falls off the belt, the more bonus points you get.");
+        addBody("The faster you finish typing a word, the more bonus points you get.");
         addBody("You get maximum points for perfect typing. Using the Backspace key once reduces your score slightly, and using it multiple times reduces it further.");
 
         // Power-Ups
@@ -111,7 +111,7 @@ public class HowToPlayScreenPanel extends JPanel {
 
         // The Shop
         addHeader("The Shop", UIStyle.HEADING_ONE);
-        addBody("All those points you earn aren't just for the leaderboard. They also convert into coins! Head to the Item Shop from the main menu to spend your coins on fun accessories for your character!");
+        addBody("All those points you earn aren't just for the leaderboard. They also convert into coins! Head to the Item Shop from the main menu to spend your coins on fun accessories for your character.");
 
         // Keyboard Shortcuts
         addHeader("Keyboard Shortcuts", UIStyle.HEADING_ONE);

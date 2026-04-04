@@ -34,6 +34,7 @@ public class AppFrame extends JFrame {
 
         setTitle("SushiStream");
         setSize(1080, 720);
+        setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
