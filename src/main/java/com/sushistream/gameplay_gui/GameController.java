@@ -47,6 +47,8 @@ public class GameController implements ActionListener{
     private Timer timer;
     // Level:
     private Level level;
+    // Starting High Score:
+    private long startingHighScore = 0;
     // High Score:
     private long highScore = 0;
 
@@ -335,7 +337,7 @@ public class GameController implements ActionListener{
         else animationPanel.setIsEating(false);
 
         // Update Timer Animation:
-        // Get Tome Left in Milliseconds:
+        // Get Time Left in Milliseconds:
         long timeLeft = session.getTimeLeft();
         // Get Time Left In Seconds Rounded Up: e.g. 1090 milliseconds --> 2 seconds
         int timeLeftSeconds = (int) Math.ceil(timeLeft/1000.0);
@@ -437,7 +439,7 @@ public class GameController implements ActionListener{
     }
 
     /**
-     * Ends the game session and returns back to the given screen. Will not work if game not
+     * Ends the game and returns back to the given screen. Will not work if game not
      * in progress. Will check which screen will be next and show the corresponding window.
      * Ends the game session and gets the session statistics. Will save the player progress 
      * and display a save confirmation afterwards or an error message if progress cannot be 
@@ -471,13 +473,12 @@ public class GameController implements ActionListener{
         // Save Session Stats:
         // @author Sarina
         long sessionScore = session.getCurrentScore();
-        long coinsEarned = Math.max(0, sessionScore / 100);
+        long coinsEarned = Math.max(0, sessionScore / 100); 
         player.recordGameResults(sessionScore, sessionStats, level.getLevelID());
         if (sessionScore > startingHighScore) {
             frame.getAccountData().addGlobalHighScore(player.getUsername(), sessionScore);
         }
         highScore = player.getHighScore();
-
         // Save Data:
         persistAccountData();
 
