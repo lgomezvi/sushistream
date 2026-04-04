@@ -80,9 +80,9 @@ public class BottomPanel extends JPanel{
         });
     }
 
-    public void updateWord(String word, WordState wordState) {
-        this.word = word;
+    public void updateWord(WordState wordState) {
         this.state = wordState;
+        this.word = wordState.getWord();
     }
 
     @Override

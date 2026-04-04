@@ -1,12 +1,13 @@
 package com.sushistream.gameplay_logic;
 
 /**
- * Session Stats stores all the statistics for a single gameplay session ({@link GameSession}). 
- * There are getters for total letters typed, total words typed, total time played, the total 
- * number of letters that were wrong (error count), the current words per minute (WPM), the peak
- * WPM and the accuracy. There are setters (used by GameSession) to add a word to the word count, 
- * to add  error counts and total letters typed, to set the WPM (which updates peak WPM), and set 
- * the time played (in milliseconds).
+ * Session Stats stores all the statistics for a single gameplay session. There are getters for the
+ * total letters typed, total words typed, total time played, the total number of letters that 
+ * were wrong (error count), the current words per minute (WPM), the peak WPM and the accuracy. 
+ * There are setters (used by GameSession) to add a word to the word count, to add  error counts 
+ * and total letters typed, to set the WPM (which updates peak WPM), and set the time played 
+ * (in milliseconds).
+ * @see GameSession
  * @author Anqi Wu
  */
 public class SessionStats {

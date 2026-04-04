@@ -6,7 +6,10 @@ import java.util.*;
 /**
  * Game Session represents a single gameplay session of the game, storing all the temporary
  * data required to play the game and controlling the gameplay logic of the game. This class
- * contains getters (to get the current level, )
+ * contains getters to get the level of the session, session stats, current score, food waste 
+ * strikes, current WPM, current word, word at a certain index
+ * get whether power ups
+ * were earned, active or used, 
  */
 public class GameSession {
     // Current Level:
@@ -100,11 +103,6 @@ public class GameSession {
         return stats;
     }
 
-    public boolean getLifesaverEarnedThisWord() { return lifesaverEarnedThisWord; }
-    public boolean getLifesaverUsedThisWord() { return lifesaverUsedThisWord; }
-    public boolean getFrenzyEarnedThisWord() { return frenzyEarnedThisWord; }
-    public boolean isFrenzyActive() { return System.currentTimeMillis() <= frenzyEndTimeMillis; }
-
     /**
      * Gets the current score 
      * @return The current score
@@ -137,10 +135,11 @@ public class GameSession {
      * @return The current word. Returns null if no more words
      */
     public String getCurrentWord() {
+        return wordState.getWord();
         // Check if Index in In Bounds:
-        if (currentWord >= words.size()) return null;
+        //if (currentWord >= words.size()) return null;
         // Return Current Word:
-        return words.get(currentWord);
+        //return words.get(currentWord);
     }
 
     /**
@@ -240,7 +239,19 @@ public class GameSession {
         
         // Return If Timer is Up:
         return (timeLeft <= 0);
-    }
+    }    
+    
+    // @author Clara
+    public boolean getLifesaverEarnedThisWord() { return lifesaverEarnedThisWord; }
+
+    // @author Clara
+    public boolean getLifesaverUsedThisWord() { return lifesaverUsedThisWord; }
+
+    // @author Clara
+    public boolean getFrenzyEarnedThisWord() { return frenzyEarnedThisWord; }
+
+    // @author Clara
+    public boolean isFrenzyActive() { return System.currentTimeMillis() <= frenzyEndTimeMillis; }
 
     public boolean validateLetter(char letter) {
         // Return False if Invalid Check:
@@ -324,8 +335,8 @@ public class GameSession {
         // Calculate Accuracy:
         double accuracy = 0.0;
         if (wordLetterCount == 0) accuracy = 0;
-        else if (wordLetterCount < words.get(currentWord).length()) {
-            int errorDifference = words.get(currentWord).length() - wordLetterCount;
+        else if (wordLetterCount < wordState.getWord().length()) {
+            int errorDifference = wordState.getWord().length() - wordLetterCount;
             wordLetterCount += errorDifference;
             wordErrorCount += errorDifference;
         }
@@ -374,9 +385,7 @@ public class GameSession {
         wordScore = wordScore * levelNum;
         if (accuracy == 0) wordScore = 0;
 
-        if (isFrenzyActive()) {
-            wordScore *= 2;
-        }
+        if (isFrenzyActive()) wordScore *= 2;
 
         // Add Score:
         currentScore += wordScore;
