@@ -8,6 +8,7 @@ import javax.swing.JButton;
  * The ButtonPainter class paints buttons with a given JButton and the ImageID of the
  * asset that you want for the button.
  * @see ImageID
+ * @author Anqi Wu
  */
 public class ButtonPainter {
     /**

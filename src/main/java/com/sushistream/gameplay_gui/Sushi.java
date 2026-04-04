@@ -3,6 +3,7 @@ package com.sushistream.gameplay_gui;
 // Import Packages:
 import java.awt.Graphics;
 import java.awt.image.ImageObserver;
+import com.sushistream.Sprite;
 
 /**
  * Represents a sushi with a layered sprite (contains the plate sprite at the bottom and a
@@ -70,35 +71,72 @@ public class Sushi {
         sprite.setVisibilityOfLayer(1, !isEaten);
     }
 
+    /**
+     * Gets the x position for this sushi
+     * @return The x position for this sushi
+     */
     public int getXPosition() {
+        // Return X Position:
         return xPosition;
     }
 
+    /**
+     * Gets the x position for this sushi
+     * @return The x position for this sushi
+     */
     public int getYPosition() {
+        // Return Y Position:
         return yPosition;
     }
 
+    /**
+     * Sets the x position for this sushi. Will only change if >= 0
+     * @param newXPosition The new x position
+     */
     public void setXPosition(int newXPosition) {
+        // If New X Position In Bounds: Set New X Position
         if (newXPosition >= 0) xPosition = newXPosition;
     }
 
+    /**
+     * Sets the y position for this sushi. Will only change if >= 0
+     * @param newYPosition The new y position
+     */
     public void setYPosition(int newYPosition) {
+        // If New Y Position In Bounds: Set New Y Position
         if (newYPosition >= 0) yPosition = newYPosition;
     }
 
+    /**
+     * Sets the position of this sushi to the next slot (max = 6). Will only move forwards
+     * and will not do anything if at last slot position.
+     */
     public void nextSlotPosition() {
+        // If Can Move:
         if (slotPosition != 6) {
+            // Increment Slot Position:
             slotPosition ++;
+            // Set New Position:
             xPosition = SLOT_POSITIONS[slotPosition];
         }
-        else System.out.println("Trying to get out of bounds position");
     }
 
+    /**
+     * Gets the slot position of the sushi (0 to 6).
+     * @return The slot position of the sushi (from 0 to 6)
+     */
     public int getSlotPosition() {
+        // Return Slot Position:
         return slotPosition;
     }
 
+    /**
+     * Draws the sushi (with the plate) with the given graphics and image observor
+     * @param graphics The given graphics
+     * @param observor The given image observor
+     */
     public void draw(Graphics graphics, ImageObserver observor) {
+        // Draw Layered Sprite:
         sprite.draw(graphics, xPosition, yPosition, observor);
     }
 }
