@@ -22,6 +22,10 @@ import javax.swing.SwingConstants;
  */
 public class MainMenuDataPanel extends JPanel {
 
+    /**
+     * Constructs the MainMenuDataPanel, displaying team information and a back button.
+     * @param frame the main application frame used for screen navigation
+     */
     public MainMenuDataPanel(AppFrame frame) {
         setLayout(new BorderLayout(24, 24));
         setBackground(new Color(245, 245, 245));

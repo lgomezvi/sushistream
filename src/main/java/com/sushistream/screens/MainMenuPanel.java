@@ -27,6 +27,10 @@ import javax.swing.SwingConstants;
  */
 public class MainMenuPanel extends JPanel {
 
+    /**
+     * Constructs the MainMenuPanel and wires all navigation buttons to the given frame.
+     * @param frame the main application frame used for screen navigation and font scale control
+     */
     public MainMenuPanel(AppFrame frame) {
         setLayout(new BorderLayout(24, 24));
         setBackground(UIStyle.WHITE_COLOUR);
@@ -122,6 +126,13 @@ public class MainMenuPanel extends JPanel {
         return btn;
     }
 
+    /**
+     * Creates a menu item composed of an icon button and a text label.
+     * @param labelText the text to display below the button
+     * @param iconKey the ImageID of the icon to paint on the button
+     * @param action the action to perform when the button is clicked
+     * @return a JPanel containing the icon button and label
+     */
     private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
         JPanel item = new JPanel();
         item.setOpaque(false);
