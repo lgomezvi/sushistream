@@ -24,17 +24,37 @@ import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
 
 /**
- * Confirmation screen for changing a selected player's password.
+ * Screen for resetting the password of the currently selected player account.
+ *
+ * <p>This panel is intended for administrative use. It lets an admin enter a replacement
+ * password, validates the input, applies the update to the selected player, and persists
+ * changes through the account store.
  * 
  * @author Kathy Dong
  */
 public class ResetPasswordForPlayerPanel extends JPanel {
 
+    /** Main application frame used for screen navigation and data access. */
     private final AppFrame frame;
+
+    /** Dynamic title that includes the selected player's username when available. */
     private final JLabel titleLabel;
+
+    /** Input field used to enter the replacement password. */
     private final JPasswordField passwordField = new JPasswordField();
+
+    /** Status message label for validation, success, and persistence feedback. */
     private final JLabel messageLabel = new JLabel(" ", SwingConstants.CENTER);
 
+    /**
+     * Creates the reset-password panel and initializes all UI controls.
+     *
+     * <p>The constructor wires submit/back actions and configures the Escape key to return to
+     * the player admin controls screen.
+     *
+     * @param frame application frame used for player context, persistence access, and navigation;
+     *              expected to be non-null
+     */
     public ResetPasswordForPlayerPanel(AppFrame frame) {
         this.frame = frame;
         setLayout(new BorderLayout(16, 16));
@@ -124,6 +144,12 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         add(bottomBar, BorderLayout.SOUTH);
     }
 
+    /**
+     * Refreshes the panel state for the currently inspected player.
+     *
+     * <p>This resets the password input and status message, and updates the title to reflect
+     * the selected username when one is available.
+     */
     public void refresh() {
         String username = frame.getInspectedPlayerUsername();
         if (username != null) {
@@ -135,6 +161,14 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         messageLabel.setText(" ");
     }
 
+    /**
+     * Handles password reset submission from the UI.
+     *
+     * <p>Validation includes non-empty password and presence of a selected player. On success,
+     * the player's password is updated and saved to persistent storage.
+     *
+     * @param e action event produced by the submit button
+     */
     private void onResetPassword(ActionEvent e) {
         String pass = new String(passwordField.getPassword()).trim();
         String username = frame.getInspectedPlayerUsername();
