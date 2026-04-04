@@ -1,14 +1,16 @@
 package com.sushistream.screens;
 
 import com.sushistream.AppFrame;
-import com.sushistream.AssetLibrary;
 import com.sushistream.ButtonPainter;
 import com.sushistream.ImageID;
 import com.sushistream.UIStyle;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
-import java.awt.Graphics;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.util.List;
+import com.sushistream.persistence.GlobalHighScoreEntry;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -19,7 +21,11 @@ import javax.swing.SwingConstants;
 
 public class ViewHighScoresPanel extends JPanel {
 
+    private final AppFrame frame;
+    private final JPanel listPanel;
+
     public ViewHighScoresPanel(AppFrame frame) {
+        this.frame = frame;
         setLayout(new BorderLayout(16, 16));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(40, 48, 40, 48));
@@ -31,17 +37,9 @@ public class ViewHighScoresPanel extends JPanel {
         add(title, BorderLayout.NORTH);
 
         // Center scroll area containing the dummy scores
-        JPanel listPanel = new JPanel();
+        listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
         listPanel.setOpaque(false);
-
-        for (int i = 1; i <= 25; i++) {
-            JLabel scoreLabel = new JLabel(i + ". [ username ] [ high score ]");
-            scoreLabel.setFont(UIStyle.BODY_TEXT);
-            scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-            scoreLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
-            listPanel.add(scoreLabel);
-        }
 
         JScrollPane scrollPane = new JScrollPane(listPanel);
         scrollPane.setOpaque(false);
@@ -61,6 +59,40 @@ public class ViewHighScoresPanel extends JPanel {
 
         bottomPanel.add(backBtn);
         add(bottomPanel, BorderLayout.SOUTH);
+
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                refreshLeaderboard();
+            }
+        });
+
+        refreshLeaderboard();
     }
 
+    private void refreshLeaderboard() {
+        listPanel.removeAll();
+
+        List<GlobalHighScoreEntry> scores = frame.getAccountData().getGlobalHighScores();
+        if (scores.isEmpty()) {
+            JLabel emptyLabel = new JLabel("No high scores yet. Play a game to set one!");
+            emptyLabel.setFont(UIStyle.BODY_TEXT);
+            emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            emptyLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+            listPanel.add(emptyLabel);
+        } else {
+            int rank = 1;
+            for (GlobalHighScoreEntry entry : scores) {
+                JLabel scoreLabel = new JLabel(rank + ". " + entry.getUsername() + " - " + entry.getScore());
+                scoreLabel.setFont(UIStyle.BODY_TEXT);
+                scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                scoreLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+                listPanel.add(scoreLabel);
+                rank++;
+            }
+        }
+
+        listPanel.revalidate();
+        listPanel.repaint();
+    }
 }
