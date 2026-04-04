@@ -56,7 +56,7 @@ public class CreateNewAccountPanel extends JPanel {
 
         c.gridx = 0;
         c.gridy = 0;
-        JLabel uLabel = new JLabel("username");
+        JLabel uLabel = new JLabel("Username: ");
         uLabel.setFont(UIStyle.BODY_TEXT);
         form.add(uLabel, c);
 
@@ -69,7 +69,7 @@ public class CreateNewAccountPanel extends JPanel {
 
         c.gridx = 0;
         c.gridy = 1;
-        JLabel pLabel = new JLabel("password");
+        JLabel pLabel = new JLabel("Password: ");
         pLabel.setFont(UIStyle.BODY_TEXT);
         form.add(pLabel, c);
 

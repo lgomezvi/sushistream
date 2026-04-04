@@ -1,12 +1,3 @@
 {
-  "globalHighScores": [
-    {
-      "username": "demo",
-      "score": 6894
-    },
-    {
-      "username": "sarina",
-      "score": 1566
-    }
-  ]
+  "globalHighScores": []
 }
