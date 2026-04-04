@@ -72,6 +72,20 @@ public class AppFrame extends JFrame {
             } else {
                 ButtonPainter.paintButton(muteToggleBtn, ImageID.MUTE_BUTTON_3);
             }
+            
+            int s = 60;
+            if (muteToggleBtn.getIcon() instanceof javax.swing.ImageIcon) {
+                java.awt.Image img = ((javax.swing.ImageIcon) muteToggleBtn.getIcon()).getImage();
+                muteToggleBtn.setIcon(new javax.swing.ImageIcon(img.getScaledInstance(s, s, java.awt.Image.SCALE_SMOOTH)));
+            }
+            if (muteToggleBtn.getRolloverIcon() instanceof javax.swing.ImageIcon) {
+                java.awt.Image img = ((javax.swing.ImageIcon) muteToggleBtn.getRolloverIcon()).getImage();
+                muteToggleBtn.setRolloverIcon(new javax.swing.ImageIcon(img.getScaledInstance(s, s, java.awt.Image.SCALE_SMOOTH)));
+            }
+            if (muteToggleBtn.getPressedIcon() instanceof javax.swing.ImageIcon) {
+                java.awt.Image img = ((javax.swing.ImageIcon) muteToggleBtn.getPressedIcon()).getImage();
+                muteToggleBtn.setPressedIcon(new javax.swing.ImageIcon(img.getScaledInstance(s, s, java.awt.Image.SCALE_SMOOTH)));
+            }
         };
         
         muteToggleBtn.addActionListener(e -> {
@@ -86,7 +100,7 @@ public class AppFrame extends JFrame {
         updateMuteIcon.run();
         
         JLayeredPane layeredPane = getLayeredPane();
-        muteToggleBtn.setBounds(960, 20, 100, 100);
+        muteToggleBtn.setBounds(1000, 20, 60, 60);
         layeredPane.add(muteToggleBtn, JLayeredPane.PALETTE_LAYER);
 
 

@@ -6,7 +6,7 @@
       "musicEnabled": true,
       "sfxEnabled": true,
       "highScore": 1200,
-      "coins": 300,
+      "coins": 360,
       "easyUnlocked": true,
       "mediumUnlocked": true,
       "hardUnlocked": true,
@@ -46,6 +46,18 @@
         "TOP_HAT_2"
       ],
       "equippedAccessory": "TOP_HAT_2"
+    },
+    {
+      "username": "jasmine",
+      "password": "mwah",
+      "musicEnabled": true,
+      "sfxEnabled": true,
+      "highScore": 0,
+      "coins": 5000,
+      "easyUnlocked": true,
+      "mediumUnlocked": false,
+      "hardUnlocked": false,
+      "ownedAccessories": []
     }
   ],
   "admins": [

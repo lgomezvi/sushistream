@@ -90,70 +90,85 @@ public class PlayerManagementPanel extends JPanel {
         gridPanel.removeAll();
 
         // 1. Create New Account Feature
-        JPanel createAccountItem = createPlayerBox("+", "<html><center>Create New<br>Account</center></html>", true);
-        createAccountItem.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                frame.showScreen("createNewAccount");
-            }
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                createAccountItem.setCursor(new Cursor(Cursor.HAND_CURSOR));
-            }
-        });
-        gridPanel.add(createAccountItem);
+        gridPanel.add(createPlayerBox("<html><center>Create New<br>Account</center></html>", null, e -> {
+            frame.showScreen("createNewAccount");
+        }));
 
         // 2. Dynamically pull actual players from accounts
         List<String> usernames = new ArrayList<>(frame.getAccountData().getPlayers().keySet());
         Collections.sort(usernames); // Optional, sorts them alphabetically!
 
+        ImageID[] icons = {ImageID.EASY_BUTTON_3, ImageID.MEDIUM_BUTTON_3, ImageID.HARD_BUTTON_3};
+        boolean anyChanged = false;
+
         for (String username : usernames) {
-            JPanel playerItem = createPlayerBox("", username, false);
-            playerItem.addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-                    frame.setInspectedPlayerUsername(username);
-                    frame.showScreen("playerAdminControls");
-                }
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    playerItem.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                }
-            });
-            gridPanel.add(playerItem);
+            com.sushistream.accounts.Player player = frame.getAccountData().getPlayers().get(username);
+            if (player.getAvatarIcon() == null) {
+                int randomIndex = (int)(Math.random() * icons.length);
+                player.setAvatarIcon(icons[randomIndex]);
+                anyChanged = true;
+            }
+
+            ImageID icon = player.getAvatarIcon();
+            gridPanel.add(createPlayerBox(username, icon, e -> {
+                frame.setInspectedPlayerUsername(username);
+                frame.showScreen("playerAdminControls");
+            }));
+        }
+
+        if (anyChanged) {
+            try {
+                frame.getAccountStore().save(frame.getAccountData());
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
         }
 
         gridPanel.revalidate();
         gridPanel.repaint();
     }
 
-    private JPanel createPlayerBox(String boxText, String labelText, boolean isPlus) {
+    private JPanel createPlayerBox(String labelText, ImageID icon, java.awt.event.ActionListener action) {
         JPanel item = new JPanel();
         item.setOpaque(false);
         item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
 
-        // The gray box
-        JPanel box = new JPanel(new BorderLayout());
-        box.setBackground(new Color(217, 217, 217)); // Wireframe gray
-        box.setPreferredSize(new Dimension(140, 140));
-        box.setMaximumSize(new Dimension(140, 140));
-        
-        if (isPlus) {
-            JLabel plusLabel = new JLabel(boxText, SwingConstants.CENTER);
+        javax.swing.JComponent topPiece;
+        if (icon == null) {
+            JPanel box = new JPanel(new BorderLayout());
+            box.setBackground(new Color(217, 217, 217)); // Wireframe gray
+            box.setPreferredSize(new Dimension(140, 140));
+            box.setMaximumSize(new Dimension(140, 140));
+            
+            JLabel plusLabel = new JLabel("+", SwingConstants.CENTER);
             plusLabel.setFont(new Font("SansSerif", Font.PLAIN, 64));
             plusLabel.setForeground(Color.BLACK);
             box.add(plusLabel, BorderLayout.CENTER);
+            
+            box.addMouseListener(new MouseAdapter() {
+                @Override public void mouseClicked(MouseEvent e) { action.actionPerformed(null); }
+                @Override public void mouseEntered(MouseEvent e) { box.setCursor(new Cursor(Cursor.HAND_CURSOR)); }
+            });
+            topPiece = box;
+        } else {
+            JButton button = new JButton();
+            button.setContentAreaFilled(false);
+            button.setBorderPainted(false);
+            ButtonPainter.paintButton(button, icon);
+            button.addActionListener(action);
+            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            topPiece = button;
         }
+
+        topPiece.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // Label below
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
         label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        box.setAlignmentX(Component.CENTER_ALIGNMENT);
         
-        item.add(box);
+        item.add(topPiece);
         item.add(Box.createRigidArea(new Dimension(0, 16)));
         item.add(label);
         

@@ -38,17 +38,17 @@ public class ItemShopPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(16, 48, 16, 48));
 
         // Header
-        JPanel header = new JPanel(new BorderLayout());
+        JPanel header = new JPanel(new BorderLayout(0, 8));
         header.setOpaque(false);
         JLabel title = new JLabel("Item Shop", SwingConstants.LEFT);
         title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
-        header.add(title, BorderLayout.WEST);
+        header.add(title, BorderLayout.NORTH);
 
-        coinsLabel = new JLabel("Coins: 0", SwingConstants.RIGHT);
+        coinsLabel = new JLabel("Coins: 0", SwingConstants.LEFT);
         coinsLabel.setFont(UIStyle.HEADING_ONE);
         coinsLabel.setForeground(UIStyle.ACCENT2_COLOUR);
-        header.add(coinsLabel, BorderLayout.EAST);
+        header.add(coinsLabel, BorderLayout.CENTER);
         add(header, BorderLayout.NORTH);
 
         // Items Grid
