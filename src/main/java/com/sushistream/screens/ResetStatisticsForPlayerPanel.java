@@ -39,12 +39,10 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
         centerPanel.add(Box.createRigidArea(new Dimension(0, 32)));
 
         JButton yesBtn = new JButton();
-        yesBtn.setPreferredSize(new Dimension(80, 80));
-        yesBtn.setMaximumSize(new Dimension(80, 80));
-        yesBtn.setBackground(new Color(217, 217, 217)); // Gray box as seen in image
-        yesBtn.setOpaque(true);
+        yesBtn.setContentAreaFilled(false);
         yesBtn.setBorderPainted(false);
         yesBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        ButtonPainter.paintButton(yesBtn, ImageID.RETRY_BUTTON_3);
         yesBtn.addActionListener(e -> onResetStats());
         centerPanel.add(yesBtn);
 
