@@ -212,6 +212,9 @@ public class Player extends Account {
     }
 
     public int getHighestLevelUnlocked() {
+        if (hardUnlocked) highestLevelUnlocked = Math.max(highestLevelUnlocked, 3);
+        else if (mediumUnlocked) highestLevelUnlocked = Math.max(highestLevelUnlocked, 2);
+        else if (easyUnlocked) highestLevelUnlocked = Math.max(highestLevelUnlocked, 1);
         return highestLevelUnlocked;
     }
 

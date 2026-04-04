@@ -54,13 +54,31 @@ public final class AccountStore {
         if (root == null) {
             return data;
         }
+        if (root.admins != null) {
+            for (AdminRow row : root.admins) {
+                if (row == null || row.username == null || row.username.isBlank()) {
+                    continue;
+                }
+                String pass = row.password != null ? row.password : "";
+                Admin admin = new Admin(row.username, pass);
+                data.getAdmins().put(row.username, admin);
+                data.getPlayers().put(row.username, admin);
+            }
+        }
+
         if (root.players != null) {
             for (PlayerRow row : root.players) {
                 if (row == null || row.username == null || row.username.isBlank()) {
                     continue;
                 }
                 String pass = row.password != null ? row.password : "";
-                Player player = new Player(row.username, pass);
+                Player player = data.getPlayers().get(row.username);
+                if (player == null) {
+                    player = new Player(row.username, pass);
+                    data.getPlayers().put(row.username, player);
+                } else {
+                    player.updatePassword(pass);
+                }
                 boolean music = row.musicEnabled != null ? row.musicEnabled : true;
                 boolean sfx = row.sfxEnabled != null ? row.sfxEnabled : true;
                 player.applyAudioSettings(music, sfx);
@@ -99,17 +117,6 @@ public final class AccountStore {
                         player.setEquippedAccessory(com.sushistream.ImageID.valueOf(row.equippedAccessory));
                     } catch (Exception ignored) {}
                 }
-                data.getPlayers().put(row.username, player);
-            }
-        }
-        if (root.admins != null) {
-            for (AdminRow row : root.admins) {
-                if (row == null || row.username == null || row.username.isBlank()) {
-                    continue;
-                }
-                String pass = row.password != null ? row.password : "";
-                Admin admin = new Admin(row.username, pass);
-                data.getAdmins().put(row.username, admin);
             }
         }
         
