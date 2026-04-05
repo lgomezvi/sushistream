@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class WordStateTest {
 
     @Test
-    public void testConstructor() {
+    public void testConstructorAndGetWord() {
         WordState wordState = new WordState("sushi");
         assertEquals("sushi", wordState.getWord());
         assertEquals(LetterState.UNATTEMPTED, wordState.getLetterState(0));
