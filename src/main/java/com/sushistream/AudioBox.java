@@ -26,9 +26,10 @@ public class AudioBox {
         // Set Current Clip:
         currentClip = AssetLibrary.getSound(audioID);
 
-        // Set Volume
+        // Set Volume:
         FloatControl gainControl = (FloatControl) currentClip.getControl(FloatControl.Type.MASTER_GAIN);
-        gainControl.setValue(-40);
+        if (audioID != SoundID.BACKGROUND) gainControl.setValue(-30);
+        else gainControl.setValue(-15);
     }
 
     /**

@@ -12,8 +12,9 @@ import java.util.*;
  * typed so far, determine if the game is over and end the session. In addition, this class
  * contains getters to get the level of the session, session stats, current score, food waste 
  * strikes, current WPM, current word, word at a certain index, word state of the current 
- * word, current word index, the amount of time left for the current word, whether power ups 
- * were earned or used for this word, and whether the sushi frenzy power up is active or not. 
+ * word, current word index, current letter, current letter index, the amount of time left 
+ * for the current word, whether power ups were earned or used for this word, and whether the 
+ * sushi frenzy power up is active or not. 
  * @see Level
  * @see SessionStats
  * @see WordState
@@ -143,10 +144,6 @@ public class GameSession {
      */
     public String getCurrentWord() {
         return wordState.getWord();
-        // Check if Index in In Bounds:
-        //if (currentWord >= words.size()) return null;
-        // Return Current Word:
-        //return words.get(currentWord);
     }
 
     /**
@@ -177,6 +174,39 @@ public class GameSession {
     public int getCurrentWordIndex() {
         // Return Index of Current Word:
         return currentWord;
+    }
+
+    /**
+     * Gets the current letter of the current word
+     * @return The current word. Returns null if no current word or letter
+     */
+    public Character getCurrentLetter() {
+        // Check if Index in In Bounds:
+        if (getCurrentWord() != null && currentLetter >= getCurrentWord().length()) return null;
+        // Return Current Word:
+        return getCurrentWord().charAt(currentLetter);
+    }
+
+    /**
+     * Gets the index of the current letter
+     * @return The index of the current letter
+     */
+    public int getCurrentLetterIndex() {
+        // Return Index of Current Letter:
+        return currentLetter;
+    }
+
+    /**
+     * Gets the letter of the current word by the given index. Will not
+     * work if the index is out of bounds of the word.
+     * @param index The given index
+     * @return The letter at the given index
+     */
+    public Character getLetter(int index) {
+        // If In Bounds: Get Letter
+        if (index >= 0 && index < getCurrentWord().length()) return getCurrentWord().charAt(index);
+        // Otherwise: Return Null
+        else return null;
     }
 
     /**

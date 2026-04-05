@@ -1,24 +1,30 @@
 package com.sushistream.gameplay_logic;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SessionStatsTest {
+    SessionStats stats;
+
+    @BeforeEach
+    public void setUp() {
+        stats = new SessionStats();
+    }
 
     @Test
     public void testInitialValues() {
-        SessionStats stats = new SessionStats();
         assertEquals(0, stats.getWordsTyped());
         assertEquals(0, stats.getLettersTotal());
         assertEquals(0, stats.getErrorCount());
         assertEquals(0.0, stats.getCurrentWPM(), 0.001);
         assertEquals(0.0, stats.getPeakWPM(), 0.001);
+        assertEquals(0, stats.getTimePlayed());
         assertEquals(0.0, stats.getAccuracy(), 0.001);
+        assertFalse(stats.getIsLevelCleared());
     }
 
     @Test
     public void testUpdateWordStats() {
-        SessionStats stats = new SessionStats();
         stats.updateWordStats(2, 10);
         assertEquals(10, stats.getLettersTotal());
         assertEquals(2, stats.getErrorCount());
@@ -30,7 +36,6 @@ public class SessionStatsTest {
 
     @Test
     public void testAddWordCount() {
-        SessionStats stats = new SessionStats();
         stats.addWordCount();
         stats.addWordCount();
         assertEquals(2, stats.getWordsTyped());
@@ -38,7 +43,6 @@ public class SessionStatsTest {
 
     @Test
     public void testSetWPM() {
-        SessionStats stats = new SessionStats();
         stats.setWPM(50);
         assertEquals(50, stats.getCurrentWPM());
         assertEquals(50, stats.getPeakWPM());
@@ -54,7 +58,6 @@ public class SessionStatsTest {
 
     @Test
     public void testAccuracyCalculation() {
-        SessionStats stats = new SessionStats();
         // 0 / 0 cases
         assertEquals(0.0, stats.getAccuracy(), 0.001);
         
@@ -63,8 +66,13 @@ public class SessionStatsTest {
     }
 
     @Test
+    public void testSetTimePlayed() {
+        stats.setTimePlayed(160000);
+        assertEquals(160000, stats.getTimePlayed());
+    }
+
+    @Test
     public void testSetLevelCleared() {
-        SessionStats stats = new SessionStats();
         assertFalse(stats.getIsLevelCleared());
         stats.setLevelCleared(true);
         assertTrue(stats.getIsLevelCleared());
