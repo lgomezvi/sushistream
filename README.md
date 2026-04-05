@@ -2,127 +2,182 @@
 
 SushiStream is a sushi-themed typing game designed to make typing practice engaging and fun.
 
-## 1. Project Summary
+## 1. What The Software Does
 
-Type words correctly to eat sushi off of the conveyor belt. Missed words (words that are typed wrong or not typed in time) increase food waste, and the game ends when food waste reaches the limit. A level is completed after the user finishes typing all words. Players earn points and coins, unlock levels, track typing statistics, and compete on a global leaderboard.
+Gameplay summary:
+- Type displayed words correctly before the timer runs out.
+- Incorrect or missed words increase food waste.
+- The run ends when food waste reaches its limit, or when all words are completed.
+- Players earn score and coins, and progression is saved to disk.
 
-### Core features
-
-- Three difficulty levels (Easy, Medium, Hard)
-- Real-time typing feedback
-- Personal high score and global high score leaderboard (top 25)
+Core features:
+- Three difficulty levels: Easy, Medium, Hard
+- Real-time typing feedback in a desktop GUI
 - Persistent player accounts and progression
-- Detailed typing statistics
-- Admin controls for player management and score/stat resets
-- Accessory shop and cosmetic customization
+- Personal stats and high score tracking
+- Global leaderboard (top 25)
+- Item shop and cosmetic accessories
+- Admin/parental controls for account and data management
 
-## 2. Requirements (Libraries and Tools)
+## 2. Tech Stack And Requirements
 
-The following are required to build and run SushiStream.
+This project is a Java Desktop Application built with Java Swing.
 
+Required tools/libraries:
 - Java Development Kit (JDK) 23 or newer
-- Gson 2.10.1 (included in repository at lib/gson-2.10.1.jar)
-- JUnit Jupiter 5.10.1 (declared in pom.xml)
-- junit-platform-console-standalone 1.10.1 (included in repository at lib/junit-platform-console-standalone-1.10.1.jar)
+- Apache Maven 3.9+ (build tool)
+- Gson 2.10.1 (runtime dependency, declared in pom.xml)
+- JUnit Jupiter 5.10.1 (test dependency, declared in pom.xml)
 
-## 3. Windows Setup Guide
+Repository files relevant to build:
+- pom.xml (Maven project file)
+- src/main/java (application source)
+- src/main/resources (assets/resources)
+- src/test/java (unit tests)
 
-### 3.1 Install JDK
+## 3. Windows 11 Setup (Step-by-Step)
 
-1. Install JDK 23+.
-2. Confirm installation:
+### 3.1 Install Java 23+
+
+1. Install JDK 23+ from your preferred distribution (Oracle, Temurin, etc.).
+2. Verify installation in PowerShell:
 
 ```powershell
 java -version
 javac -version
 ```
 
-## 4. Build From Source Code
+Expected: version output should be 23 or newer.
+
+### 3.2 Install Maven
+
+Option A (recommended): install via winget
 
 ```powershell
-New-Item -ItemType Directory -Force -Path target/classes | Out-Null
-$sources = Get-ChildItem -Path src/main/java -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-javac -cp "lib/gson-2.10.1.jar" -d target/classes $sources
+winget install Apache.Maven
 ```
 
-## 5. Run the Software
+Option B: manual install
 
-### 5.1 Run compiled classes (already built executable form)
+1. Download Maven binary zip from https://maven.apache.org/download.cgi
+2. Extract to a folder such as C:\tools\apache-maven-3.9.x
+3. Add Maven bin folder to PATH (System Environment Variables)
+4. Open a new PowerShell and verify:
 
 ```powershell
-java -cp "lib/gson-2.10.1.jar;target/classes;src/main/resources" com.sushistream.Main
+mvn -version
 ```
 
-## 6. Login Credentials and Access
+Expected: Maven 3.9+ and Java 23+ should be shown.
 
-### 6.1 Player login
+## 4. Build From Source (Maven)
 
-Use Main Menu -> Login. 
+From project root, run:
 
-Current player credentials:
+```powershell
+mvn clean package
+```
+
+What this does:
+- Compiles main source code
+- Compiles and runs unit tests
+- Produces build artifacts in target/
+
+If you want to build without running tests:
+
+```powershell
+mvn clean package -DskipTests
+```
+
+## 5. Run The Already Built Software
+
+After building, run from project root:
+
+```powershell
+java -cp "target/classes;src/main/resources;lib/gson-2.10.1.jar" com.sushistream.Main
+```
+
+Notes:
+- This launches the compiled desktop app from target/classes.
+- src/main/resources is included so game assets are available at runtime.
+- Gson jar is included on classpath for persistence features.
+
+Optional: run via Maven (build + run workflow)
+
+```powershell
+mvn -DskipTests compile
+java -cp "target/classes;src/main/resources;lib/gson-2.10.1.jar" com.sushistream.Main
+```
+
+## 6. Unit Tests
+
+Run all JUnit tests:
+
+```powershell
+mvn test
+```
+
+## 7. Accounts, Credentials, And Access
+
+### 7.1 Player Login
+
+Path in app:
+1. Main Menu -> Login
+
+Default player credentials:
 - demo / demo123
 
-### 9.2 Admin / parental controls access
+### 7.2 Admin And Parental Controls
 
-Parental/admin controls are provided through the Admin Controls flow:
-
+Path in app:
 1. Main Menu -> Admin Controls
-2. Log in with admin credentials
-3. Use Admin features (player management, player stats view, player password reset, player typing-stat reset, reset overall high scores)
+2. Log in as admin
+3. Use admin features
 
-Current admin credential:
+Default admin credentials:
 - admin / admin123
 
-Parental controls are integrated into the main SushiStream app via Admin Controls (not a separate executable), so no extra install/build steps are required beyond the standard project build.
+Parental controls status:
+- Integrated into the main SushiStream application.
+- Not a separate executable or separate install.
 
-## 10. User Guide
+Admin/parental features include:
+- Player management
+- View player typing statistics
+- Reset selected player password
+- Reset selected player statistics
+- Reset overall high scores
 
-### 10.1 Basic play
+## 8. User Guide
 
-1. Launch the app.
+### 8.1 Basic Gameplay
+
+1. Launch the application.
 2. Log in as a player.
-3. Start New Game (runs Easy) or choose a level.
-4. Each word not typed before the time runs out or typed incorrectly will lead to a food waste strike.
-5a. The level ends unsuccessfully when the food waste strikes reaches its limit. 
-5b. The level is completed when all words are completed, unlocking the next level.
+3. Start New Game (Easy) or choose level manually.
+4. Type each word before time expires.
+5. Incorrect or missed words add food-waste strikes.
+6. Game ends when food waste reaches limit, or level completes when all words are finished.
 
-### 10.2 Controls
+### 8.2 Controls
 
-- Keyboard letters: type words
-- Enter: submit current word or click confirmation button
+- Keyboard letters: type the word
+- Enter: submit current word
 - Backspace: delete typed character
-- Escape: return to previous screen
-- Mouse: menu navigation and button selection
+- Escape: return/back in menus or exit gameplay flow
+- Mouse: click UI buttons and menus
 
-### 10.3 Player features
+### 8.3 Player Features
 
-- View personal typing statistics
-- View personal high score
-- Spend coins in the item shop
+- View typing statistics
+- Track personal high score
+- Earn and spend coins in item shop
 - Equip cosmetic accessories
 
-### 10.4 Global high scores
+### 8.4 Global Leaderboard
 
-- Main Menu -> High Scores
-- Displays sorted top 25 scores
+Path in app:
+1. Main Menu -> High Scores
 
-### 10.5 Admin features
-
-- Player Management
-- View any player's typing statistics
-- Reset a selected player's typing statistics
-- Reset selected player's password
-- Reset overall high score table
-
-## 11. Additional Notes for TA/Marker
-
-- This project uses Java Swing for GUI and Gson for JSON persistence.
-- Source root: src/main/java
-- Test root: src/test/java
-- Main class: com.sushistream.Main
-
-## 12. Architecture
-
-- Java Swing: UI
-- Gson: serialization/deserialization of account and leaderboard data
-- JUnit 5: unit testing
+Behavior:
+- Displays top 25 global high scores sorted descending.

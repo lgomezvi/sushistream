@@ -5,10 +5,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameSessionTest {
 
-    private Level testLevel;
+    private static Level testLevel;
 
     @BeforeAll
-    public void setup() {
+    public static void setup() {
         LevelLibrary.loadAll();
         testLevel = LevelLibrary.getLevel(LevelID.EASY);
     }
