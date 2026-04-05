@@ -110,7 +110,7 @@ public class HowToPlayScreenPanel extends JPanel {
         addHeader("Health", UIStyle.getHeadingOne());
         addBody("Time is ticking. If a plate runs out of time before you type the full word, you will get a food waste strike.");
         addBody("Watch your errors. Pressing Enter while your word still has red, incorrect letters will also cause you to get a food waste strike for that plate.");
-        addBody("Food Waste Strikes. If you collect five strikes, the level ends!");
+        addBody("Food Waste Strikes. If you run out of strikes, the level ends!");
 
         // Maximizing Your Score
         addHeader("Maximizing Your Score", UIStyle.getHeadingOne());

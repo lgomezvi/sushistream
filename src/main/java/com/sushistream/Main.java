@@ -9,6 +9,11 @@ import com.sushistream.gameplay_logic.LevelLibrary;
  */
 public class Main {
 
+    /**
+     * Boots the application by loading runtime assets and opening the primary window.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         // Load All Assets into Library: Images and Sound
         AssetLibrary.loadAll();
