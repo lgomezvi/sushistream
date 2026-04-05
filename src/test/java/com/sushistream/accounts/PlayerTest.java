@@ -1,8 +1,6 @@
 package com.sushistream.accounts;
 
 import com.sushistream.ImageID;
-import com.sushistream.gameplay_logic.SessionStats;
-import com.sushistream.gameplay_logic.LevelID;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
