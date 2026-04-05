@@ -26,13 +26,20 @@ public class PlayerScreenPanel extends JPanel {
     private final AppFrame frame;
     private final JLabel welcomeLabel;
 
+    /**
+     * Creates the player home screen and wires navigation to gameplay and profile actions.
+     *
+     * @param frame root application frame used for session state and screen routing
+     */
     public PlayerScreenPanel(AppFrame frame){
         this.frame = frame;
 
+        // Configure top-level panel layout and spacing.
         setLayout(new BorderLayout(24, 24));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
+        // Build and initialize the dynamic welcome heading.
         welcomeLabel = new JLabel("Welcome,<br>[username]", SwingConstants.CENTER);
         welcomeLabel.setFont(UIStyle.TITLE);
         welcomeLabel.setForeground(UIStyle.BLACK_COLOUR);
@@ -40,9 +47,11 @@ public class PlayerScreenPanel extends JPanel {
         refreshWelcomeText();
         add(welcomeLabel, BorderLayout.NORTH);
 
+        // Build the central action row with five player options.
         JPanel buttonsRow = new JPanel(new GridLayout(1, 5, 28, 0));
         buttonsRow.setOpaque(false);
 
+        // Add all player actions (new game, level select, stats, shop, logout).
         buttonsRow.add(createMenuItem(
                 "New<br>Game",
                 ImageID.BEAR_BUTTON_3,
@@ -66,6 +75,7 @@ public class PlayerScreenPanel extends JPanel {
                 "Logout",
                 ImageID.DOOR_BUTTON_3,
                 e -> {
+                    // Clear active player session before returning to main menu.
                     frame.setCurrentPlayerUsername(null);
                     frame.showScreen("mainMenu");
                 }));
@@ -73,19 +83,37 @@ public class PlayerScreenPanel extends JPanel {
         add(buttonsRow, BorderLayout.CENTER);
     }
 
+    /**
+     * Refreshes the welcome header using the currently logged-in username.
+     */
     public void refreshWelcomeText() {
+        // Pull current username from session state.
         String username = frame.getCurrentPlayerUsername();
+
+        // Show placeholder text when no user is logged in.
         if (username == null || username.isBlank()) {
             username = "[username]";
         }
+
+        // Render welcome text with centered, multiline HTML formatting.
         welcomeLabel.setText("<html><div style='text-align: center;'>Welcome,<br>" + username + "</div></html>");
     }
 
+    /**
+     * Creates one icon-based menu option with a centered, potentially multi-line label.
+     *
+     * @param labelText html-capable text shown below the icon
+     * @param iconKey image id used for button rendering
+     * @param action click handler for the menu option
+     * @return assembled menu item panel
+     */
     private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
+        // Create transparent vertical wrapper for icon button and label.
         JPanel item = new JPanel();
         item.setOpaque(false);
         item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
 
+        // Build the icon-style button and connect its click action.
         JButton button = new JButton();
         button.setOpaque(false);
         button.setContentAreaFilled(false);
@@ -94,6 +122,7 @@ public class PlayerScreenPanel extends JPanel {
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
         button.addActionListener(action);
 
+        // Build centered HTML label under the icon.
         JLabel label = new JLabel("<html><div style='text-align: center;'>" + labelText + "</div></html>", SwingConstants.CENTER);
         label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
@@ -101,6 +130,7 @@ public class PlayerScreenPanel extends JPanel {
         label.setPreferredSize(new Dimension(140, 52));
         label.setMaximumSize(new Dimension(140, 52));
 
+        // Assemble and return the completed menu item.
         item.add(button);
         item.add(Box.createRigidArea(new Dimension(0, 12)));
         item.add(label);

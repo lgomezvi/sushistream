@@ -29,8 +29,16 @@ public class ViewHighScoresPanel extends JPanel {
     private final AppFrame frame;
     private final JPanel listPanel;
 
+    /**
+     * Creates the leaderboard screen and refreshes entries whenever the panel is shown.
+     *
+     * @param frame root application frame used for navigation and data lookup
+     */
     public ViewHighScoresPanel(AppFrame frame) {
+        // Store frame reference for navigation and leaderboard data access.
         this.frame = frame;
+
+        // Configure panel shell styling.
         setLayout(new BorderLayout(16, 16));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(40, 48, 40, 48));
@@ -41,11 +49,12 @@ public class ViewHighScoresPanel extends JPanel {
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
-        // Center scroll area containing the dummy scores
+        // Build scrollable list container for leaderboard entries.
         listPanel = new JPanel();
         listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
         listPanel.setOpaque(false);
 
+        // Create scroll wrapper and style it to blend with panel background.
         JScrollPane scrollPane = new JScrollPane(listPanel);
         scrollPane.setOpaque(false);
         scrollPane.getViewport().setOpaque(false);
@@ -54,7 +63,7 @@ public class ViewHighScoresPanel extends JPanel {
         // Add scrollPane to center
         add(scrollPane, BorderLayout.CENTER);
 
-        // Bottom - Back button
+        // Build bottom area with back navigation button.
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         bottomPanel.setOpaque(false);
 
@@ -62,6 +71,7 @@ public class ViewHighScoresPanel extends JPanel {
         ButtonPainter.paintButton(backBtn, ImageID.BACK_BUTTON_3);
         backBtn.addActionListener(e -> frame.showScreen("mainMenu"));
 
+        // Register Escape shortcut for quick return to main menu.
         getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(javax.swing.KeyStroke.getKeyStroke("ESCAPE"), "goBack");
         getActionMap().put("goBack", new javax.swing.AbstractAction() {
             @Override
@@ -73,27 +83,37 @@ public class ViewHighScoresPanel extends JPanel {
         bottomPanel.add(backBtn);
         add(bottomPanel, BorderLayout.SOUTH);
 
+        // Refresh list whenever the panel becomes visible.
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
+                // Refresh from persisted data so newly earned scores appear immediately.
                 refreshLeaderboard();
             }
         });
 
+        // Populate list on initial construction.
         refreshLeaderboard();
     }
 
+    /**
+     * Rebuilds the leaderboard list using current global high-score entries.
+     */
     private void refreshLeaderboard() {
+        // Clear existing row components before rebuilding the list.
         listPanel.removeAll();
 
+        // Pull latest global leaderboard entries from account data.
         List<GlobalHighScoreEntry> scores = frame.getAccountData().getGlobalHighScores();
         if (scores.isEmpty()) {
+            // Show empty-state message when no scores are available.
             JLabel emptyLabel = new JLabel("No high scores yet. Play a game to set one!");
             emptyLabel.setFont(UIStyle.BODY_TEXT);
             emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             emptyLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
             listPanel.add(emptyLabel);
         } else {
+            // Render one row per score with incremental rank labels.
             int rank = 1;
             for (GlobalHighScoreEntry entry : scores) {
                 JLabel scoreLabel = new JLabel(rank + ". " + entry.getUsername() + " - " + entry.getScore());
@@ -105,6 +125,7 @@ public class ViewHighScoresPanel extends JPanel {
             }
         }
 
+        // Request layout and repaint after replacing list contents.
         listPanel.revalidate();
         listPanel.repaint();
     }
