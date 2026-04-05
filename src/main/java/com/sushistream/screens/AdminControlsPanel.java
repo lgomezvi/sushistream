@@ -35,7 +35,7 @@ public class AdminControlsPanel extends JPanel {
 
         // Screen title displayed at the top:
         JLabel title = new JLabel("Admin Controls", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -84,7 +84,7 @@ public class AdminControlsPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.getBodyText());
+        label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setPreferredSize(new Dimension(140, 52));

@@ -60,7 +60,7 @@ public class PlayerManagementPanel extends JPanel {
 
         // Title
         JLabel title = new JLabel("Player Management", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -231,7 +231,7 @@ public class PlayerManagementPanel extends JPanel {
 
         // Username / label displayed below the tile image
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.getBodyText());
+        label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
 

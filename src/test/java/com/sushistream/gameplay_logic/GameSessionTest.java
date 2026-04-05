@@ -118,8 +118,6 @@ public class GameSessionTest {
     @Test
     public void testCalculations() {
         String word = session.getCurrentWord();
-        int size = word.length();
-
         session.validateLetter(word.charAt(0));
         
         for(int i = 0; i < word.length() - 1; i++) {

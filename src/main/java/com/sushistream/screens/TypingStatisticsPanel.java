@@ -59,7 +59,7 @@ public class TypingStatisticsPanel extends JPanel {
         // Title
         JLabel title = new JLabel("<html><div style='text-align: center;'>Your Typing<br>Statistics</div></html>",
                 SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -167,7 +167,7 @@ public class TypingStatisticsPanel extends JPanel {
      */
     private JLabel createNameLabel(String text) {
         JLabel label = new JLabel(text + ":");
-        label.setFont(UIStyle.getHeadingTwo());
+        label.setFont(UIStyle.HEADING_TWO);
         label.setForeground(UIStyle.BLACK_COLOUR);
         return label;
     }
@@ -181,7 +181,7 @@ public class TypingStatisticsPanel extends JPanel {
      */
     private JLabel createValueLabel() {
         JLabel label = new JLabel("-");
-        label.setFont(UIStyle.getBodyText());
+        label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(Color.BLACK);
         return label;
     }

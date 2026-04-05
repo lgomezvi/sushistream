@@ -405,7 +405,7 @@ public class GameController implements ActionListener{
         // Create Save Message:
         JLabel saveMessage = new JLabel("Your progress has been saved!", SwingConstants.CENTER);
         // Style Save Message:
-        saveMessage.setFont(UIStyle.getBodyText());
+        saveMessage.setFont(UIStyle.BODY_TEXT);
 
         // Create Save Window:
         JOptionPane.showConfirmDialog(frame, saveMessage, "Progress Saved", JOptionPane.PLAIN_MESSAGE);

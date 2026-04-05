@@ -28,7 +28,6 @@ import javax.swing.SwingConstants;
  */
 public class ResultsScreenPanel extends JPanel {
 
-    private final AppFrame frame;
     private final JLabel title;
     private final JLabel scoreLabel;
     private final JLabel highScoreLabel;
@@ -49,7 +48,6 @@ public class ResultsScreenPanel extends JPanel {
      * @param frame The main application frame used for navigation and session data access.
      */
     public ResultsScreenPanel(AppFrame frame) {
-        this.frame = frame;
         setLayout(new BorderLayout(24, 24));
         setBackground(new Color(245, 245, 245));
         setBorder(BorderFactory.createEmptyBorder(64, 64, 64, 64));
@@ -220,7 +218,7 @@ public class ResultsScreenPanel extends JPanel {
      */
     private JLabel createStatLine(String text) {
         JLabel label = new JLabel(text, SwingConstants.CENTER);
-        label.setFont(UIStyle.getBodyText());
+        label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         return label;
@@ -245,7 +243,7 @@ public class ResultsScreenPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.getHeadingTwo());
+        label.setFont(UIStyle.HEADING_TWO);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
 

@@ -51,7 +51,7 @@ public class AdminLoginPanel extends JPanel {
 
         // Add the screen title at the top.
         JLabel title = new JLabel("Admin Login", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -74,12 +74,12 @@ public class AdminLoginPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         JLabel uLabel = new JLabel("Username:");
-        uLabel.setFont(UIStyle.getBodyText());
+        uLabel.setFont(UIStyle.BODY_TEXT);
         form.add(uLabel, c);
 
         // Username row input field.
         c.gridx = 1;
-        usernameField.setFont(UIStyle.getBodyText());
+        usernameField.setFont(UIStyle.BODY_TEXT);
         usernameField.setPreferredSize(new Dimension(400, 48));
         usernameField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         usernameField.setBackground(new Color(224, 224, 224));
@@ -89,12 +89,12 @@ public class AdminLoginPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 1;
         JLabel pLabel = new JLabel("Password:");
-        pLabel.setFont(UIStyle.getBodyText());
+        pLabel.setFont(UIStyle.BODY_TEXT);
         form.add(pLabel, c);
 
         // Password row input field.
         c.gridx = 1;
-        passwordField.setFont(UIStyle.getBodyText());
+        passwordField.setFont(UIStyle.BODY_TEXT);
         passwordField.setPreferredSize(new Dimension(400, 48));
         passwordField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         passwordField.setBackground(new Color(224, 224, 224));
@@ -110,7 +110,7 @@ public class AdminLoginPanel extends JPanel {
 
         // Create and style the primary login button.
         JButton loginBtn = new JButton("Login");
-        loginBtn.setFont(UIStyle.getHeadingTwo());
+        loginBtn.setFont(UIStyle.HEADING_TWO);
         loginBtn.setBackground(UIStyle.BUTTON_COLOUR);
         loginBtn.setForeground(UIStyle.BLACK_COLOUR);
         loginBtn.setOpaque(true);

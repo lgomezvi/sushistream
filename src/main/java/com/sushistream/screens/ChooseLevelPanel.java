@@ -40,7 +40,7 @@ public class ChooseLevelPanel extends JPanel {
 
         // Title
         JLabel title = new JLabel("Levels", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -97,7 +97,7 @@ public class ChooseLevelPanel extends JPanel {
 
             // Text label displayed below the button image
             JLabel textLabel = new JLabel(buttonLabels[i], SwingConstants.CENTER);
-            textLabel.setFont(UIStyle.getHeadingOne());
+            textLabel.setFont(UIStyle.HEADING_ONE);
             textLabel.setForeground(UIStyle.BLACK_COLOUR);
 
             levelHolder.add(levelBtn, BorderLayout.CENTER);

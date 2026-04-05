@@ -44,7 +44,7 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(48, 64, 32, 64));
 
         titleLabel = new JLabel("Reset Statistics for Player", SwingConstants.CENTER);
-        titleLabel.setFont(UIStyle.getTitle());
+        titleLabel.setFont(UIStyle.TITLE);
         titleLabel.setForeground(UIStyle.BLACK_COLOUR);
         add(titleLabel, BorderLayout.NORTH);
 
@@ -55,14 +55,14 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
         centerPanel.add(Box.createVerticalGlue());
 
         JLabel sureLabel = new JLabel("Are you sure?", SwingConstants.CENTER);
-        sureLabel.setFont(UIStyle.getHeadingOne());
+        sureLabel.setFont(UIStyle.HEADING_ONE);
         sureLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         centerPanel.add(sureLabel);
 
         centerPanel.add(Box.createRigidArea(new Dimension(0, 32)));
 
         JButton yesBtn = new JButton("Yes");
-        yesBtn.setFont(UIStyle.getBodyText());
+        yesBtn.setFont(UIStyle.BODY_TEXT);
         yesBtn.setBackground(UIStyle.BUTTON_COLOUR);
         yesBtn.setForeground(UIStyle.BLACK_COLOUR);
         yesBtn.setOpaque(true);
@@ -74,7 +74,7 @@ public class ResetStatisticsForPlayerPanel extends JPanel {
 
         centerPanel.add(Box.createVerticalGlue());
 
-        confirmationLabel.setFont(UIStyle.getBodyText());
+        confirmationLabel.setFont(UIStyle.BODY_TEXT);
         confirmationLabel.setForeground(UIStyle.BLACK_COLOUR);
         confirmationLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         confirmationLabel.setOpaque(false);

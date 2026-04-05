@@ -26,8 +26,6 @@ import javax.swing.SwingConstants;
  */
 public class PlayerAdminControlsPanel extends JPanel {
 
-    // Reference to the main application frame for screen switching and player context:
-    private final AppFrame frame;
     // Dynamic title label updated with the inspected player's username when the panel is shown:
     private final JLabel title;
 
@@ -37,13 +35,12 @@ public class PlayerAdminControlsPanel extends JPanel {
      * @param frame the main application frame used for screen navigation and player context
      */
     public PlayerAdminControlsPanel(AppFrame frame) {
-        this.frame = frame;
         setLayout(new BorderLayout(24, 24));
         setBackground(new Color(245, 245, 245));
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
         title = new JLabel("Admin Controls", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -129,7 +126,7 @@ public class PlayerAdminControlsPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.getBodyText());
+        label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setPreferredSize(new Dimension(140, 52));

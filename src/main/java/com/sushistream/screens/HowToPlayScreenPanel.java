@@ -45,7 +45,7 @@ public class HowToPlayScreenPanel extends JPanel {
 
         // Title Area with padding
         JLabel titleLabel = new JLabel("How to Play", SwingConstants.LEFT);
-        titleLabel.setFont(UIStyle.getTitle());
+        titleLabel.setFont(UIStyle.TITLE);
         titleLabel.setForeground(UIStyle.ACCENT1_COLOUR);
         titleLabel.setBorder(BorderFactory.createEmptyBorder(40, 60, 20, 60));
         add(titleLabel, BorderLayout.NORTH);
@@ -100,34 +100,34 @@ public class HowToPlayScreenPanel extends JPanel {
      */
     private void addInstructions() {
         // The Basics
-        addHeader("The Basics", UIStyle.getHeadingOne());
+        addHeader("The Basics", UIStyle.HEADING_ONE);
         addBody("Type the word on the screen.");
         addBody("Correct letters will turn green, and mistakes will turn red.");
         addBody("Press the Enter key to submit the word. If the word is perfectly typed, your character will eat the sushi, and the next plate in line becomes active!");
         addBody("Choose your difficulty! Level 1 is a relaxed pace, Level 2 speeds things up, and Level 3 is for typing masters. You can only move on to the next level once you have completed the previous level.");
 
         // Health
-        addHeader("Health", UIStyle.getHeadingOne());
+        addHeader("Health", UIStyle.HEADING_ONE);
         addBody("Time is ticking. If a plate runs out of time before you type the full word, you will get a food waste strike.");
         addBody("Watch your errors. Pressing Enter while your word still has red, incorrect letters will also cause you to get a food waste strike for that plate.");
         addBody("Food Waste Strikes. If you run out of strikes, the level ends!");
 
         // Maximizing Your Score
-        addHeader("Maximizing Your Score", UIStyle.getHeadingOne());
+        addHeader("Maximizing Your Score", UIStyle.HEADING_ONE);
         addBody("The faster you finish typing a word, the more bonus points you get.");
         addBody("You get maximum points for perfect typing. Using the Backspace key once reduces your score slightly, and using it multiple times reduces it further.");
 
         // Power-Ups
-        addHeader("Power-Ups", UIStyle.getHeadingOne());
+        addHeader("Power-Ups", UIStyle.HEADING_ONE);
         addBody("<b>Lifesaver:</b> Type 10 correct words in a row to earn a Lifesaver. This will automatically block your next Food Waste Strike!");
         addBody("<b>Sushi Frenzy:</b> Type 5 correct words in a row without using the Backspace key to trigger a 10-second frenzy where all points are doubled.");
 
         // The Shop
-        addHeader("The Shop", UIStyle.getHeadingOne());
+        addHeader("The Shop", UIStyle.HEADING_ONE);
         addBody("All those points you earn aren't just for the leaderboard. They also convert into coins! Head to the Item Shop from the main menu to spend your coins on fun accessories for your character.");
 
         // Keyboard Shortcuts
-        addHeader("Keyboard Shortcuts", UIStyle.getHeadingOne());
+        addHeader("Keyboard Shortcuts", UIStyle.HEADING_ONE);
         addBody("<b>ESC:</b> Press the Escape key at any time to instantly go back to the previous menu, or to pause and safely quit an active game.");
         addBody("<b>ENTER:</b> Use the Enter key to quickly submit your details on the login and account creation menus, or to submit your typed word during gameplay.");
     }
@@ -164,7 +164,7 @@ public class HowToPlayScreenPanel extends JPanel {
         
         // Using a width of 700 to ensure it fits within common 1080p widths with 60px padding
         JLabel label = new JLabel("<html><div style='width: 700px;'>" + text + "</div></html>", SwingConstants.LEFT);
-        label.setFont(UIStyle.getBodyText());
+        label.setFont(UIStyle.BODY_TEXT);
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setBorder(BorderFactory.createEmptyBorder(8, 0, 8, 0));
         

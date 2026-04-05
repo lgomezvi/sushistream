@@ -54,7 +54,7 @@ public class CreateNewAccountPanel extends JPanel {
 
         // --- Title ---
         JLabel title = new JLabel("Create New Account", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -76,11 +76,11 @@ public class CreateNewAccountPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         JLabel uLabel = new JLabel("Username: ");
-        uLabel.setFont(UIStyle.getBodyText());
+        uLabel.setFont(UIStyle.BODY_TEXT);
         form.add(uLabel, c);
 
         c.gridx = 1;
-        usernameField.setFont(UIStyle.getBodyText());
+        usernameField.setFont(UIStyle.BODY_TEXT);
         usernameField.setPreferredSize(new Dimension(400, 48));
         usernameField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         usernameField.setBackground(new Color(224, 224, 224));
@@ -90,11 +90,11 @@ public class CreateNewAccountPanel extends JPanel {
         c.gridx = 0;
         c.gridy = 1;
         JLabel pLabel = new JLabel("Password: ");
-        pLabel.setFont(UIStyle.getBodyText());
+        pLabel.setFont(UIStyle.BODY_TEXT);
         form.add(pLabel, c);
 
         c.gridx = 1;
-        passwordField.setFont(UIStyle.getBodyText());
+        passwordField.setFont(UIStyle.BODY_TEXT);
         passwordField.setPreferredSize(new Dimension(400, 48));
         passwordField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         passwordField.setBackground(new Color(224, 224, 224));
@@ -110,7 +110,7 @@ public class CreateNewAccountPanel extends JPanel {
 
         // --- Create button ---
         JButton createBtn = new JButton("Create");
-        createBtn.setFont(UIStyle.getHeadingTwo());
+        createBtn.setFont(UIStyle.HEADING_TWO);
         createBtn.setBackground(UIStyle.BUTTON_COLOUR);
         createBtn.setForeground(UIStyle.BLACK_COLOUR);
         createBtn.setOpaque(true);
@@ -150,7 +150,7 @@ public class CreateNewAccountPanel extends JPanel {
         });
 
         // --- Inline feedback label shown below the Create button ---
-        messageLabel.setFont(UIStyle.getBodyText());
+        messageLabel.setFont(UIStyle.BODY_TEXT);
         messageLabel.setForeground(UIStyle.ACCENT1_COLOUR);
         messageLabel.setAlignmentX(CENTER_ALIGNMENT);
         messageLabel.setPreferredSize(new Dimension(800, 30));
