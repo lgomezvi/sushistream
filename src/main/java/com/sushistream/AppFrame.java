@@ -36,14 +36,20 @@ public class AppFrame extends JFrame {
     private long lastSessionHighScore = 0;
     private long lastSessionCoinsEarned = 0;
 
+    /**
+     * Builds the main game window, loads persisted account data, wires global controls,
+     * and registers all screen panels in the card container.
+     */
     public AppFrame() {
 
+        // Configure top-level frame properties.
         setTitle("SushiStream");
         setSize(1080, 720);
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
+        // Load persisted account data, and fall back to a blank model on failure.
         AccountData loaded;
         try {
             loaded = accountStore.load();
@@ -57,9 +63,11 @@ public class AppFrame extends JFrame {
         }
         this.accountData = loaded;
 
+        // Save account data when the application window closes.
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
+                // Persist account state whenever the user closes the window.
                 try {
                     accountStore.save(accountData);
                 } catch (IOException ex) {
@@ -72,6 +80,7 @@ public class AppFrame extends JFrame {
             }
         });
 
+        // Build and style the floating mute/unmute toggle button.
         JButton muteToggleBtn = new JButton();
         muteToggleBtn.setOpaque(false);
         muteToggleBtn.setContentAreaFilled(false);
@@ -79,6 +88,7 @@ public class AppFrame extends JFrame {
         muteToggleBtn.setFocusPainted(false);
         muteToggleBtn.setFocusable(false);
         
+        // Repaints and rescales the mute toggle icon to reflect current audio state.
         java.lang.Runnable updateMuteIcon = () -> {
             if (AudioBox.isMuted()) {
                 ButtonPainter.paintButton(muteToggleBtn, ImageID.UNMUTE_BUTTON_3);
@@ -101,6 +111,7 @@ public class AppFrame extends JFrame {
             }
         };
         
+        // Toggle audio state and immediately refresh the button icons.
         muteToggleBtn.addActionListener(e -> {
             if (AudioBox.isMuted()) {
                 AudioBox.unmute();
@@ -110,13 +121,16 @@ public class AppFrame extends JFrame {
             updateMuteIcon.run();
         });
         
+        // Initialize the mute button icon once during startup.
         updateMuteIcon.run();
         
+        // Pin the mute button to the frame's layered pane so it stays above screens.
         JLayeredPane layeredPane = getLayeredPane();
         muteToggleBtn.setBounds(1000, 20, 60, 60);
         layeredPane.add(muteToggleBtn, JLayeredPane.PALETTE_LAYER);
 
 
+        // Register all application screens with the card layout container.
         container.add(new MainMenuPanel(this), "mainMenu");
         container.add(new MainMenuDataPanel(this), "mainMenuData");
         container.add(new LoginPanel(this), "login");
@@ -142,17 +156,28 @@ public class AppFrame extends JFrame {
         container.add(resetStatisticsForPlayerPanel, "resetStatisticsForPlayer");
         container.add(new ResetOverallHighScoresPanel(this), "resetOverallHighScores");
 
+        // Attach screen container and open the initial screen.
         add(container);
         showScreen("mainMenu");
 
+        // Start background music for the app.
         AudioBox.setMusic(SoundID.BACKGROUND);
         AudioBox.playMusic();
 
+        // Reveal the frame after setup has completed.
         setVisible(true);
     }
 
+    /**
+     * Navigates to a named screen and runs any required refresh hooks for that screen.
+     *
+     * @param name card name of the destination screen
+     */
     public void showScreen(String name){
+        // Switch to the requested card.
         layout.show(container, name);
+
+        // Refresh stateful screens when they are shown.
         if ("playerScreen".equals(name)) {
             playerScreenPanel.refreshWelcomeText();
         } else if ("itemShop".equals(name)) {
@@ -164,47 +189,105 @@ public class AppFrame extends JFrame {
         }
     }
 
+    /**
+     * Returns in-memory account data shared by all screens.
+     *
+     * @return loaded account data model
+     */
     public AccountData getAccountData() {
         return accountData;
     }
 
+    /**
+     * Returns the persistence gateway used to read and save account data.
+     *
+     * @return account store instance
+     */
     public AccountStore getAccountStore() {
         return accountStore;
     }
 
+    /**
+     * Gets the username of the currently logged-in player.
+     *
+     * @return current player username, or null when not logged in
+     */
     public String getCurrentPlayerUsername() {
         return currentPlayerUsername;
     }
 
+    /**
+     * Sets the username of the active player session.
+     *
+     * @param username player username to store as current session user
+     */
     public void setCurrentPlayerUsername(String username) {
         this.currentPlayerUsername = username;
         applyFontScaleFromPlayer(username);
     }
 
+    /**
+     * Returns the level selected for the next or current gameplay run.
+     *
+     * @return current level index
+     */
     public int getCurrentLevel() {
         return currentLevel;
     }
 
+    /**
+     * Updates the level that gameplay screens should launch.
+     *
+     * @param level level index to launch
+     */
     public void setCurrentLevel(int level) {
         this.currentLevel = level;
     }
 
+    /**
+     * Gets the username of the player currently selected by admin workflows.
+     *
+     * @return inspected player username, or null when none selected
+     */
     public String getInspectedPlayerUsername() {
         return inspectedPlayerUsername;
     }
 
+    /**
+     * Stores which player account admin screens are currently inspecting.
+     *
+     * @param inspectedPlayerUsername selected username for admin tools
+     */
     public void setInspectedPlayerUsername(String inspectedPlayerUsername) {
         this.inspectedPlayerUsername = inspectedPlayerUsername;
     }
 
+    /**
+     * Returns the transient message shown on the results screen.
+     *
+     * @return gameplay result message text
+     */
     public String getGameplayResultMessage() {
         return gameplayResultMessage;
     }
 
+    /**
+     * Sets the transient results message to display after a run completes.
+     *
+     * @param gameplayResultMessage text for results screen messaging
+     */
     public void setGameplayResultMessage(String gameplayResultMessage) {
         this.gameplayResultMessage = gameplayResultMessage;
     }
 
+    /**
+     * Saves the most recent gameplay outcome so other screens can render summaries.
+     *
+     * @param sessionStats detailed typing metrics from the session
+     * @param score score earned during the session
+     * @param highScore player's resulting personal high score
+     * @param coinsEarned coins awarded for the session
+     */
     public void setLastGameplayResults(SessionStats sessionStats, long score, long highScore, long coinsEarned) {
         this.lastSessionStats = sessionStats;
         this.lastSessionScore = score;
@@ -212,18 +295,38 @@ public class AppFrame extends JFrame {
         this.lastSessionCoinsEarned = coinsEarned;
     }
 
+    /**
+     * Returns typing statistics from the last completed gameplay session.
+     *
+     * @return last session stats snapshot
+     */
     public SessionStats getLastSessionStats() {
         return lastSessionStats;
     }
 
+    /**
+     * Returns the raw score from the last completed gameplay session.
+     *
+     * @return last session score
+     */
     public long getLastSessionScore() {
         return lastSessionScore;
     }
 
+    /**
+     * Returns the player's post-session high score value captured after last run.
+     *
+     * @return last session high score
+     */
     public long getLastSessionHighScore() {
         return lastSessionHighScore;
     }
 
+    /**
+     * Returns the coin reward from the last completed session.
+     *
+     * @return last session coin reward
+     */
     public long getLastSessionCoinsEarned() {
         return lastSessionCoinsEarned;
     }

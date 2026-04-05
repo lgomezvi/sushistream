@@ -28,30 +28,54 @@ import javax.swing.SwingConstants;
 public class MainMenuPanel extends JPanel {
 
     /**
-     * Constructs the MainMenuPanel and wires all navigation buttons to the given frame.
-     * @param frame the main application frame used for screen navigation and font scale control
+     * Builds the main menu layout and wires all primary navigation actions.
+     *
+     * @param frame root application frame used for screen transitions
      */
     public MainMenuPanel(AppFrame frame) {
-        setLayout(new BorderLayout(24, 24));
+    // Set up the main menu panel shell (layout, background, and padding).
+    setLayout(new BorderLayout(24, 24));
         setBackground(UIStyle.WHITE_COLOUR);
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
-        // ---- Title ----
-        JLabel title = new JLabel("SushiStream!", SwingConstants.CENTER);
-        title.setFont(UIStyle.getTitle());
+    // Add the page title.
+    JLabel title = new JLabel("SushiStream!", SwingConstants.CENTER);
+        title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
 
-        // ---- Font-size accessibility bar ----
-        JPanel fontBar = new JPanel();
-        fontBar.setOpaque(false);
-        fontBar.setLayout(new BoxLayout(fontBar, BoxLayout.X_AXIS));
+    // Add the decorative main menu image in the center area.
+    JLabel imageLabel = new JLabel(new ImageIcon(AssetLibrary.getImage(ImageID.MAIN_MENU_1)), SwingConstants.CENTER);
+    add(imageLabel, BorderLayout.CENTER);
 
-        JLabel fontLabel = new JLabel("Text size:  ");
-        fontLabel.setFont(UIStyle.getBodyText());
-        fontLabel.setForeground(UIStyle.BLACK_COLOUR);
-        fontBar.add(fontLabel);
+    // Create the bottom row that holds all menu actions.
+    JPanel buttonsRow = new JPanel(new GridLayout(1, 6, 28, 0));
+    buttonsRow.setOpaque(false);
 
-        UIStyle.FontScale active = UIStyle.getScale();
+    // Add each menu action as an icon + label item.
+    buttonsRow.add(createMenuItem(
+        "Login",
+        ImageID.BEAR_BUTTON_3,
+        e -> frame.showScreen("login")));
+    buttonsRow.add(createMenuItem(
+        "High Scores",
+        ImageID.STAR_BUTTON_3,
+        e -> frame.showScreen("viewHighScores")));
+    buttonsRow.add(createMenuItem(
+        "How to Play",
+        ImageID.FISH_BUTTON_3,
+        e -> frame.showScreen("howToPlay")));
+    buttonsRow.add(createMenuItem(
+        "Admin Controls",
+        ImageID.LOCK_BUTTON_3,
+        e -> frame.showScreen("adminLogin")));
+    buttonsRow.add(createMenuItem(
+        "Learn More",
+        ImageID.HEART_BUTTON_3,
+        e -> frame.showScreen("mainMenuData")));
+    buttonsRow.add(createMenuItem(
+        "Exit",
+        ImageID.DOOR_BUTTON_3,
+        e -> confirmExit()));
 
         fontBar.add(createFontSizeBtn(frame, "Small",  UIStyle.FontScale.SMALL,  active));
         fontBar.add(Box.createRigidArea(new Dimension(6, 0)));
@@ -104,81 +128,66 @@ public class MainMenuPanel extends JPanel {
     }
 
     /**
-     * Creates a small text button for selecting a font size preset.
-     * The currently active preset is highlighted in the green accent colour.
-     */
-    private JButton createFontSizeBtn(AppFrame frame, String label,
-            UIStyle.FontScale scale, UIStyle.FontScale active) {
-        JButton btn = new JButton(label);
-        btn.setFont(UIStyle.getBodyText());
-        btn.setFocusable(false);
-        btn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-
-        if (scale == active) {
-            // Highlight the currently selected size
-            btn.setForeground(UIStyle.ACCENT1_COLOUR);
-            btn.setFont(UIStyle.getBodyText().deriveFont(java.awt.Font.BOLD));
-        } else {
-            btn.setForeground(UIStyle.BLACK_COLOUR);
-        }
-
-        btn.addActionListener(e -> frame.applyFontScale(scale));
-        return btn;
-    }
-
-    /**
-     * Creates a menu item composed of an icon button and a text label.
-     * @param labelText the text to display below the button
-     * @param iconKey the ImageID of the icon to paint on the button
-     * @param action the action to perform when the button is clicked
-     * @return a JPanel containing the icon button and label
+     * Creates a vertically-stacked menu item with a sprite button and caption label.
+     *
+     * @param labelText visible caption shown under the icon button
+     * @param iconKey image id used to paint the menu button states
+     * @param action click handler to execute when the button is pressed
+     * @return panel containing a configured menu button and text label
      */
     private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
-        JPanel item = new JPanel();
-        item.setOpaque(false);
-        item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
+    // Create transparent vertical container for button and caption.
+    JPanel item = new JPanel();
+    item.setOpaque(false);
+    item.setLayout(new BoxLayout(item, BoxLayout.Y_AXIS));
 
-        JButton button = new JButton();
-        button.setOpaque(false);
-        button.setContentAreaFilled(false);
-        button.setBorder(BorderFactory.createEmptyBorder());
-        ButtonPainter.paintButton(button, iconKey);
-        button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.addActionListener(action);
+    // Create icon-only button and connect its click action.
+    JButton button = new JButton();
+    button.setOpaque(false);
+    button.setContentAreaFilled(false);
+    button.setBorder(BorderFactory.createEmptyBorder());
+    ButtonPainter.paintButton(button, iconKey);
+    button.setAlignmentX(Component.CENTER_ALIGNMENT);
+    button.addActionListener(action);
 
-        JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.getBodyText());
-        label.setForeground(UIStyle.BLACK_COLOUR);
-        label.setAlignmentX(Component.CENTER_ALIGNMENT);
-        label.setPreferredSize(new Dimension(140, 52));
-        label.setMaximumSize(new Dimension(140, 52));
+    // Create text label below the icon button.
+    JLabel label = new JLabel(labelText, SwingConstants.CENTER);
+    label.setFont(UIStyle.BODY_TEXT);
+    label.setForeground(UIStyle.BLACK_COLOUR);
+    label.setAlignmentX(Component.CENTER_ALIGNMENT);
+    label.setPreferredSize(new Dimension(140, 52));
+    label.setMaximumSize(new Dimension(140, 52));
 
-        item.add(button);
-        item.add(Box.createRigidArea(new Dimension(0, 12)));
-        item.add(label);
-        return item;
+    // Assemble and return one complete menu item.
+    item.add(button);
+    item.add(Box.createRigidArea(new Dimension(0, 12)));
+    item.add(label);
+    return item;
     }
 
     /**
      * Confirms if the user wants to exit the application.
      */
     private void confirmExit() {
-        JLabel message = new JLabel("Are you sure you want to exit SushiStream?", SwingConstants.CENTER);
-        message.setFont(UIStyle.getBodyText());
-        message.setForeground(UIStyle.BLACK_COLOUR);
+    // Build a styled confirmation message for the dialog body.
+    JLabel message = new JLabel("Are you sure you want to exit SushiStream?", SwingConstants.CENTER);
+    message.setFont(UIStyle.BODY_TEXT);
+    message.setForeground(UIStyle.BLACK_COLOUR);
 
-        int choice = JOptionPane.showOptionDialog(
-            this,
-            message,
-            "Confirm Exit",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            new String[] {"Exit", "Cancel"},
-            "Cancel");
+    // Show a two-option confirmation dialog and capture the selection.
+    int choice = JOptionPane.showOptionDialog(
+        this,
+        message,
+        "Confirm Exit",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        new String[] {"Exit", "Cancel"},
+        "Cancel");
 
-        if (choice == JOptionPane.YES_OPTION) {
-            System.exit(0);
-        }
+    // Exit the process only when the user explicitly confirms.
+    if (choice == JOptionPane.YES_OPTION) {
+        System.exit(0);
+    }
     }
 }
