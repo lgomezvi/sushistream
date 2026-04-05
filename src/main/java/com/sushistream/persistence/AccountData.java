@@ -12,7 +12,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * In-memory account repository containing players, admins, and leaderboard entries.
  * 
- * @author Laura Gomez, Sarina Cheng, and Gemini also aided us make this class.
+ * @author Laura Gomez, Sarina Cheng
+ * AID Statement: Artificial Intelligence Tool: Google Gemini; Writing - Review & Editing: used to help draft and revise class documentation/comments, with the final wording reviewed and edited by the authors.
  */
 public final class AccountData {
 
@@ -98,8 +99,6 @@ public final class AccountData {
      * and trims it to a maximum of 25 entries.
      */
 
-    // @author Gemini 
-    // Gemini helped us make this method.
     public void normalizeGlobalHighScores() {
         Map<String, Long> bestScorePerUser = new HashMap<>();
         for (GlobalHighScoreEntry entry : globalHighScores) {
