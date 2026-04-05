@@ -23,10 +23,10 @@ public class AppFrame extends JFrame {
 
     private final AccountStore accountStore = new AccountStore();
     private final AccountData accountData;
-    private final PlayerScreenPanel playerScreenPanel;
-    private final ItemShopPanel itemShopPanel;
-    private final ResetPasswordForPlayerPanel resetPasswordForPlayerPanel;
-    private final ResetStatisticsForPlayerPanel resetStatisticsForPlayerPanel;
+    private PlayerScreenPanel playerScreenPanel;
+    private ItemShopPanel itemShopPanel;
+    private ResetPasswordForPlayerPanel resetPasswordForPlayerPanel;
+    private ResetStatisticsForPlayerPanel resetStatisticsForPlayerPanel;
     private String currentPlayerUsername;
     private String inspectedPlayerUsername;
     private int currentLevel = 1;
@@ -223,6 +223,7 @@ public class AppFrame extends JFrame {
      */
     public void setCurrentPlayerUsername(String username) {
         this.currentPlayerUsername = username;
+        applyFontScaleFromPlayer(username);
     }
 
     /**
@@ -328,5 +329,92 @@ public class AppFrame extends JFrame {
      */
     public long getLastSessionCoinsEarned() {
         return lastSessionCoinsEarned;
+    }
+
+    // -----------------------------------------------------------------------
+    // Font scale helpers
+    // -----------------------------------------------------------------------
+
+    /**
+     * Reads the logged-in player's font scale preference and applies it to UIStyle.
+     * Call this after login so the player's saved preference is restored.
+     */
+    public void applyFontScaleFromPlayer(String username) {
+        if (username == null || accountData == null) return;
+        com.sushistream.accounts.Player p = accountData.getPlayers().get(username);
+        if (p == null) return;
+        try {
+            UIStyle.FontScale scale = UIStyle.FontScale.valueOf(p.getFontScale());
+            UIStyle.setScale(scale);
+        } catch (IllegalArgumentException ignored) {
+            UIStyle.setScale(UIStyle.FontScale.NORMAL);
+        }
+    }
+
+    /**
+     * Persists the given font scale for the currently logged-in player, then
+     * rebuilds all card-layout panels so every screen redraws with the new font.
+     *
+     * @param scale The new font scale to apply.
+     */
+    public void applyFontScale(UIStyle.FontScale scale) {
+        UIStyle.setScale(scale);
+
+        // Persist preference if a player is currently logged in
+        if (currentPlayerUsername != null && accountData != null) {
+            com.sushistream.accounts.Player p = accountData.getPlayers().get(currentPlayerUsername);
+            if (p != null) {
+                p.setFontScale(scale.name());
+                try {
+                    getAccountStore().save(accountData);
+                } catch (java.io.IOException ex) {
+                    JOptionPane.showMessageDialog(this,
+                        "Could not save font preference: " + ex.getMessage(),
+                        "SushiStream", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        }
+
+        rebuildPanels();
+    }
+
+    /**
+     * Recreates every card-layout panel so they all pick up the current UIStyle
+     * font scale.  All runtime state (username, level, results, etc.) is safely
+     * preserved in AppFrame fields and is therefore unaffected.
+     */
+    public void rebuildPanels() {
+        container.removeAll();
+
+        container.add(new MainMenuPanel(this), "mainMenu");
+        container.add(new MainMenuDataPanel(this), "mainMenuData");
+        container.add(new LoginPanel(this), "login");
+        playerScreenPanel = new PlayerScreenPanel(this);
+        container.add(playerScreenPanel, "playerScreen");
+        container.add(new ChooseLevelPanel(this), "chooseLevel");
+        container.add(new GameplayPanel(this), "gameplay");
+        container.add(new ResultsScreenPanel(this), "results");
+        container.add(new TypingStatisticsPanel(this), "typingStatistics");
+        itemShopPanel = new ItemShopPanel(this);
+        container.add(itemShopPanel, "itemShop");
+        container.add(new ViewHighScoresPanel(this), "viewHighScores");
+        container.add(new HowToPlayScreenPanel(this), "howToPlay");
+        container.add(new AdminLoginPanel(this), "adminLogin");
+        container.add(new AdminControlsPanel(this), "adminControls");
+        container.add(new PlayerManagementPanel(this), "playerManagement");
+        container.add(new CreateNewAccountPanel(this), "createNewAccount");
+        container.add(new PlayerAdminControlsPanel(this), "playerAdminControls");
+        container.add(new PlayerTypingStatisticsPanel(this), "playerTypingStatistics");
+        resetPasswordForPlayerPanel = new ResetPasswordForPlayerPanel(this);
+        container.add(resetPasswordForPlayerPanel, "resetPasswordForPlayer");
+        resetStatisticsForPlayerPanel = new ResetStatisticsForPlayerPanel(this);
+        container.add(resetStatisticsForPlayerPanel, "resetStatisticsForPlayer");
+        container.add(new ResetOverallHighScoresPanel(this), "resetOverallHighScores");
+
+        container.revalidate();
+        container.repaint();
+
+        // Return to main menu after rebuild
+        showScreen("mainMenu");
     }
 }

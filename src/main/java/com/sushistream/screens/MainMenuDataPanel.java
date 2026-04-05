@@ -22,6 +22,10 @@ import javax.swing.SwingConstants;
  */
 public class MainMenuDataPanel extends JPanel {
 
+    /**
+     * Constructs the MainMenuDataPanel, displaying team information and a back button.
+     * @param frame the main application frame used for screen navigation
+     */
     public MainMenuDataPanel(AppFrame frame) {
         setLayout(new BorderLayout(24, 24));
         setBackground(new Color(245, 245, 245));
@@ -29,7 +33,7 @@ public class MainMenuDataPanel extends JPanel {
 
         // Top Title
         JLabel title = new JLabel("About Us", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -46,7 +50,7 @@ public class MainMenuDataPanel extends JPanel {
     "Laura Gomez<br>" +
     "Anqi Wu<br>" +
 "</div></html>", SwingConstants.CENTER);
-        content.setFont(UIStyle.HEADING_TWO);
+        content.setFont(UIStyle.getHeadingTwo());
         content.setForeground(UIStyle.BLACK_COLOUR);
         centerPanel.add(content);
         

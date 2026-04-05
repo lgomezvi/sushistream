@@ -42,19 +42,19 @@ public class ResetOverallHighScoresPanel extends JPanel {
 
         // Create screen title.
         JLabel title = new JLabel("<html><div style='text-align: center;'>Reset Overall<br>High Scores</div></html>", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         title.setAlignmentX(CENTER_ALIGNMENT);
 
         // Create confirmation prompt text.
         JLabel prompt = new JLabel("Are you sure?", SwingConstants.CENTER);
-        prompt.setFont(UIStyle.BODY_TEXT);
+        prompt.setFont(UIStyle.getBodyText());
         prompt.setForeground(UIStyle.BLACK_COLOUR);
         prompt.setAlignmentX(CENTER_ALIGNMENT);
 
         // Build and style the destructive confirmation button.
         JButton yesButton = new JButton("Yes");
-        yesButton.setFont(UIStyle.BODY_TEXT);
+        yesButton.setFont(UIStyle.getBodyText());
         yesButton.setBackground(UIStyle.BUTTON_COLOUR);
         yesButton.setForeground(UIStyle.BLACK_COLOUR);
         yesButton.setOpaque(true);

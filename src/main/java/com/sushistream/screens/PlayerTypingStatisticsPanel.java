@@ -53,7 +53,7 @@ public class PlayerTypingStatisticsPanel extends JPanel {
 
         // Add title at the top of the screen.
         title = new JLabel("Typing Statistics", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -164,7 +164,7 @@ public class PlayerTypingStatisticsPanel extends JPanel {
     private JLabel createNameLabel(String text) {
         // Build consistent styling for metric-name cells.
         JLabel label = new JLabel(text + ":");
-        label.setFont(UIStyle.HEADING_TWO);
+        label.setFont(UIStyle.getHeadingTwo());
         label.setForeground(UIStyle.BLACK_COLOUR);
         return label;
     }
@@ -177,7 +177,7 @@ public class PlayerTypingStatisticsPanel extends JPanel {
     private JLabel createValueLabel() {
         // Build a default placeholder value cell.
         JLabel label = new JLabel("-");
-        label.setFont(UIStyle.BODY_TEXT);
+        label.setFont(UIStyle.getBodyText());
         label.setForeground(Color.BLACK);
         return label;
     }

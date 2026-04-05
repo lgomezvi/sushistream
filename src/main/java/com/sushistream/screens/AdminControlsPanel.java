@@ -24,18 +24,24 @@ import javax.swing.SwingConstants;
  */
 public class AdminControlsPanel extends JPanel {
 
+    /**
+     * Constructs the AdminControlsPanel and wires the navigation buttons to the given frame.
+     * @param frame the main application frame used for screen navigation
+     */
     public AdminControlsPanel(AppFrame frame) {
         setLayout(new BorderLayout(24, 24));
         setBackground(new Color(245, 245, 245));
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
+        // Screen title displayed at the top:
         JLabel title = new JLabel("Admin Controls", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
         add(Box.createRigidArea(new Dimension(0, 140)), BorderLayout.CENTER);
 
+        // Horizontal row of icon-button menu items:
         JPanel buttonsRow = new JPanel(new GridLayout(1, 3, 28, 0));
         buttonsRow.setOpaque(false);
 
@@ -57,6 +63,13 @@ public class AdminControlsPanel extends JPanel {
         add(buttonsRow, BorderLayout.CENTER);
     }
 
+    /**
+     * Creates a menu item composed of an icon button and a text label.
+     * @param labelText the HTML-formatted text to display below the button
+     * @param iconKey the ImageID of the icon to paint on the button
+     * @param action the action to perform when the button is clicked
+     * @return a JPanel containing the icon button and label
+     */
     private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
         JPanel item = new JPanel();
         item.setOpaque(false);
@@ -71,7 +84,7 @@ public class AdminControlsPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.BODY_TEXT);
+        label.setFont(UIStyle.getBodyText());
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setPreferredSize(new Dimension(140, 52));

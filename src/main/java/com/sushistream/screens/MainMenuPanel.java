@@ -21,6 +21,7 @@ import javax.swing.SwingConstants;
 
 /**
  * Main landing page that routes the player to login, help, leaderboard, and admin pages.
+ * Also hosts the accessibility font-size controls (Small / Normal / Large).
  * 
  * @author Sarina Cheng
  */
@@ -41,7 +42,6 @@ public class MainMenuPanel extends JPanel {
     JLabel title = new JLabel("SushiStream!", SwingConstants.CENTER);
         title.setFont(UIStyle.TITLE);
         title.setForeground(UIStyle.BLACK_COLOUR);
-        add(title, BorderLayout.NORTH);
 
     // Add the decorative main menu image in the center area.
     JLabel imageLabel = new JLabel(new ImageIcon(AssetLibrary.getImage(ImageID.MAIN_MENU_1)), SwingConstants.CENTER);
@@ -77,7 +77,54 @@ public class MainMenuPanel extends JPanel {
         ImageID.DOOR_BUTTON_3,
         e -> confirmExit()));
 
-    add(buttonsRow, BorderLayout.SOUTH);
+        fontBar.add(createFontSizeBtn(frame, "Small",  UIStyle.FontScale.SMALL,  active));
+        fontBar.add(Box.createRigidArea(new Dimension(6, 0)));
+        fontBar.add(createFontSizeBtn(frame, "Normal", UIStyle.FontScale.NORMAL, active));
+        fontBar.add(Box.createRigidArea(new Dimension(6, 0)));
+        fontBar.add(createFontSizeBtn(frame, "Large",  UIStyle.FontScale.LARGE,  active));
+
+        // Wrap title + font bar together in the NORTH slot
+        JPanel northArea = new JPanel(new BorderLayout(0, 8));
+        northArea.setOpaque(false);
+        northArea.add(title, BorderLayout.CENTER);
+        northArea.add(fontBar, BorderLayout.SOUTH);
+
+        add(northArea, BorderLayout.NORTH);
+
+        // ---- Centre image ----
+        JLabel imageLabel = new JLabel(new ImageIcon(AssetLibrary.getImage(ImageID.MAIN_MENU_1)), SwingConstants.CENTER);
+        add(imageLabel, BorderLayout.CENTER);
+
+        // ---- Navigation buttons ----
+        JPanel buttonsRow = new JPanel(new GridLayout(1, 6, 28, 0));
+        buttonsRow.setOpaque(false);
+
+        buttonsRow.add(createMenuItem(
+            "Login",
+            ImageID.BEAR_BUTTON_3,
+            e -> frame.showScreen("login")));
+        buttonsRow.add(createMenuItem(
+            "High Scores",
+            ImageID.STAR_BUTTON_3,
+            e -> frame.showScreen("viewHighScores")));
+        buttonsRow.add(createMenuItem(
+            "How to Play",
+            ImageID.FISH_BUTTON_3,
+            e -> frame.showScreen("howToPlay")));
+        buttonsRow.add(createMenuItem(
+            "Admin Controls",
+            ImageID.LOCK_BUTTON_3,
+            e -> frame.showScreen("adminLogin")));
+        buttonsRow.add(createMenuItem(
+            "Learn More",
+            ImageID.HEART_BUTTON_3,
+            e -> frame.showScreen("mainMenuData")));
+        buttonsRow.add(createMenuItem(
+            "Exit",
+            ImageID.DOOR_BUTTON_3,
+            e -> confirmExit()));
+
+        add(buttonsRow, BorderLayout.SOUTH);
     }
 
     /**

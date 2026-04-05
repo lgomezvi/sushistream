@@ -26,9 +26,16 @@ import javax.swing.SwingConstants;
  */
 public class PlayerAdminControlsPanel extends JPanel {
 
+    // Reference to the main application frame for screen switching and player context:
     private final AppFrame frame;
+    // Dynamic title label updated with the inspected player's username when the panel is shown:
     private final JLabel title;
 
+    /**
+     * Constructs the PlayerAdminControlsPanel. The title dynamically updates to show
+     * the inspected player's username when the panel becomes visible.
+     * @param frame the main application frame used for screen navigation and player context
+     */
     public PlayerAdminControlsPanel(AppFrame frame) {
         this.frame = frame;
         setLayout(new BorderLayout(24, 24));
@@ -36,7 +43,7 @@ public class PlayerAdminControlsPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
 
         title = new JLabel("Admin Controls", SwingConstants.CENTER);
-        title.setFont(UIStyle.TITLE);
+        title.setFont(UIStyle.getTitle());
         title.setForeground(UIStyle.BLACK_COLOUR);
         add(title, BorderLayout.NORTH);
 
@@ -101,6 +108,13 @@ public class PlayerAdminControlsPanel extends JPanel {
         add(bottomBar, BorderLayout.SOUTH);
     }
 
+    /**
+     * Creates a menu item composed of an icon button and a text label.
+     * @param labelText the HTML-formatted text to display below the button
+     * @param iconKey the ImageID of the icon to paint on the button
+     * @param action the action to perform when the button is clicked
+     * @return a JPanel containing the icon button and label
+     */
     private JPanel createMenuItem(String labelText, ImageID iconKey, java.awt.event.ActionListener action) {
         JPanel item = new JPanel();
         item.setOpaque(false);
@@ -115,7 +129,7 @@ public class PlayerAdminControlsPanel extends JPanel {
         button.addActionListener(action);
 
         JLabel label = new JLabel(labelText, SwingConstants.CENTER);
-        label.setFont(UIStyle.BODY_TEXT);
+        label.setFont(UIStyle.getBodyText());
         label.setForeground(UIStyle.BLACK_COLOUR);
         label.setAlignmentX(Component.CENTER_ALIGNMENT);
         label.setPreferredSize(new Dimension(140, 52));

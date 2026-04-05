@@ -4,10 +4,10 @@ package com.sushistream.gameplay_logic;
 import java.util.ArrayList;
 
 /**
- * Word State represents a word with the state of each letter for a word, given by a letter state. 
- * Contains a constructor to create word state by the given word and methods to set a specific index
- * of the word to unattempted, correct or incorrect and get the letter state of a given index, the 
- * word of the word state and whether all the letters are correct.
+ * Word State represents a word with the state of each letter for a word given by a letter state. 
+ * Contains a constructor to create a word state by a given word, and methods to set a specific 
+ * letter of the word to unattempted, correct or incorrect, to get the letter state of a given 
+ * letter, to get the word of the word state and to get whether all the letters are correct.
  * @see LetterState
  * @author Anqi Wu
  */

@@ -6,8 +6,11 @@ import javax.swing.*;
 import com.sushistream.UIStyle;
 
 /**
- * The Score Panel is the panel of the Gameplay Panel that displays the high score, current score 
- * and current WPM.
+ * The Score Panel is a panel of the gameplay panel that displays the high score on the left, 
+ * current score in the middle and words per minute on the right. Contains a constructor to
+ * create a new score panel with the given dimensions and methods to start a new game with
+ * the given high score, set the high score, set the current score, set the current WPM and
+ * update the panel with the new information.
  * @author Anqi Wu
  */
 public class ScorePanel extends JPanel{
@@ -27,6 +30,10 @@ public class ScorePanel extends JPanel{
     // WPM Label:
     private JLabel wpmLabel;
 
+    /**
+     * Constructs a score panel with the given dimensions.
+     * @param dimensions The given dimensions.
+     */
     public ScorePanel(Dimension dimensions) {
         // Configure Dimensions:
         setMaximumSize(dimensions);
@@ -45,7 +52,7 @@ public class ScorePanel extends JPanel{
         setLayout(new GridLayout(1, 3));
 
         // Set Font:
-        font = UIStyle.HEADING_TWO.deriveFont(Font.BOLD);
+        font = UIStyle.getHeadingTwo().deriveFont(Font.BOLD);
 
         // Create Labels:
         highScoreLabel = new JLabel("", SwingConstants.CENTER);
@@ -63,6 +70,10 @@ public class ScorePanel extends JPanel{
         add(wpmLabel);
     }
     
+    /**
+     * Starts a new game with the given high score for the player
+     * @param lastHighScore The given high score
+     */
     public void startGame(long lastHighScore) {
         // Set Current Score:
         currentScore = 0;
@@ -74,18 +85,36 @@ public class ScorePanel extends JPanel{
         update();
     }
 
+    /**
+     * Sets the high score for this score panel
+     * @param highScore The new high score
+     */
     public void setHighScore(long highScore) {
+        // Set High Score:
         this.highScore = highScore;
     }
 
+    /**
+     * Sets the current score for this score panel
+     * @param setCurrentScore The new score
+     */
     public void setCurrentScore(long currentScore) {
+        // Set Current Score:
         this.currentScore = currentScore;
     }
 
+    /**
+     * Sets the current words per minute for this score panel
+     * @param currentWPM The new WPM
+     */
     public void setCurrentWPM(int currentWPM) {
+        // Set Current WPM:
         this.currentWPM = currentWPM;
     }
 
+    /**
+     * Updates the labels of the panel with the currently set information.
+     */
     public void update() {
         // Set High Score Text:
         highScoreLabel.setText("High Score: " + highScore);
