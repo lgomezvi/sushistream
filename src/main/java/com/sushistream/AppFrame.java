@@ -1,14 +1,39 @@
 package com.sushistream;
 
-import com.sushistream.persistence.AccountData;
-import com.sushistream.persistence.AccountStore;
-import com.sushistream.gameplay_logic.SessionStats;
-import com.sushistream.screens.*;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.CardLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLayeredPane;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+
+import com.sushistream.gameplay_logic.SessionStats;
+import com.sushistream.persistence.AccountData;
+import com.sushistream.persistence.AccountStore;
+import com.sushistream.screens.AdminControlsPanel;
+import com.sushistream.screens.AdminLoginPanel;
+import com.sushistream.screens.ChooseLevelPanel;
+import com.sushistream.screens.CreateNewAccountPanel;
+import com.sushistream.screens.GameplayPanel;
+import com.sushistream.screens.HowToPlayScreenPanel;
+import com.sushistream.screens.ItemShopPanel;
+import com.sushistream.screens.LoginPanel;
+import com.sushistream.screens.MainMenuDataPanel;
+import com.sushistream.screens.MainMenuPanel;
+import com.sushistream.screens.PlayerAdminControlsPanel;
+import com.sushistream.screens.PlayerManagementPanel;
+import com.sushistream.screens.PlayerScreenPanel;
+import com.sushistream.screens.PlayerTypingStatisticsPanel;
+import com.sushistream.screens.ResetOverallHighScoresPanel;
+import com.sushistream.screens.ResetPasswordForPlayerPanel;
+import com.sushistream.screens.ResetStatisticsForPlayerPanel;
+import com.sushistream.screens.ResultsScreenPanel;
+import com.sushistream.screens.TypingStatisticsPanel;
+import com.sushistream.screens.ViewHighScoresPanel;
 
 /**
  * Main application frame that owns the card layout and shared runtime state.

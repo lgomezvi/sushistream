@@ -1,10 +1,5 @@
 package com.sushistream.screens;
 
-import com.sushistream.AppFrame;
-import com.sushistream.ButtonPainter;
-import com.sushistream.ImageID;
-import com.sushistream.UIStyle;
-import com.sushistream.auth.Login;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -12,6 +7,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -21,6 +17,12 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
+import com.sushistream.AppFrame;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
+import com.sushistream.UIStyle;
+import com.sushistream.auth.Login;
 
 /**
  * Screen that allows an admin to log in. 
@@ -79,6 +81,8 @@ public class AdminLoginPanel extends JPanel {
 
         // Username row input field.
         c.gridx = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1.0;
         usernameField.setFont(UIStyle.BODY_TEXT);
         usernameField.setPreferredSize(new Dimension(400, 48));
         usernameField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
@@ -88,6 +92,8 @@ public class AdminLoginPanel extends JPanel {
         // Password row label.
         c.gridx = 0;
         c.gridy = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1.0;
         JLabel pLabel = new JLabel("Password:");
         pLabel.setFont(UIStyle.BODY_TEXT);
         form.add(pLabel, c);

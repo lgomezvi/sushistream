@@ -1,11 +1,5 @@
 package com.sushistream.screens;
 
-import com.sushistream.AppFrame;
-import com.sushistream.ButtonPainter;
-import com.sushistream.ImageID;
-import com.sushistream.UIStyle;
-import com.sushistream.accounts.Player;
-import com.sushistream.persistence.AccountData;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -14,6 +8,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.io.IOException;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -23,6 +18,13 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+
+import com.sushistream.AppFrame;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
+import com.sushistream.UIStyle;
+import com.sushistream.accounts.Player;
+import com.sushistream.persistence.AccountData;
 
 /**
  * Page to create an account for new player profiles.
@@ -75,6 +77,8 @@ public class CreateNewAccountPanel extends JPanel {
         // Row 0: Username
         c.gridx = 0;
         c.gridy = 0;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1.0;
         JLabel uLabel = new JLabel("Username: ");
         uLabel.setFont(UIStyle.BODY_TEXT);
         form.add(uLabel, c);
@@ -88,6 +92,8 @@ public class CreateNewAccountPanel extends JPanel {
 
         // Row 1: Password
         c.gridx = 0;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1.0;
         c.gridy = 1;
         JLabel pLabel = new JLabel("Password: ");
         pLabel.setFont(UIStyle.BODY_TEXT);

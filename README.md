@@ -68,6 +68,40 @@ Option B: manual install
 mvn -version
 ```
 
+Option C: choco
+
+1. Open PowerShell as Administrator.
+2. Allow script execution for the current process:
+
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force
+```
+
+3. Install Chocolatey:
+
+```powershell
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072
+Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+```
+
+4. Close and reopen PowerShell, then verify Chocolatey:
+
+```powershell
+choco -v
+```
+
+5. Install Maven with Chocolatey:
+
+```powershell
+choco install maven -y
+```
+
+6. Verify Maven installation:
+
+```powershell
+mvn -version
+```
+
 Expected: Maven 3.9+ and Java 23+ should be shown.
 
 ## 4. Build From Source (Maven)

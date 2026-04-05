@@ -1,6 +1,8 @@
 package com.sushistream;
 
 // Import Packages:
+import javax.swing.UIManager;
+
 import com.sushistream.gameplay_logic.LevelLibrary;
 
 /**
@@ -21,6 +23,12 @@ public class Main {
         SpriteLibrary.loadAll();
         // Load All Levels into Library:
         LevelLibrary.loadAll();
+
+        // Use the system look-and-feel for a more native appearance on each OS.
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception ignored) {
+        }
 
         // Create New Game Window:
         AppFrame window = new AppFrame();

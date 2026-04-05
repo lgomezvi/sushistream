@@ -1,11 +1,5 @@
 package com.sushistream.screens;
 
-import com.sushistream.AppFrame;
-import com.sushistream.ButtonPainter;
-import com.sushistream.ImageID;
-import com.sushistream.UIStyle;
-import com.sushistream.accounts.Player;
-import com.sushistream.persistence.AccountData;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -14,6 +8,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.io.IOException;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -22,6 +17,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
+
+import com.sushistream.AppFrame;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
+import com.sushistream.UIStyle;
+import com.sushistream.accounts.Player;
+import com.sushistream.persistence.AccountData;
 
 /**
  * Screen for resetting the password of the currently selected player account.
@@ -85,6 +87,8 @@ public class ResetPasswordForPlayerPanel extends JPanel {
         form.add(pLabel, c);
 
         c.gridx = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.weightx = 1.0;
         passwordField.setFont(UIStyle.BODY_TEXT);
         passwordField.setPreferredSize(new Dimension(400, 48));
         passwordField.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));

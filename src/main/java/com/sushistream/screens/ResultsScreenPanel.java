@@ -1,10 +1,5 @@
 package com.sushistream.screens;
 
-import com.sushistream.AppFrame;
-import com.sushistream.ButtonPainter;
-import com.sushistream.ImageID;
-import com.sushistream.UIStyle;
-import com.sushistream.gameplay_logic.SessionStats;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -13,6 +8,7 @@ import java.awt.GridLayout;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.Locale;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -20,6 +16,12 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+
+import com.sushistream.AppFrame;
+import com.sushistream.ButtonPainter;
+import com.sushistream.ImageID;
+import com.sushistream.UIStyle;
+import com.sushistream.gameplay_logic.SessionStats;
 
 /**
  * Post-game summary screen that displays the session score, stats, and navigation options.
@@ -89,7 +91,7 @@ public class ResultsScreenPanel extends JPanel {
         coinsEarnedLabel = createStatLine("Coins Earned: -");
         centerWrapper.add(coinsEarnedLabel);
 
-        centerWrapper.add(Box.createRigidArea(new Dimension(0, 64)));
+        centerWrapper.add(Box.createRigidArea(new Dimension(0, 20)));
 
         // 3. Navigation buttons row
         JPanel buttonsRow = new JPanel(new GridLayout(1, 3, 48, 0));
