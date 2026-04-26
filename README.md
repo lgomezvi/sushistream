@@ -215,3 +215,11 @@ Path in app:
 
 Behavior:
 - Displays top 25 global high scores sorted descending.
+
+
+
+## to run on mac:
+
+mkdir -p target/classes
+javac -cp "lib/gson-2.10.1.jar" -d target/classes $(find src/main/java -name "*.java")
+java -cp "lib/gson-2.10.1.jar:target/classes:src/main/resources" com.sushistream.Main
